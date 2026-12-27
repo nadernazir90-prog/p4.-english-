@@ -1,54 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f59620">
-  <title>تحميل تطبيق أكسفورد والعبقري</title>
-  <style>
-    :root { color-scheme: light; font-family: Tahoma, Arial, sans-serif; }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: #fff7eb;
-      color: #243047;
-    }
-    main {
-      width: min(100%, 480px);
-      padding: 32px 24px;
-      text-align: center;
-      background: #fff;
-      border: 1px solid #f2d9b5;
-      border-radius: 22px;
-      box-shadow: 0 12px 32px rgba(76, 55, 28, .12);
-    }
-    h1 { margin: 0 0 14px; color: #263c71; font-size: 1.65rem; }
-    p { margin: 0 0 24px; font-size: 1.05rem; line-height: 1.9; }
-    .download {
-      display: block;
-      padding: 17px 20px;
-      border-radius: 14px;
-      background: linear-gradient(110deg, #f34d82, #f49a15);
-      color: #fff;
-      font-size: 1.2rem;
-      font-weight: 800;
-      text-decoration: none;
-      box-shadow: 0 5px 14px rgba(229, 119, 36, .25);
-    }
-    .download:focus-visible { outline: 3px solid #263c71; outline-offset: 4px; }
-    footer { margin-top: 24px; color: #526078; font-size: .95rem; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#7c3aed" />
+<title>تحميل تطبيق أكسفورد والعبقري</title>
+<style>
+  :root { --ink:#1e293b; --muted:#64748b; --accent:#7c3aed; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:20px; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg,#fce7f3 0%,#fef3c7 50%,#dbeafe 100%); color:var(--ink);
+  }
+  .card {
+    background:#fffdf9; border-radius:24px; padding:26px 20px 22px; width:100%; max-width:420px;
+    box-shadow:0 18px 50px rgba(15,23,42,.16); text-align:center;
+  }
+  .badge {
+    width:96px; height:96px; border-radius:26px; margin:0 auto 14px;
+    background: linear-gradient(135deg,#ec4899 0%,#f59e0b 50%,#3b82f6 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .badge svg { width:56px; height:56px; }
+  h1 { font-size:21px; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:13.5px; line-height:1.7; margin:0 0 20px; }
+  .btn {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%; padding:18px 16px; border-radius:18px; text-decoration:none;
+    background: linear-gradient(135deg,#7c3aed,#a855f7); color:#fff;
+    font-size:18px; font-weight:900; box-shadow:0 10px 24px rgba(124,58,237,.35);
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn { flex-wrap:nowrap; white-space:nowrap; }
+  .btn svg { width:22px; height:22px; flex:0 0 auto; }
+  .meta { margin-top:12px; font-size:12px; color:var(--muted); }
+  .steps { margin:18px 0 0; padding:14px 16px; background:#f8fafc; border-radius:16px; text-align:right; }
+  .steps b { display:block; font-size:13px; margin-bottom:6px; }
+  .steps ol { margin:0; padding-inline-start:18px; color:#334155; font-size:12.5px; line-height:1.9; }
+  .fallback { display:block; margin-top:14px; font-size:12px; color:var(--accent); }
+</style>
 </head>
 <body>
-  <main>
-    <h1>تحميل تطبيق أكسفورد والعبقري</h1>
-    <p>بعد ما تحمّل الملف، افتحه من مدير الملفات على الموبايل. التطبيق يشتغل من غير إنترنت.</p>
-    <a class="download" href="oxford-v20.html" download="oxford-v20.html">تحميل التطبيق</a>
-    <footer>مستر نادر إبراهيم | 01221964504</footer>
+  <main class="card">
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 6c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v13"/>
+      </svg>
+    </div>
+    <h1>أكسفورد والعبقري</h1>
+    <p class="sub">ملف واحد يعمل بدون إنترنت. نزّله على الموبايل وافتحه من مدير الملفات في أي وقت.</p>
+
+    <a class="btn" href="./oxford-v20.html" download="oxford-v20.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 4v11"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/>
+      </svg>
+      تحميل التطبيق
+    </a>
+    <div class="meta">الحجم ٨٥٥ كيلوبايت • يعمل على أي موبايل • بدون نت</div>
+
+    <div class="steps">
+      <b>بعد التحميل</b>
+      <ol>
+        <li>افتح التنزيلات في الموبايل.</li>
+        <li>اضغط على الملف واختار «فتح باستخدام Chrome».</li>
+        <li>من قائمة Chrome اختار «إضافة إلى الشاشة الرئيسية» لو عايزه في مكان ثابت.</li>
+      </ol>
+    </div>
+
+    <a class="fallback" href="./oxford-v20.html">لو التحميل ماشتغلش، اضغط هنا لفتح التطبيق مباشرة</a>
   </main>
 </body>
 </html>
