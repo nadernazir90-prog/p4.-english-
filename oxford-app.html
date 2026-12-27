@@ -497,6 +497,111 @@
   /* ---- grade tabs / paragraph trainer ---- */
   .v20gpic { display:inline-block; vertical-align:-0.1em; }
 </style>
+
+<style id="sp-v21-styles">
+/* =====================================================================
+   SCHOOL PHONICS 1-4 MODULE STYLES (v21) — Inherits All 6 Oxford Themes
+   ===================================================================== */
+.sp-wrap { display: flex; flex-direction: column; gap: 10px; }
+.sp-book-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 560px) { .sp-book-grid { grid-template-columns: repeat(4, 1fr); } }
+.sp-book-btn {
+  border: 2px solid var(--card-border); background: var(--card-bg); color: var(--text-main);
+  border-radius: 18px; padding: 10px 8px; cursor: pointer; text-align: center;
+  font-family: inherit; font-weight: 800; transition: all 0.16s ease;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 3px; align-items: center;
+}
+.sp-book-btn.active { color: #fff; border-color: transparent; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.18); }
+.sp-book-btn .sp-b-bar { width: 100%; height: 6px; border-radius: 999px; background: rgba(148,163,184,0.28); overflow: hidden; margin-top: 3px; }
+.sp-book-btn .sp-b-fill { height: 100%; background: #fde047; border-radius: 999px; }
+.sp-door-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sp-door-btn {
+  border: 2px solid var(--card-border); background: var(--card-bg); color: var(--text-main);
+  border-radius: 16px; padding: 9px 4px; font-weight: 900; font-size: 12px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: inherit;
+  transition: all 0.14s ease; box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+}
+.sp-door-btn.active { background: linear-gradient(135deg,#7c3aed,#ec4899); color: #fff; border-color: transparent; transform: translateY(-1px); }
+.sp-word-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (min-width: 440px) { .sp-word-grid { grid-template-columns: repeat(4, 1fr); } }
+.sp-word-card {
+  background: var(--accent-soft); border: 2px solid var(--card-border); border-radius: 16px;
+  padding: 10px 6px; cursor: pointer; transition: all 0.15s; text-align: center; position: relative;
+  min-width: 0;
+}
+.sp-word-card.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(124,58,237,0.25); transform: scale(1.03); }
+.sp-word-card.chant-glow { border-color: #f59e0b; background: #fef3c7; color: #1e293b; box-shadow: 0 0 14px rgba(245,158,11,0.55); transform: scale(1.05); }
+.sp-word-card.mastered { border-color: #10b981; }
+.sp-word-card .sp-star-mark { position: absolute; top: 4px; right: 6px; font-size: 11px; }
+.sp-word-card .sp-emoji { font-size: 32px; line-height: 1.15; margin-bottom: 3px; }
+.sp-word-card .sp-en { font-size: 15px; font-weight: 900; direction: ltr; word-break: break-word; }
+.sp-word-card .sp-ar { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+.sp-hl { color: #e11d48; font-weight: 900; }
+body.theme-space .sp-hl { color: #fb7185; }
+.sp-sight-hl { background: #fef08a; color: #713f12; border-radius: 5px; padding: 0 3px; }
+.sp-target-hl { background: #fce7f3; color: #9d174d; border-radius: 5px; padding: 0 3px; font-weight: 900; }
+.sp-blend-box { background: var(--accent-soft); border: 2px solid var(--card-border); border-radius: 18px; padding: 12px; }
+.sp-blend-eq { display: flex; align-items: center; justify-content: center; gap: 6px; direction: ltr; flex-wrap: wrap; margin: 8px 0; }
+.sp-tile {
+  display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px;
+  border-radius: 12px; background: var(--card-bg); border: 2px solid var(--card-border);
+  font-weight: 900; font-size: 20px; cursor: pointer; font-family: 'Trebuchet MS', sans-serif;
+  box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+}
+.sp-tile.rime { border-color: #f43f5e; color: #e11d48; background: #fff1f2; }
+.sp-tile.full { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+body.theme-space .sp-tile.rime { background: #4c0519; color: #fda4af; }
+body.theme-space .sp-tile.full { background: #064e3b; color: #6ee7b7; }
+.sp-panel {
+  border: 2px solid var(--card-border); border-radius: 18px; padding: 12px;
+  background: var(--accent-soft); cursor: pointer; transition: all 0.14s;
+}
+.sp-panel:hover { border-color: var(--accent); }
+.sp-panel-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 900; margin-left: 6px; }
+.sp-board-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; direction: ltr; margin: 10px 0; }
+.sp-bcell {
+  aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--card-border);
+  background: var(--accent-soft); display: flex; flex-direction: column; align-items: center;
+  justify-content: center; font-weight: 900; font-size: 11px; position: relative; padding: 2px; text-align: center;
+}
+.sp-bcell.start { background: linear-gradient(135deg,#10b981,#059669); color: #fff; border-color: #047857; }
+.sp-bcell.finish { background: linear-gradient(135deg,#fbbf24,#f59e0b); color: #451a03; border-color: #d97706; }
+.sp-bcell.bonus { background: #dbeafe; border-color: #3b82f6; color: #1e3a8a; }
+.sp-bcell.trap { background: #ffe4e6; border-color: #f43f5e; color: #9f1239; }
+.sp-bcell.chal { background: #f3e8ff; border-color: #a855f7; color: #581c87; }
+.sp-pawn-row { display: flex; gap: 2px; font-size: 16px; position: absolute; bottom: 2px; }
+.sp-die {
+  width: 60px; height: 60px; border-radius: 14px; background: #fff; color: #1e293b;
+  border: 3px solid var(--accent); display: inline-flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 900; box-shadow: 0 5px 0 rgba(0,0,0,0.18);
+}
+.sp-rubric-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 12px; font-size: 12px; font-weight: 800; border: 2px solid var(--card-border); margin-bottom: 5px; }
+.sp-rubric-row.hit { border-color: #10b981; background: #d1fae5; color: #065f46; }
+.sp-opt-wrap { position: relative; }
+.sp-opt-spk {
+  position: absolute; top: 6px; left: 6px; z-index: 3; width: 30px; height: 30px;
+  border-radius: 50%; border: none; background: #3b82f6; color: #fff; font-size: 12px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.sp-mem-card {
+  aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--card-border);
+  background: linear-gradient(135deg,#7c3aed,#ec4899); color: #fff; font-weight: 900;
+  font-size: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; padding: 4px; font-family: inherit;
+}
+.sp-mem-card.open { background: var(--card-bg); color: var(--text-main); border-color: #f59e0b; }
+.sp-mem-card.done { background: #d1fae5; color: #065f46; border-color: #10b981; opacity: 0.78; }
+body.board-mode .sp-word-card .sp-emoji { font-size: 46px; }
+body.board-mode .sp-word-card .sp-en { font-size: 22px; }
+body.board-mode .sp-word-card .sp-ar { font-size: 15px; }
+body.board-mode .sp-panel { font-size: 18px; }
+.sp-word-card.sp-wconly .sp-en { display: none !important; }
+.sp-word-card .v20word { color: var(--accent); }
+.sp-word-card .v20word .sp-hl { color: #e11d48; }
+body.theme-space .sp-word-card .v20word .sp-hl { color: #fb7185; }
+
+</style>
 </head>
 <body class="theme-rainbow">
   <!-- Subtle Diagonal Repeating Watermark -->
@@ -514,7 +619,7 @@
           <button onclick="openPetModal()" id="hdrAvatarBtn" style="background:rgba(255,255,255,0.25); border:none; border-radius:50%; width:36px; height:36px; font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center;" title="صديقي الأليف والأفاتار">🦁</button>
           <div>
             <div style="font-size:14px; font-weight:900; line-height:1.1;">أكسفورد والعبقري PRO</div>
-            <div style="font-size:10px; opacity:0.92;">النسخة الذهبية <span id="appVerTag">v16</span> • <button onclick="openProfilesModal()" style="background:rgba(255,255,255,0.25); border:none; color:#fff; border-radius:999px; padding:1px 7px; font-size:10px; font-weight:800; cursor:pointer; font-family:inherit;">👤 <span id="hdrProfileName">بطل أكسفورد</span> ▾</button></div>
+            <div style="font-size:10px; opacity:0.92;">النسخة الذهبية <span id="appVerTag">v44 (+ SP 1–4)</span> • <button onclick="openProfilesModal()" style="background:rgba(255,255,255,0.25); border:none; color:#fff; border-radius:999px; padding:1px 7px; font-size:10px; font-weight:800; cursor:pointer; font-family:inherit;">👤 <span id="hdrProfileName">بطل أكسفورد</span> ▾</button></div>
           </div>
         </div>
         <div class="flex-row">
@@ -575,6 +680,7 @@
       <nav id="mainNav" class="scroll-row" style="padding-bottom:4px;">
         <button onclick="setTab('prekg')" id="tab-prekg" class="nav-tab">🧸 تمهيدي Pre-KG</button>
         <button onclick="setTab('oxford')" id="tab-oxford" class="nav-tab active">📚 أكسفورد</button>
+        <button onclick="setTab('sp')" id="tab-sp" class="nav-tab">🏫 School Phonics 1–4</button>
         <button onclick="setTab('egypt')" id="tab-egypt" class="nav-tab">🇪🇬 المنهج المصري</button>
         <button onclick="setTab('radio365')" id="tab-radio365" class="nav-tab">🎙️ الإذاعة 365</button>
         <button onclick="setTab('domino')" id="tab-domino" class="nav-tab">🁢 تتبع الدومينو</button>
@@ -15635,103 +15741,6 @@ var D = {
   X.push({ id: 'story', label: 'ستة أسطر', body: storyBody });
 })();
 
-/* ===================== v20 save-to-phone =====================
-   One button that saves the whole app to the phone. The file is the app
-   itself, so the saved copy runs with no internet and keeps its artwork. */
-(function () {
-  if (window.__v20save) return; window.__v20save = 1;
-
-  var SRC = null;
-  var NAME = 'oxford-genius-pro.html';
-
-  function capture() {
-    try { SRC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML; } catch (e) { SRC = null; }
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', capture);
-  else capture();
-
-  function pageUrl() {
-    try { return String(location.href).split('#')[0]; } catch (e) { return ''; }
-  }
-
-  /* primary route: the page's own address with a download attribute */
-  window.v20xSave = function () {
-    var url = pageUrl();
-    var a = document.createElement('a');
-    var done = false;
-    try {
-      a.href = url || '.';
-      a.download = NAME;
-      a.rel = 'noopener';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      done = true;
-      setTimeout(function () { try { a.remove(); } catch (e) {} }, 1500);
-    } catch (e) { done = false; }
-    var note = document.getElementById('v20saveNote');
-    if (note) note.textContent = done ? 'نزّل الملف في مجلد التنزيلات. لو ما نزلش، استخدم الزر الثاني.' : 'استخدم الزر الثاني لحفظ الملف.';
-  };
-
-  /* fallback: build the file from the page's own source and save it */
-  window.v20xSaveBlob = function () {
-    try {
-      var src = SRC || ('<!DOCTYPE html>\n' + document.documentElement.outerHTML);
-      var blob = new Blob([src], { type: 'text/html;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url; a.download = NAME; a.rel = 'noopener';
-      a.style.display = 'none';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(function () { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 4000);
-      var note = document.getElementById('v20saveNote');
-      if (note) note.textContent = 'جاري حفظ نسخة كاملة من التطبيق.';
-    } catch (e) {
-      var n2 = document.getElementById('v20saveNote');
-      if (n2) n2.textContent = 'المتصفح منع الحفظ. افتح التطبيق في كروم أو سفاري ثم اضغط الزر.';
-    }
-  };
-
-  function card() {
-    return '<div class="card" style="padding:10px;">' +
-      '<div class="row-between" style="margin-bottom:6px;"><b style="font-size:14px;">📥 احفظ التطبيق على جوالك</b></div>' +
-      '<div class="muted" style="font-size:11.5px;line-height:1.5;margin-bottom:8px;">اضغط الزر فينزل ملف واحد على جوالك في مجلد التنزيلات، وتفتحه من مدير الملفات في أي وقت بدون إنترنت، وبنفس الصور.</div>' +
-      '<button onclick="v20xSave()" class="btn btn-primary" style="width:100%;padding:13px;font-size:15px;">⬇️ نزّل التطبيق كامل على الجهاز</button>' +
-      '<button onclick="v20xSaveBlob()" class="btn btn-soft" style="width:100%;padding:9px;margin-top:6px;font-size:12px;">نسخة احتياطية من داخل التطبيق (لو الأول ما نزّلش)</button>' +
-      '<div id="v20saveNote" class="muted" style="font-size:11px;margin-top:6px;"></div>' +
-      '</div>';
-  }
-
-  function insert() {
-    try {
-      var m = document.getElementById('content');
-      if (!m) return;
-      var home = m.querySelector('.cat-door-bar');
-      var have = document.getElementById('v20savecard');
-      if (!home) { if (have) have.remove(); return; }
-      if (have) return;
-      var d = document.createElement('div');
-      d.id = 'v20savecard';
-      d.innerHTML = card();
-      m.insertBefore(d, m.firstChild);
-    } catch (e) {}
-  }
-  function watch() {
-    try {
-      var m = document.getElementById('content');
-      if (!m || m.__v20sw) return;
-      m.__v20sw = 1;
-      new MutationObserver(function () { insert(); }).observe(m, { childList: true });
-    } catch (e) {}
-  }
-  setInterval(function () { watch(); insert(); }, 900);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(insert, 30); });
-  else setTimeout(insert, 30);
-  window.addEventListener('load', function () { setTimeout(insert, 200); });
-  window.v20xSaveCard = insert;
-})();
-
 /* ===================== v20 phonics layer, letter chant, unit story =====================
    Three tools built only from the unit's own letters, sounds, words and
    sentences. Nothing is fetched and no English is invented here. */
@@ -16188,6 +16197,1212 @@ var D = {
       '<div class="card"><div class="row-between" style="margin-bottom:6px;"><b>مدرب الفقرة — ' + esc(p.title) + '</b><span class="muted">' + esc(p.ar) + '</span></div>' +
       stages + stageHTML(p) + '</div>' + plan + (window.v20ToolsCard ? v20ToolsCard() : '');
   };
+})();
+
+</script>
+
+<script id="sp-v21-plugin">
+
+/* =====================================================================
+   SCHOOL PHONICS 1-4 COMPLETE INTERACTIVE MODULE (v21)
+   304 Words | 37 Stories | Sight Words | Board Games | 100-pt Tests
+   ===================================================================== */
+(function () {
+  if (window.__SP_V21_LOADED__) return;
+  window.__SP_V21_LOADED__ = true;
+
+  const SP_BOOKS = [{"id":1,"code":"SP1","title":"School Phonics 1","subtitle":"Single Letter Sounds","arTitle":"الكتاب 1: أصوات الحروف المفردة","emoji":"🅰️","color":"#10b981","boardName":"Letter Fishing 🎣 (صيد الحروف)","nextLabel":"School Phonics 2","sightWords":[["a","أداة نكرة"],["an","أداة نكرة"],["and","و"],["are","يكونون"],["at","في/عند"],["be","يكون"],["can't","لا يستطيع"],["coming","قادم"],["do","يفعل"],["does","يفعل (مفرد)"],["find","يجد"],["happy","سعيد"],["has","يمتلك (مفرد)"],["have","يمتلك"],["he","هو"],["here","هنا"],["hits","يضرب"],["I","أنا"],["in","في"],["is","يكون"],["it","هو/هي (غير عاقل)"],["like","يحب"],["likes","يحب (مفرد)"],["look","انظر"],["my","ملكي"],["no","لا"],["not","ليس"],["oh","أوه"],["on","على"],["see","يرى"],["she","هي"],["the","الـ"],["they","هم"],["what","ماذا"],["where","أين"],["who","مَن"]],"units":[{"num":1,"title":"Unit 1: Aa Bb Cc","pats":["Aa","Bb","Cc"],"page":4,"words":[["alligator","Aa","تمساح","🐊","a","lligator","An alligator is in the cup."],["ant","Aa","نملة","🐜","a","nt","The small ant works hard."],["apple","Aa","تفاحة","🍎","a","pple","I eat a red apple."],["bag","Bb","حقيبة","🎒","b","ag","Pack your school bag."],["bat","Bb","مضرب","🏏","b","at","Hit the ball with the bat."],["book","Bb","كتاب","📘","b","ook","Open your ABC book."],["cap","Cc","قبعة/كاب","🧢","c","ap","Wear a colorful cap."],["cat","Cc","قطة","🐱","c","at","See the cute cat."],["cup","Cc","فنجان/كوب","☕","c","up","The ant is in the cup."]],"story":{"title":"In the Cup!","page":11,"lines":[["See the ant. The ant is in the cup.","انظر إلى النملة. النملة داخل الكوب."],["See the alligator. The alligator is in the cup.","انظر إلى التمساح. التمساح داخل الكوب."],["See the cat. The cat is not in the cup!","انظر إلى القطة. القطة ليست داخل الكوب!"]],"targets":["ant","alligator","cat","cup"],"sight":["in","is","not","see","the"],"qs":[["Who is NOT in the cup?",["The cat","The ant","The alligator"],"The cat"],["Where is the ant?",["In the cup","On the bag","Under the book"],"In the cup"]]}},{"num":2,"title":"Unit 2: Dd Ee Ff","pats":["Dd","Ee","Ff"],"page":12,"words":[["desk","Dd","مكتب","🪑","d","esk","Put your book on the desk."],["dog","Dd","كلب","🐶","d","og","The dog has an egg."],["duck","Dd","بطة","🦆","d","uck","The duck has a fish."],["egg","Ee","بيضة","🥚","e","gg","I eat an egg."],["elbow","Ee","كوع","💪","e","lbow","Point to your elbow."],["elephant","Ee","فيل","🐘","e","lephant","The elephant has a fork!"],["fan","Ff","مروحة","🪭","f","an","Turn on the blue fan."],["fish","Ff","سمكة","🐟","f","ish","An orange fish swims fast."],["fork","Ff","شوكة","🍴","f","ork","Hold the blue fork."]],"story":{"title":"Picnic Time!","page":19,"lines":[["Look at the dog. The dog has an egg.","انظر إلى الكلب. الكلب لديه بيضة."],["Look at the duck. The duck has a fish.","انظر إلى البطة. البطة لديها سمكة."],["Look at the elephant. The elephant has a fork!","انظر إلى الفيل. الفيل لديه شوكة!"]],"targets":["dog","egg","duck","fish","elephant","fork"],"sight":["a","an","at","has","look","the"],"qs":[["What does the dog have?",["An egg","A fish","A fork"],"An egg"],["Who has a fork?",["The elephant","The duck","The dog"],"The elephant"]]}},{"num":3,"title":"Unit 3: Gg Hh Ii","pats":["Gg","Hh","Ii"],"page":20,"words":[["game","Gg","لعبة","🎲","g","ame","The gorilla likes the game."],["gift","Gg","هدية","🎁","g","ift","Open the pink gift box."],["gorilla","Gg","غوريلا","🦍","g","orilla","The gorilla plays a game."],["hand","Hh","يد","✋","h","and","Raise your hand!"],["hat","Hh","قبعة","🎩","h","at","The hippo likes the hat."],["hippo","Hh","فرس النهر","🦛","h","ippo","Here is a happy hippo."],["igloo","Ii","كوخ جليدي","🧊","i","gloo","An igloo is made of ice."],["iguana","Ii","إغوانا","🦎","i","guana","Here is a green iguana."],["ink","Ii","حبر","🖋️","i","nk","See the black ink."]],"story":{"title":"The Messy Iguana!","page":27,"lines":[["Here is a hippo. The hippo likes the hat.","هنا فرس نهر. فرس النهر يحب القبعة."],["Here is a gorilla. The gorilla likes the game.","هنا غوريلا. الغوريلا تحب اللعبة."],["Here is an iguana. The hippo and the gorilla do not like the iguana!","هنا إغوانا. فرس النهر والغوريلا لا يحبان الإغوانا!"]],"targets":["hippo","hat","gorilla","game","iguana"],"sight":["a","an","and","do","here","is","like","likes","not","the"],"qs":[["What does the hippo like?",["The hat","The game","The ink"],"The hat"],["Do they like the iguana?",["No, they do not","Yes, they do","Only the hippo"],"No, they do not"]]}},{"num":5,"title":"Unit 5: Jj Kk Ll","pats":["Jj","Kk","Ll"],"page":32,"words":[["jacket","Jj","جاكيت","🧥","j","acket","Wear a warm jacket."],["jam","Jj","مربى","🍓","j","am","Sweet strawberry jam."],["jet","Jj","طائرة نفاثة","✈️","j","et","The king has a jet."],["key","Kk","مفتاح","🔑","k","ey","The king has a gold key."],["king","Kk","ملك","🤴","k","ing","What does the king have?"],["kiwi","Kk","كيوي","🥝","k","iwi","Green kiwi is tasty."],["lamp","Ll","مصباح","💡","l","amp","Turn on the lamp."],["lemon","Ll","ليمون","🍋","l","emon","Yellow lemon is sour."],["lion","Ll","أسد","🦁","l","ion","Look at the big lion."]],"story":{"title":"The King's Box","page":39,"lines":[["What does the king have? The king has a lamp.","ماذا يملك الملك؟ الملك لديه مصباح."],["What does the king have? The king has a key.","ماذا يملك الملك؟ الملك لديه مفتاح."],["What does the king have? The king has a jet.","ماذا يملك الملك؟ الملك لديه طائرة نفاثة."]],"targets":["king","lamp","key","jet"],"sight":["a","does","has","have","the","what"],"qs":[["What is in the box?",["A jet","A lion","A lemon"],"A jet"],["Who has a key and a lamp?",["The king","The lion","The queen"],"The king"]]}},{"num":6,"title":"Unit 6: Mm Nn Oo","pats":["Mm","Nn","Oo"],"page":40,"words":[["map","Mm","خريطة","🗺️","m","ap","Look at the world map."],["melon","Mm","شمام","🍈","m","elon","Eat a sweet melon."],["mouse","Mm","فأر","🐭","m","ouse","The mouse has the nut."],["nest","Nn","عش","🪺","n","est","A bird builds a nest."],["net","Nn","شبكة","🥅","n","et","Catch it with a net."],["nut","Nn","جوز/بندق","🥜","n","ut","See the brown nut."],["octopus","Oo","أخطبوط","🐙","o","ctopus","A pink octopus swims."],["ostrich","Oo","نعامة","🦤","o","strich","The ostrich hits the nut."],["ox","Oo","ثور","🐂","o","x","The ox hits the nut."]],"story":{"title":"Who Has the Nut?","page":47,"lines":[["See the nut. The ostrich hits the nut.","انظر إلى الجوزة. النعامة تضرب الجوزة."],["See the nut. The ox hits the nut.","انظر إلى الجوزة. الثور يضرب الجوزة."],["Oh no! The mouse has the nut.","أوه لا! الفأر أخذ الجوزة."]],"targets":["nut","ostrich","ox","mouse"],"sight":["has","hits","no","oh","see","the"],"qs":[["Who hits the nut first?",["The ostrich","The mouse","The octopus"],"The ostrich"],["Who has the nut at the end?",["The mouse","The ox","The ostrich"],"The mouse"]]}},{"num":7,"title":"Unit 7: Pp Qq Rr","pats":["Pp","Qq","Rr"],"page":48,"words":[["panda","Pp","باندا","🐼","p","anda","A cute panda eats bamboo."],["pen","Pp","قلم حبر","🖊️","p","en","Write with a green pen."],["piano","Pp","بيانو","🎹","p","iano","Play the black piano."],["queen","Qq","ملكة","👸","q","ueen","The queen wears a crown."],["question","Qq","سؤال","❓","q","uestion","Ask a good question."],["quiet","Qq","هادئ","🤫","q","uiet","Be quiet, please!"],["rabbit","Rr","أرنب","🐰","r","abbit","A gray rabbit hops."],["ring","Rr","خاتم","💍","r","ing","A shiny gold ring."],["robot","Rr","روبوت","🤖","r","obot","A smart robot walks."]],"story":{"title":"The Queen Is Coming!","page":55,"lines":[["Is the panda the queen? No, she is not.","هل الباندا هي الملكة؟ لا، ليست هي."],["Is the rabbit the queen? No, she is not.","هل الأرنب هي الملكة؟ لا، ليست هي."],["Be quiet! The queen is coming!","كونوا هادئين! الملكة قادمة!"]],"targets":["panda","rabbit","quiet","queen"],"sight":["be","coming","is","no","not","she","the"],"qs":[["Who is coming?",["The queen","The robot","The pen"],"The queen"],["What should everyone be?",["Quiet","Loud","Sad"],"Quiet"]]}},{"num":9,"title":"Unit 9: Ss Tt","pats":["Ss","Tt"],"page":60,"words":[["sand","Ss","رمل","🏖️","s","and","Play on the yellow sand."],["soap","Ss","صابون","🧼","s","oap","Wash with clean soap."],["sock","Ss","جورب","🧦","s","ock","Put on your sock."],["sun","Ss","شمس","☀️","s","un","The bright sun shines."],["ten","Tt","عشرة","🔟","t","en","Count up to ten."],["tent","Tt","خيمة","⛺","t","ent","Who is in the tent?"],["tiger","Tt","نمر","🐯","t","iger","It is a big tiger!"],["top","Tt","بلبل/نحلة","🪀","t","op","Spin the wooden top."]],"story":{"title":"In the Tent!","page":67,"lines":[["I see a tent. The sock is on the tent.","أرى خيمة. الجورب على الخيمة."],["I see a tent. The soap is on the tent.","أرى خيمة. الصابون على الخيمة."],["Who is in the tent? It is a tiger!","مَن داخل الخيمة؟ إنه نمر!"]],"targets":["tent","sock","soap","tiger"],"sight":["a","I","in","is","it","on","see","the","who"],"qs":[["Who is inside the tent?",["A tiger","A dog","A mouse"],"A tiger"],["What is on the tent?",["The sock and soap","The sun","Ten tops"],"The sock and soap"]]}},{"num":10,"title":"Unit 10: Uu Vv Ww","pats":["Uu","Vv","Ww"],"page":68,"words":[["umbrella","Uu","مظلة","☂️","u","mbrella","Open your umbrella."],["under","Uu","تحت","⬇️","u","nder","Look under the umbrella."],["up","Uu","أعلى","⬆️","u","p","Look up at the sky."],["vase","Vv","مزهرية","🏺","v","ase","Flowers are in the vase."],["vest","Vv","سترة","🦺","v","est","Wear a blue vest."],["violin","Vv","كمان","🎻","v","iolin","Play the violin."],["watch","Ww","ساعة يد","⌚","w","atch","Check your watch."],["watermelon","Ww","بطيخ","🍉","w","atermelon","Sweet red watermelon."],["window","Ww","نافذة","🪟","w","indow","Open the window."]],"story":{"title":"Under the Umbrella","page":75,"lines":[["Where is my vest? I can't find my vest.","أين سترتي؟ لا أجد سترتي."],["Where is my watch? I can't find my watch.","أين ساعتي؟ لا أجد ساعتي."],["Look! They are under the umbrella!","انظر! إنهما تحت المظلة!"]],"targets":["vest","watch","under","umbrella"],"sight":["are","can't","find","I","is","look","my","the","they","where"],"qs":[["Where are the vest and watch?",["Under the umbrella","In the vase","By the window"],"Under the umbrella"],["What can't the kid find?",["Vest and watch","Violin and vase","Up and down"],"Vest and watch"]]}},{"num":11,"title":"Unit 11: Xx Yy Zz","pats":["Xx","Yy","Zz"],"page":76,"words":[["box","Xx","صندوق","📦","bo","x","Open the brown box."],["fox","Xx","ثعلب","🦊","fo","x","The fox has a yo-yo."],["six","Xx","ستة","6️⃣","si","x","I see number six."],["yacht","Yy","يخت","🛥️","y","acht","Sail on a white yacht."],["yellow","Yy","أصفر","🟡","y","ellow","Lemons are yellow."],["yo-yo","Yy","يويو","🪀","y","o-yo","Play with a red yo-yo."],["zebra","Zz","حمار وحشي","🦓","z","ebra","The zebra has stripes."],["zero","Zz","صفر","0️⃣","z","ero","The number zero."],["zoo","Zz","حديقة حيوان","🦒","z","oo","Go to the big zoo."]],"story":{"title":"Happy at the Zoo","page":83,"lines":[["Look at the fox. He has a yo-yo.","انظر إلى الثعلب. لديه يويو."],["Look at the zebra. He has a box.","انظر إلى الحمار الوحشي. لديه صندوق."],["Look at the fox and the zebra. They are happy.","انظر إلى الثعلب والحمار الوحشي. هما سعيدان."]],"targets":["fox","yo-yo","zebra","box"],"sight":["a","and","are","at","happy","has","he","look","the","they"],"qs":[["What does the fox have?",["A yo-yo","A box","A yacht"],"A yo-yo"],["How do they feel?",["Happy","Sad","Angry"],"Happy"]]}}]},{"id":2,"code":"SP2","title":"School Phonics 2","subtitle":"Short Vowels (CVC)","arTitle":"الكتاب 2: الحركات القصيرة (a, e, i, o, u)","emoji":"🔤","color":"#f59e0b","boardName":"Short Vowel Race 🏁 (سباق الحركات)","nextLabel":"School Phonics 3","sightWords":[["a","أداة نكرة"],["ah","آه"],["and","و"],["at","عند/في"],["does","يفعل (مفرد)"],["from","من"],["good","جيد"],["has","يمتلك (مفرد)"],["have","يمتلك"],["hide","يختبئ"],["his","ملكه"],["hungry","جائع"],["in","في"],["is","يكون"],["it","هو/هي"],["just","فقط"],["likes","يحب"],["look","انظر"],["looks","يبدو"],["makes","يصنع"],["no","لا"],["now","الآن"],["oh","أوه"],["on","على"],["runs","يجري"],["see","يرى"],["sees","يرى (مفرد)"],["that","ذلك"],["the","الـ"],["they","هم"],["what","ماذا"]],"units":[{"num":1,"title":"Unit 1: -an / -at","pats":["an","at"],"page":4,"words":[["can","an","علبة","🥫","c","an","The cat has a can."],["fan","an","مروحة","🪭","f","an","The man has a fan."],["man","an","رجل","👨","m","an","See the tall man."],["pan","an","مقلاة","🍳","p","an","Cook in the pan."],["bat","at","مضرب","🏏","b","at","A wooden bat."],["cat","at","قطة","🐱","c","at","A cat is on the mat."],["hat","at","قبعة","🎩","h","at","A cat is on the hat."],["mat","at","سجادة","🧶","m","at","Sit on the mat."]],"story":{"title":"The Cat and the Fan","page":10,"lines":[["See the cat. The cat has a can.","انظر إلى القطة. القطة لديها علبة."],["See the man. The man has a fan.","انظر إلى الرجل. الرجل لديه مروحة."],["See the cat. The cat likes the man and the fan.","انظر إلى القطة. القطة تحب الرجل والمروحة."]],"targets":["cat","can","man","fan"],"sight":["a","and","has","likes","see","the"],"qs":[["What does the cat have?",["A can","A fan","A pan"],"A can"],["What does the man have?",["A fan","A bat","A hat"],"A fan"]]}},{"num":2,"title":"Unit 2: -ap / -ad / -am","pats":["ap","ad","am"],"page":12,"words":[["cap","ap","كاب","🧢","c","ap","Wear a red cap."],["lap","ap","حجر/ركبة","🦵","l","ap","Sit on Dad's lap."],["map","ap","خريطة","🗺️","m","ap","Dad has a map."],["tap","ap","صنبور","🚰","t","ap","Close the water tap."],["dad","ad","أب","👨","d","ad","Dad is mad."],["sad","ad","حزين","😢","s","ad","Sam is sad."],["dam","am","سد","🏞️","d","am","Look at the big dam."],["jam","am","مربى","🍓","j","am","The jam is on the map."]],"story":{"title":"Dad's Map","page":18,"lines":[["What does Dad have? Dad has a map.","ماذا يملك الأب؟ الأب لديه خريطة."],["What does Sam have? Sam has a ball.","ماذا يملك سام؟ سام لديه كرة."],["Dad is mad. Sam is sad.","الأب غاضب. سام حزين."]],"targets":["Dad","map","Sam","mad","sad"],"sight":["a","does","has","have","is","what"],"qs":[["What does Dad have?",["A map","A cap","A jam jar"],"A map"],["How does Sam feel?",["Sad","Happy","Hungry"],"Sad"]]}},{"num":3,"title":"Unit 3: -et / -ed / -en","pats":["et","ed","en"],"page":20,"words":[["jet","et","طائرة نفاثة","✈️","j","et","The man is in the jet."],["net","et","شبكة","🥅","n","et","The vet gets a net."],["vet","et","طبيب بيطري","🩺","v","et","The vet has a pet."],["wet","et","مبلل","💧","w","et","The fox is wet."],["bed","ed","سرير","🛏️","b","ed","The vet makes a bed."],["red","ed","أحمر","🔴","r","ed","It is a red hen."],["hen","en","دجاجة","🐔","h","en","The hen likes the bed."],["pen","en","قلم حبر","🖊️","p","en","The pen is on the bed."]],"story":{"title":"The Vet and the Hen","page":26,"lines":[["The vet has a pet. It is a red hen.","الطبيب البيطري لديه حيوان أليف. إنها دجاجة حمراء."],["The vet gets a net. The vet gets a mat.","الطبيب يحضر شبكة. الطبيب يحضر سجادة."],["The vet makes a bed. The hen likes the bed.","الطبيب يصنع سريراً. الدجاجة تحب السرير."]],"targets":["vet","pet","red","hen","net","bed"],"sight":["a","has","is","it","likes","makes","the"],"qs":[["What pet does the vet have?",["A red hen","A wet fox","A cat"],"A red hen"],["What does the vet make?",["A bed","A jet","A pen"],"A bed"]]}},{"num":5,"title":"Unit 5: -ip / -it / -ix","pats":["ip","it","ix"],"page":32,"words":[["dip","ip","صلصة غمس","🥣","d","ip","The dip is good!"],["hip","ip","ورك","🧍","h","ip","The cat hits his hip."],["rip","ip","يمزق","📄","r","ip","Don't rip the paper."],["zip","ip","سحاب","🤐","z","ip","They zip the bag."],["hit","it","يضرب","⚾","h","it","Hit the ball!"],["sit","it","يجلس","🪑","s","it","They sit in the dip."],["mix","ix","يخلط","🥄","m","ix","They mix the eggs."],["six","ix","ستة","6️⃣","s","ix","The man has six dips."]],"story":{"title":"Six Dips!","page":38,"lines":[["The man has fish. The man has six dips.","الرجل لديه سمك. الرجل لديه ست صلصات."],["The cat hits his hip. Oh no! The dips mix!","القطة تضرب وركه. أوه لا! الصلصات تختلط!"],["They sit in the dip. \"Oh! The dip is good!\"","يجلسان في الصلصة. \"أوه! الصلصة لذيذة!\""]],"targets":["six","dips","hits","hip","mix","sit"],"sight":["good","has","his","in","is","no","oh","the","they"],"qs":[["How many dips does the man have?",["Six","Ten","Two"],"Six"],["What hits his hip?",["The cat","The dog","The hen"],"The cat"]]}},{"num":6,"title":"Unit 6: -in / -id / -ig","pats":["in","id","ig"],"page":40,"words":[["bin","in","سلة مهملات","🗑️","b","in","The kid is in the bin!"],["fin","in","زعنفة","🦈","f","in","The dog has a fin!"],["pin","in","دبوس","📌","p","in","Pop the ball with a pin."],["win","in","يفوز","🏆","w","in","Work hard to win!"],["kid","id","طفل","🧒","k","id","A kid has a wig."],["lid","id","غطاء","🫖","l","id","A lid is on the bin."],["dig","ig","يحفر","⛏️","d","ig","Dig in the sand."],["wig","ig","باروكة شعر","💇","w","ig","The kid likes the wig."]],"story":{"title":"The Dog's Fin","page":46,"lines":[["A kid has a wig. The kid likes the wig.","طفلة لديها باروكة. الطفلة تحب الباروكة."],["The kid sees a fin. The kid is in the bin!","الطفلة ترى زعنفة. الطفلة تختبئ في السلة!"],["Oh, look! The dog has a fin!","أوه، انظر! الكلب يرتدي زعنفة!"]],"targets":["kid","wig","fin","bin"],"sight":["a","has","in","is","likes","look","oh","sees","the"],"qs":[["Where does the kid hide?",["In the bin","On the bed","In a box"],"In the bin"],["Who really has the fin?",["The dog","A shark","The cat"],"The dog"]]}},{"num":7,"title":"Unit 7: -op / -ob / -od","pats":["op","ob","od"],"page":48,"words":[["cop","op","شرطي","👮","c","op","The cop sees Bob."],["hop","op","يقفز","🐇","h","op","The kids hop."],["mop","op","ممسحة","🧹","m","op","The cop has a mop."],["pop","op","يفرقع","🎈","p","op","The balloon goes pop!"],["cob","ob","كوز ذرة","🌽","c","ob","Bob has the cobs."],["rob","ob","يسرق","🕵️","r","ob","Don't rob the store."],["nod","od","يومئ برأسه","🙂","n","od","Nod your head."],["rod","od","عصا/قضيب","🦯","r","od","Bob hits the rod."]],"story":{"title":"Bob and the Cop","page":54,"lines":[["Bob has the cobs. The cop sees Bob.","بوب معه أكواز الذرة. الشرطي يرى بوب."],["Bob sees the cop. Bob runs from the cop.","بوب يرى الشرطي. بوب يجري من الشرطي."],["Bob hits the rod. The cop gets Bob.","بوب يصطدم بالعصا. الشرطي يمسك ببوب."]],"targets":["Bob","cobs","cop","rod"],"sight":["from","has","runs","sees","the"],"qs":[["What does Bob have?",["The cobs","A mop","A wig"],"The cobs"],["What does Bob hit?",["The rod","The bin","The bed"],"The rod"]]}},{"num":9,"title":"Unit 9: -ot / -ox / -og","pats":["ot","ox","og"],"page":60,"words":[["cot","ot","سرير صغير","🛏️","c","ot","The fox is on the cot."],["dot","ot","نقطة","🔵","d","ot","The dog has dots."],["hot","ot","ساخن","🔥","h","ot","The dog has a hot pot."],["pot","ot","قدر","🍲","p","ot","The pot is on the cot."],["box","ox","صندوق","📦","b","ox","The fox is on the box."],["fox","ox","ثعلب","🦊","f","ox","Now the fox is hungry."],["dog","og","كلب","🐶","d","og","The dog has logs."],["log","og","جذع شجرة","🪵","l","og","Sit on the log."]],"story":{"title":"The Hot Pot","page":66,"lines":[["The dog has logs. The fox is on the cot.","الكلب لديه أخشاب. الثعلب على السرير."],["The dog has a pot. The fox is on the box.","الكلب لديه قدر. الثعلب على الصندوق."],["The dog has a hot pot. Now the fox is hungry.","الكلب لديه قدر ساخن. الآن الثعلب جائع."]],"targets":["dog","logs","fox","cot","pot","box","hot"],"sight":["a","has","hungry","is","now","on","the"],"qs":[["What does the dog have?",["A hot pot","A big map","Six dips"],"A hot pot"],["How does the fox feel now?",["Hungry","Wet","Sad"],"Hungry"]]}},{"num":10,"title":"Unit 10: -ug / -ub / -ud","pats":["ug","ub","ud"],"page":68,"words":[["bug","ug","حشرة/خنفساء","🐞","b","ug","Ah! It is just a bug!"],["hug","ug","يعانق","🤗","h","ug","The dogs hug in the tub."],["mug","ug","كوب كبير","☕","m","ug","What is in the mug?"],["rug","ug","بساط/سجادة","🧶","r","ug","Hide under the rug."],["rub","ub","يفرك","🧼","r","ub","Rub your hands."],["tub","ub","حوض استحمام","🛁","t","ub","The dogs are in the tub."],["bud","ud","برعم","🌱","b","ud","A little flower bud."],["mud","ud","طين","🟤","m","ud","The bug is in the mud."]],"story":{"title":"Just a Bug!","page":74,"lines":[["What is that? The dogs hide under the rug.","ما ذلك؟ الكلاب تختبئ تحت البساط."],["What is that? The dogs hug in the tub.","ما ذلك؟ الكلاب تتعانق في الحوض."],["What is in the mug? Ah! It is just a bug!","ماذا يوجد في الكوب؟ آه! إنها مجرد حشرة!"]],"targets":["rug","hug","tub","mug","bug"],"sight":["a","ah","hide","in","is","it","just","that","the","what"],"qs":[["Where do the dogs hide first?",["Under the rug","In the mud","On the box"],"Under the rug"],["What was inside the mug?",["A bug","A fox","A nut"],"A bug"]]}},{"num":11,"title":"Unit 11: -un / -up / -ut","pats":["un","up","ut"],"page":76,"words":[["bun","un","خبز مستدير","🥯","b","un","The pup has a bun."],["fun","un","مرح","🎉","f","un","It looks fun."],["run","un","يجري","🏃","r","un","Kids run on the rug."],["sun","un","شمس","☀️","s","un","The sun is hot."],["cup","up","كوب","🥤","c","up","Drink from a cup."],["pup","up","جرو","🐶","p","up","Look at the cute pup!"],["cut","ut","يقطع","✂️","c","ut","They cut the nut."],["nut","ut","جوز/بندق","🥜","n","ut","The man has nuts."]],"story":{"title":"The Pup and the Bun","page":82,"lines":[["The man has nuts. The kid has buns.","الرجل لديه بندق. الطفل لديه خبز."],["It looks fun. It looks fun.","يبدو الأمر ممتعاً! يبدو ممتعاً!"],["Look at the pup! The pup has a bun.","انظر إلى الجرو! الجرو أخذ قطعة خبز."]],"targets":["nuts","buns","fun","pup","bun"],"sight":["a","at","has","it","look","looks","the"],"qs":[["What does the pup have?",["A bun","A cup","A bug"],"A bun"],["What does the man have?",["Nuts","Logs","Cobs"],"Nuts"]]}}]},{"id":3,"code":"SP3","title":"School Phonics 3","subtitle":"Long Vowels & Double Consonants","arTitle":"الكتاب 3: الحروف الطويلة والسواكن المزدوجة","emoji":"🚀","color":"#7c3aed","boardName":"Mole the Digger & Jungle Adventure 🌴","nextLabel":"School Phonics 4","sightWords":[["a","أداة نكرة"],["again","مرة أخرى"],["are","يكونون"],["at","عند/في"],["by","بجانب"],["doesn't","لا يفعل"],["finds","يجد"],["from","من"],["has","يمتلك (مفرد)"],["he","هو"],["her","ملكها"],["his","ملكه"],["is","يكون"],["it","هو/هي"],["jumps","يقفز"],["likes","يحب"],["look","انظر"],["makes","يصنع"],["meets","يقابل"],["no","لا"],["not","ليس"],["now","الآن"],["oh","أوه"],["on","على"],["over","فوق"],["saves","ينقذ"],["see","يرى"],["sees","يرى (مفرد)"],["she","هي"],["takes","يأخذ"],["that","ذلك"],["the","الـ"],["turns off","يطفئ"],["walks","يمشي"],["wants","يريد"],["what","ماذا"],["with","مع"],["wow","واو"],["yay","ياي"]],"units":[{"num":1,"title":"Unit 1: ake ame ape ave","pats":["ake","ame","ape","ave"],"page":4,"words":[["cake","ake","كيكة","🎂","c","ake","Dave has a cake."],["lake","ake","بحيرة","🏞️","l","ake","The dog is by the lake."],["game","ame","لعبة","🎲","g","ame","Play a fun game."],["name","ame","اسم","📛","n","ame","His name is on the box."],["cape","ape","عباءة بطل","🦸","c","ape","The kid has a red cape."],["tape","ape","شريط لاصق","📼","t","ape","The tape is on the mat."],["cave","ave","كهف","🕳️","c","ave","The man is in the cave."],["wave","ave","موجة","🌊","w","ave","The cake is a wave."]],"story":{"title":"Dave's Wave Cake","page":10,"lines":[["Dave has a box. His name is on the box.","ديف لديه صندوق. اسمه مكتوب على الصندوق."],["Dave has a cake. The cake is a wave.","ديف لديه كيكة. الكيكة على شكل موجة."],["Oh, what is that? A bug is on the wave!","أوه، ما ذلك؟ توجد حشرة على الموجة!"]],"targets":["Dave","name","cake","wave"],"sight":["a","has","his","is","oh","on","that","the","what"],"qs":[["What shape is Dave's cake?",["A wave","A cave","A lake"],"A wave"],["What is on the wave?",["A bug","A dog","Tape"],"A bug"]]}},{"num":2,"title":"Unit 2: ide ike ine ite","pats":["ide","ike","ine","ite"],"page":12,"words":[["hide","ide","يختبئ","🙈","h","ide","Hide behind the tree."],["ride","ide","يركب","🚲","r","ide","The fox rides the bike."],["bike","ike","دراجة","🚲","b","ike","Ride a blue bike."],["hike","ike","يتنزه سيراً","🚶","h","ike","They hike to the dam."],["line","ine","خط","➖","l","ine","The cat is on the line."],["nine","ine","تسعة","9️⃣","n","ine","A nine is on the cap."],["bite","ite","يعض","🍎","b","ite","The kids bite the apples."],["kite","ite","طائرة ورقية","🪁","k","ite","The ant rides the kite."]],"story":{"title":"The Fox and the Ant Race","page":18,"lines":[["The fox rides the bike. The ant rides the kite.","الثعلب يركب الدراجة. النملة تركب الطائرة الورقية."],["The fox sees the line. The fox doesn't see the kite.","الثعلب يرى خط النهاية. الثعلب لا يرى الطائرة الورقية."],["Oh no! The fox sees the ant. The ant is on the line.","أوه لا! الثعلب يرى النملة. النملة على خط النهاية."]],"targets":["rides","bike","kite","line"],"sight":["doesn't","is","no","oh","on","see","sees","the"],"qs":[["What does the ant ride?",["The kite","The bike","A horse"],"The kite"],["Who reaches the finish line?",["The ant","The fox","The cat"],"The ant"]]}},{"num":3,"title":"Unit 3: ole ome one ope","pats":["ole","ome","one","ope"],"page":20,"words":[["hole","ole","حفرة","🕳️","h","ole","The dog sees a hole."],["mole","ole","خلد","🐹","m","ole","The mole is mad."],["dome","ome","قبة","🕌","d","ome","Look at the big dome!"],["home","ome","منزل","🏠","h","ome","The holes are his home!"],["bone","one","عظمة","🦴","b","one","He hides his bone."],["cone","one","مخروط","🍦","c","one","Hop over the cone."],["hope","ope","يأمل","🌟","h","ope","She hopes for a dress."],["rope","ope","حبل","🪢","r","ope","She hides her rope."]],"story":{"title":"The Mole's Home","page":26,"lines":[["The dog sees a hole. He hides his bone.","الكلب يرى حفرة. يخفي عظمته."],["The cat sees a hole. She hides her rope.","القطة ترى حفرة. تخفي حبلها."],["The mole is mad. The holes are his home!","الخلد غاضب. الحفر هي بيته!"]],"targets":["hole","bone","rope","mole","holes","home"],"sight":["a","are","he","her","his","is","sees","she","the"],"qs":[["What does the cat hide?",["Her rope","Her bone","A cone"],"Her rope"],["Why is the mole mad?",["The holes are his home","He lost a kite","It is raining"],"The holes are his home"]]}},{"num":4,"title":"Unit 4: ube ute ule une","pats":["ube","ute","ule","une"],"page":28,"words":[["cube","ube","مكعب","🧊","c","ube","The mule sees a cube."],["tube","ube","أنبوب/عوامة","🛟","t","ube","Swim with a pink tube."],["cute","ute","لطيف","🐱","c","ute","What a cute kitten!"],["mute","ute","صامت","🔇","m","ute","The cube is mute."],["mule","ule","بغل","🫏","m","ule","The mule hikes the dune."],["dune","une","كثيب رملي","🏜️","d","une","Look at the big dune."],["tune","une","لحن","🎵","t","une","The cube makes a tune."],["June","une","يونيو","📅","J","une","Month 6 is June."]],"story":{"title":"The Mule's Music Cube","page":34,"lines":[["The mule hikes the dune. The mule sees a cube.","البغل يتسلق الكثيب الرملي. يرى مكعباً."],["The cube is mute. The mule hits the cube.","المكعب صامت. البغل يركل المكعب."],["Yay! The cube makes a tune. The mule likes the tune.","ياي! المكعب يعزف لحناً. البغل يحب اللحن."]],"targets":["mule","dune","cube","mute","tune"],"sight":["a","is","likes","makes","sees","the","yay"],"qs":[["What is wrong with the cube at first?",["It is mute","It is wet","It is broken"],"It is mute"],["What happens after the mule hits it?",["It makes a tune","It hides","It rolls home"],"It makes a tune"]]}},{"num":6,"title":"Unit 6: bl cl gl pl","pats":["bl","cl","gl","pl"],"page":40,"words":[["black","bl","أسود","⚫","bl","ack","The kid has a black glass."],["blue","bl","أزرق","🔵","bl","ue","Look at the blue hat."],["clap","cl","يصفق","👏","cl","ap","The king claps."],["clock","cl","ساعة حائط","⏰","cl","ock","The man has a clock."],["glass","gl","كوب زجاج","🥛","gl","ass","The glass is blue!"],["glue","gl","غراء/صمغ","🧪","gl","ue","The kid has the glue."],["plane","pl","طائرة","✈️","pl","ane","The plane is fast."],["plant","pl","نبات","🪴","pl","ant","The plant is on the bike."]],"story":{"title":"The Magic Blue Glass","page":46,"lines":[["The kid has a black glass. The kid claps. Clap!","الطفل لديه كوب أسود. يصفق الطفل. تصفيقة!"],["The glass is blue! The kid claps again. Clap! Clap!","أصبح الكوب أزرق! يصفق الطفل مجدداً. تصفيقتان!"],["Now the kid is blue! The king claps.","الآن الطفل أصبح أزرق! الملك يصفق."]],"targets":["black","glass","claps","clap","blue"],"sight":["a","again","has","is","now","the"],"qs":[["What color was the glass first?",["Black","Blue","Green"],"Black"],["Who becomes blue at the end?",["The kid","The king","The plant"],"The kid"]]}},{"num":7,"title":"Unit 7: dr fr pr tr","pats":["dr","fr","pr","tr"],"page":48,"words":[["dragon","dr","تنين","🐉","dr","agon","The dragon is on the truck."],["drum","dr","طبلة","🥁","dr","um","Play the loud drum."],["frog","fr","ضفدع","🐸","fr","og","The dragon has a frog."],["frost","fr","صقيع","❄️","fr","ost","Look at the frost on the bud."],["print","pr","يطبع","🖨️","pr","int","He prints a dragon."],["prize","pr","جائزة","🏆","pr","ize","The kid has a prize."],["truck","tr","شاحنة","🚚","tr","uck","A blue truck."],["trumpet","tr","بوق","🎺","tr","umpet","The man plays the trumpet."]],"story":{"title":"The Prince and the Frog","page":54,"lines":[["The dragon is on the truck. The dragon has a frog.","التنين على الشاحنة. التنين يمسك بضفدع."],["The prince sees the dragon. The prince hits the dragon.","الأمير يرى التنين. الأمير يضرب التنين."],["The prince saves the frog. Wow! The frog is a princess!","الأمير ينقذ الضفدع. واو! الضفدع أميرة!"]],"targets":["dragon","truck","frog","prince","princess"],"sight":["a","has","is","on","saves","sees","the","wow"],"qs":[["Where is the dragon?",["On the truck","In the cave","At the bank"],"On the truck"],["Who is the frog really?",["A princess","A witch","A dragon"],"A princess"]]}},{"num":8,"title":"Unit 8: sm sn st sw","pats":["sm","sn","st","sw"],"page":56,"words":[["smell","sm","يشم","🌸","sm","ell","Clara smells the smoke."],["smoke","sm","دخان","💨","sm","oke","Look at the smoke!"],["snake","sn","ثعبان","🐍","sn","ake","The snake is black."],["snore","sn","يشخر","😴","sn","ore","He snores in bed."],["stop","st","توقف","🛑","st","op","The cop stops the truck."],["stove","st","موقد/بوتاجاز","🍳","st","ove","Turn off the stove."],["swan","sw","بجعة","🦢","sw","an","The swan is in the lake."],["swim","sw","يسبح","🏊","sw","im","Nine frogs swim."]],"story":{"title":"Smoke on the Stove","page":62,"lines":[["Look at the smoke! Clara smells the smoke.","انظر إلى الدخان! كلارا تشم الدخان."],["Look at the stove! Clara sees the smoke from the stove.","انظر إلى الموقد! كلارا ترى الدخان من الموقد."],["Clara turns off the stove. \"Oh, the swans are black!\"","كلارا تطفئ الموقد. \"أوه، الكعك على شكل بجع أسود!\""]],"targets":["smoke","smells","stove","swans"],"sight":["are","at","from","look","oh","sees","the","turns off"],"qs":[["Where is the smoke coming from?",["The stove","The lake","The truck"],"The stove"],["What color did the swans turn?",["Black","White","Pink"],"Black"]]}},{"num":9,"title":"Unit 9: ng nk","pats":["ing","ang/ong","ink","ank/unk"],"page":64,"words":[["king","ing","ملك","🤴","k","ing","Now the man is a king!"],["ring","ing","خاتم","💍","r","ing","He finds a pink ring."],["fang","ang/ong","ناب","🦷","f","ang","Look at the sharp fang."],["long","ang/ong","طويل","📏","l","ong","He finds a long robe."],["pink","ink","وردي","🩷","p","ink","The line is pink."],["wink","ink","يغمز","😉","w","ink","The king winks."],["bank","ank/unk","بنك","🏦","b","ank","The man walks by the bank."],["junk","ank/unk","خردة/أشياء قديمة","🗑️","j","unk","He sees junk."]],"story":{"title":"The King by the Bank","page":70,"lines":[["The man walks by the bank. He sees junk.","الرجل يمشي بجانب البنك. يرى أشياء قديمة."],["He finds a pink ring. He finds a long robe.","يجد خاتماً وردياً. يجد رداءً طويلاً."],["Now the man is a king! The king winks.","الآن الرجل أصبح ملكاً! الملك يغمز."]],"targets":["bank","junk","pink","ring","long","king","winks"],"sight":["a","by","finds","he","is","now","sees","the","walks"],"qs":[["What color is the ring?",["Pink","Blue","Black"],"Pink"],["Where does the man walk?",["By the bank","In a cave","On a dune"],"By the bank"]]}},{"num":10,"title":"Unit 10: ch sh","pats":["ch","sh"],"page":72,"words":[["chick","ch","كتكوت","🐥","ch","ick","The chick eats a cherry."],["cherry","ch","كرز","🍒","ch","erry","A sweet red cherry."],["bench","ch","مقعد خشبي","🪑","ben","ch","The frog is on the bench."],["catch","ch","يمسك","🧤","cat","ch","The cat catches the fish."],["ship","sh","سفينة","🚢","sh","ip","Look at the white ship."],["shop","sh","متجر","🏪","sh","op","The shop is by the lake."],["brush","sh","فرشاة","🖌️","bru","sh","A brush is on the drum."],["fish","sh","سمكة","🐟","fi","sh","The cat sees a fish."]],"story":{"title":"The Cat and the Fish","page":78,"lines":[["The cat sees a fish. The cat wants the fish.","القطة ترى سمكة. القطة تريد السمكة."],["Pop! It is not a fish. The cat is sad.","بوب! ليست سمكة حقيقية. القطة حزينة."],["The cat jumps on the bench. The cat catches the fish.","تقفز القطة على المقعد. تمسك القطة بالسمكة."]],"targets":["fish","bench","catches"],"sight":["a","is","it","jumps","not","on","sees","the","wants"],"qs":[["Where does the cat jump?",["On the bench","On the ship","In the shop"],"On the bench"],["What does the cat want?",["The fish","A chick","A brush"],"The fish"]]}},{"num":11,"title":"Unit 11: th ph wh","pats":["th","ph","wh"],"page":80,"words":[["thick","th","سميك","📕","th","ick","A thick book."],["thin","th","رفيع/نحيف","📏","th","in","The rope is thin."],["bath","th","حمام","🛁","ba","th","The kid takes a bath."],["math","th","رياضيات","➕","ma","th","I love math class."],["phone","ph","هاتف","📱","ph","one","Smith has a phone."],["photo","ph","صورة","📸","ph","oto","Take a photo with Beth."],["whale","wh","حوت","🐋","wh","ale","Beth is a white whale."],["white","wh","أبيض","⚪","wh","ite","Look at the white ship."]],"story":{"title":"Smith and Beth","page":86,"lines":[["Smith meets Beth. Beth is a white whale.","سميث يقابل بيث. بيث حوت أبيض."],["Smith has a phone. Smith takes a photo with Beth.","سميث لديه هاتف. يلتقط صورة مع بيث."],["Smith has a thin rod. Beth jumps over the rod.","سميث لديه عصا رفيعة. بيث تقفز فوق العصا."]],"targets":["Smith","Beth","white","whale","phone","photo","thin"],"sight":["a","has","is","jumps","meets","over","takes","the","with"],"qs":[["Who is Beth?",["A white whale","A thin frog","A black cat"],"A white whale"],["What does Smith take?",["A photo","A bath","A ship"],"A photo"]]}}]},{"id":4,"code":"SP4","title":"School Phonics 4","subtitle":"Double Letter Vowels","arTitle":"الكتاب 4: الحروف المتحركة المزدوجة","emoji":"🌟","color":"#0284c7","boardName":"Space Train 🚄 (قطار الفضاء)","nextLabel":"Higher Level English Course","sightWords":[["a","أداة نكرة"],["aha","أها"],["an","أداة نكرة"],["and","و"],["are","يكونون"],["at","في/عند"],["down","أسفل"],["drop","يسقط"],["eating","يأكل"],["flies","يطير (مفرد)"],["fly","يطير"],["follows","يتبع"],["for","لأجل"],["got","حصل على"],["has","يمتلك"],["he","هو"],["high","عالٍ"],["how many","كم عدد"],["in","في"],["is","يكون"],["it","هو/هي"],["it's","إنه"],["jumps","يقفز"],["like","مثل/يحب"],["look","انظر"],["makes","يصنع"],["my","ملكي"],["not","ليس"],["now","الآن"],["oh","أوه"],["on","على"],["one","واحد"],["opens","يفتح"],["puts","يضع"],["says","يقول"],["shouts","يصيح"],["show","عرض"],["starts","يبدأ"],["takes","يأخذ"],["that","ذلك"],["the","الـ"],["there","هناك"],["they","هم"],["three","ثلاثة"],["time","وقت"],["to","إلى"],["too","أيضاً"],["two","اثنان"],["uh-oh","أوه لا"],["wait","انتظر"],["waits","ينتظر"],["wants","يريد"],["watches","يشاهد"],["wears","يرتدي"],["where","أين"],["who","مَن"],["with","مع"],["wow","واو"],["you","أنت"]],"units":[{"num":1,"title":"Unit 1: ee ea","pats":["ee","ea"],"page":4,"words":[["bee","ee","نحلة","🐝","b","ee","The bee sees a seed."],["green","ee","أخضر","🟢","gr","een","It is a green frog!"],["seed","ee","بذرة","🌰","s","eed","The bee takes the seed."],["tree","ee","شجرة","🌳","tr","ee","The kids bike to the tree."],["leaf","ea","ورقة شجر","🍃","l","eaf","The bee sits on the leaf."],["meat","ea","لحم","🍖","m","eat","Cook the meat in the pan."],["sea","ea","بحر","🌊","s","ea","They see a seal in the sea."],["seal","ea","فقمة","🦭","s","eal","A seal plays with a ball."]],"story":{"title":"The Bee and the Green Leaf","page":10,"lines":[["The bee sees a seed. The bee takes the seed.","النحلة ترى بذرة. النحلة تأخذ البذرة."],["The bee sees a green leaf. The bee sits on the leaf.","النحلة ترى ورقة شجر خضراء. تجلس النحلة عليها."],["Oh, it is not a green leaf. It is a green frog!","أوه، ليست ورقة شجر خضراء. إنه ضفدع أخضر!"]],"targets":["bee","sees","seed","green","leaf"],"sight":["a","is","it","not","oh","on","takes","the"],"qs":[["What was the green leaf really?",["A green frog","A green tree","A seal"],"A green frog"],["What did the bee take?",["A seed","Meat","A leaf"],"A seed"]]}},{"num":2,"title":"Unit 2: oa ow","pats":["oa","ow"],"page":12,"words":[["coat","oa","معطف","🧥","c","oat","The man has a coat."],["goat","oa","ماعز","🐐","g","oat","The goat opens the window."],["road","oa","طريق","🛣️","r","oad","Look at the chick on the road."],["toast","oa","توست محمص","🍞","t","oast","The dog eats the toast."],["bowl","ow","وعاء/سلطانية","🥣","b","owl","A bowl is on the box."],["snow","ow","ثلج","❄️","sn","ow","The goat catches the snow."],["window","ow","نافذة","🪟","wind","ow","The window is yellow."],["yellow","ow","أصفر","🟡","yell","ow","Yellow paint."]],"story":{"title":"Is It Snowing?","page":18,"lines":[["\"Is it snowing?\" The goat opens the window.","\"هل تثلج؟\" الماعز تفتح النافذة."],["The goat catches the snow. Oh, the snow pops!","الماعز تمسك بالثلج. أوه، الثلج يفرقع!"],["Look at the chick on the road. The chick makes soap bubbles!","انظر إلى الكتكوت على الطريق. الكتكوت يصنع فقاعات صابون!"]],"targets":["snowing","goat","window","snow","road","soap"],"sight":["at","is","it","look","makes","oh","on","opens","the"],"qs":[["What did the goat think the bubbles were?",["Snow","Rain","Toast"],"Snow"],["Who made the soap bubbles?",["The chick","The dog","The seal"],"The chick"]]}},{"num":3,"title":"Unit 3: ai ay","pats":["ai","ay"],"page":20,"words":[["mail","ai","بريد","✉️","m","ail","The man gets the mail."],["nail","ai","مسمار","🔩","n","ail","A sharp metal nail."],["rain","ai","مطر","🌧️","r","ain","Now it is raining."],["train","ai","قطار","🚂","tr","ain","Jay makes a train."],["clay","ay","صلصال","🏺","cl","ay","Jay plays with clay."],["gray","ay","رمادي","🔘","gr","ay","The goat is gray."],["hay","ay","قش","🌾","h","ay","Ray plays with hay."],["play","ay","يلعب","🎮","pl","ay","Kids play together."]],"story":{"title":"The Hay Umbrella","page":26,"lines":[["Jay plays with clay. Ray plays with hay.","جاي يلعب بالصلصال. راي يلعب بالقش."],["Jay makes a train. Ray makes an umbrella.","جاي يصنع قطاراً. راي يصنع مظلة."],["Now it is raining. \"Get under my hay,\" Ray shouts.","الآن السماء تمطر. \"احتمِ تحت القش\"، يصيح راي."]],"targets":["Jay","plays","clay","Ray","hay","train","raining"],"sight":["a","an","is","it","makes","my","now","shouts","with"],"qs":[["What does Jay make?",["A train","An umbrella","A house"],"A train"],["What does Ray use as an umbrella?",["Hay","Clay","Mail"],"Hay"]]}},{"num":5,"title":"Unit 5: oi oy","pats":["oi","oy"],"page":32,"words":[["boil","oi","يغلي","🍲","b","oil","The boy boils soybeans."],["coin","oi","عملة معدنية","🪙","c","oin","The kid has a coin."],["point","oi","يشير","👉","p","oint","The cat points to the toilet."],["toilet","oi","مرحاض","🚽","t","oilet","Go to the toilet."],["boy","oy","ولد","👦","b","oy","The boy makes toast."],["joy","oy","فرح","😄","j","oy","Jump with joy!"],["soybean","oy","فول الصويا","🫘","s","oybean","Boil the soybeans."],["toy","oy","لعبة","🧸","t","oy","The toy is on the bench."]],"story":{"title":"Uh-Oh, Boy!","page":38,"lines":[["The boy boils soybeans. The boy makes toast.","الولد يغلي فول الصويا. الولد يصنع التوست."],["The boy starts eating. The cat watches the boy.","الولد يبدأ الأكل. القطة تراقب الولد."],["Uh-oh, the boy stops eating! The cat points to the toilet.","أوه لا، الولد يتوقف عن الأكل! القطة تشير إلى المرحاض."]],"targets":["boy","boils","soybeans","points","toilet"],"sight":["eating","makes","starts","the","to","uh-oh","watches"],"qs":[["What did the boy boil?",["Soybeans","Meat","Milk"],"Soybeans"],["Where does the cat point?",["To the toilet","To the road","To the train"],"To the toilet"]]}},{"num":6,"title":"Unit 6: ow ou","pats":["ow","ou"],"page":40,"words":[["brown","ow","بني","🟤","br","own","The brown cow sees owls."],["cow","ow","بقرة","🐄","c","ow","The cow is brown."],["crown","ow","تاج","👑","cr","own","A shiny gold crown."],["owl","ow","بومة","🦉","ow","l","The owl is in the tree."],["cloud","ou","سحابة","☁️","cl","oud","That is a cloud!"],["count","ou","يعُد","🔢","c","ount","The cow counts the owls."],["house","ou","منزل","🏠","h","ouse","A house is by the road."],["mouth","ou","فم","👄","m","outh","Point to your mouth."]],"story":{"title":"Counting Owls","page":46,"lines":[["The brown cow sees owls. \"How many owls are there?\"","البقرة البنية ترى بوماً. \"كم عدد البوم هناك؟\""],["The black cow counts the owls. \"One, two, three!\"","البقرة السوداء تعد البوم. \"واحد، اثنان، ثلاثة!\""],["\"Wait, there are two owls!\" says the brown cow. \"That is a cloud!\"","\"انتظر، يوجد بومتان فقط!\" تقول البقرة البنية. \"تلك سحابة!\""]],"targets":["brown","cow","owls","counts","cloud"],"sight":["a","are","how many","is","one","says","that","the","there","three","two","wait"],"qs":[["How many owls are really there?",["Two","Three","Four"],"Two"],["What was the third thing?",["A cloud","A crown","A house"],"A cloud"]]}},{"num":7,"title":"Unit 7: ir er ur","pats":["ir","er","ur"],"page":48,"words":[["bird","ir","طائر","🐦","b","ird","A bird is on the turtle."],["girl","ir","بنت","👧","g","irl","The girl wears a purple wig."],["shirt","ir","قميص","👕","sh","irt","The shirt is purple."],["skirt","ir","تنورة","👗","sk","irt","The teacher wears a skirt."],["singer","er","مغني","🎤","sing","er","Wow! They are singers."],["teacher","er","معلم","👨‍🏫","teach","er","Thank you, teacher!"],["purple","ur","بنفسجي","🟣","p","urple","A purple wig."],["turtle","ur","سلحفاة","🐢","t","urtle","A turtle is under the tree."]],"story":{"title":"Show Time!","page":54,"lines":[["The girl wears a purple wig. The girl has a bird and a turtle.","البنت ترتدي باروكة بنفسجية. البنت لديها طائر وسلحفاة."],["The bird wears a green wig. The turtle wears a yellow wig.","الطائر يرتدي باروكة خضراء. السلحفاة ترتدي باروكة صفراء."],["Wow! They are singers. It's show time!","واو! إنهم مغنون. حان وقت العرض!"]],"targets":["girl","purple","bird","turtle","singers"],"sight":["a","and","are","has","it's","show","the","they","time","wears","wow"],"qs":[["What color is the girl's wig?",["Purple","Green","Yellow"],"Purple"],["What are the girl, bird, and turtle?",["Singers","Teachers","Farmers"],"Singers"]]}},{"num":9,"title":"Unit 9: ar or","pats":["ar","or"],"page":60,"words":[["car","ar","سيارة","🚗","c","ar","The man is by the car."],["farmer","ar","فلاح","👨‍🌾","f","armer","The farmer sees the horse."],["park","ar","حديقة عامة","🏞️","p","ark","The kids play in the park."],["star","ar","نجمة","⭐","st","ar","The stars drop like rain!"],["corn","or","ذرة","🌽","c","orn","The horse eats the corn."],["fork","or","شوكة","🍴","f","ork","The cook has a fork."],["horse","or","حصان","🐴","h","orse","The horse sees the stars."],["north","or","شمال","🧭","n","orth","Point to the north."]],"story":{"title":"Following the Stars","page":66,"lines":[["The horse sees the stars. The farmer sees the horse.","الحصان يرى النجوم. الفلاح يرى الحصان."],["The horse follows the stars. The farmer follows the horse.","الحصان يتبع النجوم. الفلاح يتبع الحصان."],["The horse stops at the park. The farmer stops at the park too. The stars drop like rain!","يتوقف الحصان في الحديقة. ويتوقف الفلاح أيضاً. النجوم تتساقط مثل المطر!"]],"targets":["horse","stars","farmer","park"],"sight":["at","drop","follows","like","the","too"],"qs":[["Where do they stop?",["At the park","At the farm","At the zoo"],"At the park"],["What do the stars drop like?",["Rain","Snow","Corn"],"Rain"]]}},{"num":10,"title":"Unit 10: oo (short/long)","pats":["oo (short)","oo (long)"],"page":68,"words":[["book","oo (short)","كتاب","📖","b","ook","The goose looks at the book."],["cook","oo (short)","طباخ","👨‍🍳","c","ook","The cook has the corn."],["foot","oo (short)","قدم","🦶","f","oot","His foot is on the window."],["wood","oo (short)","خشب","🪵","w","ood","He puts wood on the coil."],["goose","oo (long)","إوزة","🪿","g","oose","The goose flies high!"],["moon","oo (long)","قمر","🌙","m","oon","The goose looks at the moon."],["pool","oo (long)","مسبح","🏊","p","ool","A goose is at the pool."],["zoo","oo (long)","حديقة حيوان","🦁","z","oo","The kids go to the zoo."]],"story":{"title":"The Goose Flies High","page":74,"lines":[["The goose looks at the moon. He wants to fly high.","الإوزة تنظر إلى القمر. تريد أن تطير عالياً."],["The goose looks at the book. He has an idea!","الإوزة تنظر إلى الكتاب. لديها فكرة!"],["The goose puts a coil down. He puts wood on the coil. The goose jumps. The goose flies high!","تضع زنبركاً وخشباً. تقفز الإوزة. الإوزة تطير عالياً!"]],"targets":["goose","looks","moon","book","wood"],"sight":["a","an","at","down","flies","fly","has","he","high","jumps","on","puts","the","to","wants"],"qs":[["What does the goose want to do?",["Fly high","Cook corn","Swim in a pool"],"Fly high"],["What does he put on the coil?",["Wood","A book","A fork"],"Wood"]]}},{"num":11,"title":"Unit 11: ie (/aɪ/ & /iː/)","pats":["ie (/aɪ/)","ie (/iː/)"],"page":76,"words":[["die","ie (/aɪ/)","يموت","🥀","d","ie","A dry flower."],["lie","ie (/aɪ/)","يستلقي/يكذب","🛏","l","ie","The chief lies in the field."],["pie","ie (/aɪ/)","فطيرة","🥧","p","ie","The chief has a pie."],["tie","ie (/aɪ/)","ربطة عنق","👔","t","ie","Wear a neat tie."],["chief","ie (/iː/)","قائد/زعيم","🛡️","ch","ief","The chief has a shield."],["field","ie (/iː/)","حقل","🌾","f","ield","The boys are in the field."],["shield","ie (/iː/)","درع","🛡️","sh","ield","Put the pie under the shield."],["thief","ie (/iː/)","لص","🐭","th","ief","Aha, the mouse is the thief!"]],"story":{"title":"Who Is the Pie Thief?","page":82,"lines":[["\"Where is my pie?\" \"Who is the thief?\"","\"أين فطيرتي؟\" \"مَن هو اللص؟\""],["The chief has a shield. He puts a pie under the shield. The chief lies in the field. He waits for the thief.","الزعيم لديه درع. يضع فطيرة تحت الدرع. يستلقي في الحقل وينتظر اللص."],["\"Got you!\" Aha, the mouse is the thief!","\"أمسكت بك!\" أها، الفأر هو اللص!"]],"targets":["pie","thief","chief","shield","lies","field"],"sight":["a","aha","for","got","has","he","in","is","my","puts","the","waits","where","who","you"],"qs":[["Where did the chief put the pie?",["Under the shield","In the park","On a car"],"Under the shield"],["Who was the thief?",["The mouse","The horse","The fox"],"The mouse"]]}}]}];
+
+  const SP = {
+    bookId: 1,
+    unitIdx: 0,      // -1 means All units in book
+    patFilter: 'ALL',
+    door: 'learn',   // learn | drill | play | exam
+    mode: 'cards',   // cards | story | listen | missing | spell | sight | board | match | test
+    wordIdx: 0,
+    blendVal: 0,
+    chantOn: false,
+    chantIdx: -1,
+    chantTimers: [],
+    storyAr: true,
+    storyHl: true,
+    storyAns: {},
+    search: '',
+    sightSearch: '',
+    sightQ: null,
+    sightFb: null,
+    // drills
+    listenQ: null,
+    listenFb: null,
+    missQ: null,
+    missFb: null,
+    missScope: 'unit', // unit | book
+    spellQ: null,
+    spellMode: 'tiles', // tiles | type
+    spellTiles: [],
+    spellPicked: [],
+    spellTyped: '',
+    spellFb: null,
+    // match
+    memCards: [],
+    memOpen: [],
+    memDone: [],
+    // board game
+    bgPlayers: 2,
+    bgTurn: 0,
+    bgPos: [0, 0],
+    bgDie: 0,
+    bgCard: null,
+    bgWinner: -1,
+    bgScore: [0, 0],
+    // test
+    testLen: 10,
+    test: null
+  };
+  window.SP = SP;
+
+  // Ensure store extensions exist cleanly
+  function ensureSpStore() {
+    if (typeof store !== 'object' || !store) return;
+    if (!Array.isArray(store.spMastered)) store.spMastered = [];
+    if (!Array.isArray(store.spMedals)) store.spMedals = [];
+    if (!store.spBestScores || typeof store.spBestScores !== 'object') store.spBestScores = {};
+  }
+
+  function spEsc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function spSafeSay(txt, lang, rate, cb) {
+    if (typeof speak === 'function') {
+      speak(String(txt || ''), lang || 'en', rate == null ? null : rate, cb || null, true);
+    } else if (cb) { cb(); }
+  }
+  function spSafePhoneme(p) {
+    const clean = String(p || '').split('/')[0].split('(')[0].trim();
+    if (typeof speakPhoneme === 'function') speakPhoneme(clean);
+    else spSafeSay(clean, 'en', 0.78);
+  }
+  function spSafeSeq(arr, cb) {
+    if (typeof speakSeq === 'function') speakSeq(arr, 'en', cb || null, 380);
+    else if (cb) cb();
+  }
+  function spTone(t) { if (typeof playTone === 'function') playTone(t); }
+  function spReward(st, gm, msg) {
+    if (typeof addRewards === 'function') addRewards(st, gm, msg);
+    else if (typeof showToast === 'function' && msg) showToast(msg, 'ok');
+  }
+  function spStat(ok) {
+    if (typeof recordStat === 'function') recordStat('oxford', ok);
+  }
+  function spMistake(cat, q, ans, opts) {
+    if (typeof logMistake === 'function') logMistake(cat, q, ans, opts);
+  }
+  function spTeacher(mood, msg, exp) {
+    if (typeof updateSmartTeacher === 'function') updateSmartTeacher(mood, msg, exp || '');
+  }
+  function spConfetti() {
+    if (typeof launchConfetti === 'function') launchConfetti();
+  }
+  function spSave() {
+    if (typeof saveStore === 'function') saveStore();
+  }
+  function spToast(m, k) {
+    if (typeof showToast === 'function') showToast(m, k || 'info');
+  }
+
+  // --- no artwork for this word: show the word itself, never an empty box ---
+  function spFillMissingArt() {
+    try {
+      document.querySelectorAll('.sp-word-card').forEach(function (card) {
+        var slot = card.querySelector('.sp-emoji');
+        if (!slot) return;
+        if (slot.querySelector('img')) return;
+        if (slot.textContent.trim()) return;
+        var en = card.querySelector('.sp-en');
+        if (!en || !en.textContent.trim()) return;
+        slot.innerHTML = '<span class="v20word">' + en.innerHTML + '</span>';
+        card.classList.add('sp-wconly');
+      });
+    } catch (e) {}
+  }
+
+  function spRerender() {
+    if (typeof render === 'function') render();
+  }
+
+  function getBook() {
+    return SP_BOOKS.find(b => b.id === SP.bookId) || SP_BOOKS[0];
+  }
+  function getUnit() {
+    const b = getBook();
+    if (SP.unitIdx < 0 || SP.unitIdx >= b.units.length) return null;
+    return b.units[SP.unitIdx];
+  }
+  function getAllBookWords(b) {
+    const out = [];
+    (b || getBook()).units.forEach(u => {
+      u.words.forEach(w => out.push({ w: w[0], p: w[1], ar: w[2], e: w[3], on: w[4], rm: w[5], ex: w[6], uNum: u.num, uTitle: u.title }));
+    });
+    return out;
+  }
+  function getActiveWords() {
+    const b = getBook();
+    const u = getUnit();
+    let list = u ? u.words.map(w => ({ w: w[0], p: w[1], ar: w[2], e: w[3], on: w[4], rm: w[5], ex: w[6], uNum: u.num, uTitle: u.title })) : getAllBookWords(b);
+    if (SP.patFilter !== 'ALL' && u) {
+      const f = list.filter(x => x.p === SP.patFilter);
+      if (f.length) list = f;
+    }
+    return list;
+  }
+  function getWordKey(w) { return 'B' + SP.bookId + ':' + w.toLowerCase(); }
+  function getBookMastery(b) {
+    ensureSpStore();
+    const all = getAllBookWords(b);
+    const done = all.filter(x => (store.spMastered || []).includes('B' + b.id + ':' + x.w.toLowerCase())).length;
+    return { done, total: all.length, pct: all.length ? Math.round((done / all.length) * 100) : 0 };
+  }
+
+  function highlightPattern(word, pat) {
+    const w = String(word || '');
+    const pRaw = String(pat || '').split('(')[0].split('/')[0].trim().toLowerCase();
+    if (!pRaw) return spEsc(w);
+    const low = w.toLowerCase();
+    if (pRaw.length === 2 && pRaw[0] === pRaw[1]) {
+      const c = pRaw[0];
+      const idx = low.indexOf(c);
+      if (idx >= 0) return spEsc(w.slice(0, idx)) + '<span class="sp-hl">' + spEsc(w.slice(idx, idx + 1)) + '</span>' + spEsc(w.slice(idx + 1));
+    }
+    const idx = low.indexOf(pRaw);
+    if (idx >= 0) {
+      return spEsc(w.slice(0, idx)) + '<span class="sp-hl">' + spEsc(w.slice(idx, idx + pRaw.length)) + '</span>' + spEsc(w.slice(idx + pRaw.length));
+    }
+    return spEsc(w);
+  }
+
+  function highlightStoryLine(line, targets, sight) {
+    if (!SP.storyHl) return spEsc(line);
+    const tSet = new Set((targets || []).map(x => x.toLowerCase()));
+    const sSet = new Set((sight || []).map(x => x.toLowerCase()));
+    return line.split(/(\s+)/).map(tok => {
+      if (/^\s+$/.test(tok)) return tok;
+      const clean = tok.toLowerCase().replace(/^[^a-z']+|[^a-z']+$/g, '');
+      if (tSet.has(clean)) return '<span class="sp-target-hl">' + spEsc(tok) + '</span>';
+      if (sSet.has(clean)) return '<span class="sp-sight-hl">' + spEsc(tok) + '</span>';
+      return spEsc(tok);
+    }).join('');
+  }
+
+  function stopSpChant() {
+    SP.chantOn = false;
+    SP.chantIdx = -1;
+    SP.chantTimers.forEach(clearTimeout);
+    SP.chantTimers = [];
+  }
+  window.spStopAll = stopSpChant;
+
+  window.spSelectBook = function (id) {
+    stopSpChant();
+    SP.bookId = id;
+    SP.unitIdx = 0;
+    SP.patFilter = 'ALL';
+    SP.wordIdx = 0;
+    SP.blendVal = 0;
+    SP.bgPos = [0, 0]; SP.bgTurn = 0; SP.bgCard = null; SP.bgWinner = -1; SP.bgDie = 0; SP.bgScore = [0, 0];
+    SP.test = null;
+    if (SP.mode === 'listen') initSpListen();
+    else if (SP.mode === 'missing') initSpMissing();
+    else if (SP.mode === 'spell') initSpSpell();
+    else if (SP.mode === 'match') initSpMatch();
+    else if (SP.mode === 'sight') initSpSightQ();
+    spTone('click');
+    spRerender();
+  };
+
+  window.spSelectUnit = function (idx) {
+    stopSpChant();
+    SP.unitIdx = idx;
+    SP.patFilter = 'ALL';
+    SP.wordIdx = 0;
+    SP.blendVal = 0;
+    if (SP.mode === 'listen') initSpListen();
+    else if (SP.mode === 'missing') initSpMissing();
+    else if (SP.mode === 'spell') initSpSpell();
+    else if (SP.mode === 'match') initSpMatch();
+    spTone('click');
+    spRerender();
+  };
+
+  window.spSelectPat = function (pat) {
+    stopSpChant();
+    SP.patFilter = pat;
+    SP.wordIdx = 0;
+    SP.blendVal = 0;
+    spTone('click');
+    spRerender();
+  };
+
+  window.spSetDoor = function (door) {
+    stopSpChant();
+    SP.door = door;
+    if (door === 'learn') SP.mode = 'cards';
+    else if (door === 'drill') { SP.mode = 'listen'; initSpListen(); }
+    else if (door === 'play') { SP.mode = 'board'; }
+    else if (door === 'exam') { SP.mode = 'test'; }
+    spTone('click');
+    spRerender();
+  };
+
+  window.spSetMode = function (mode) {
+    stopSpChant();
+    SP.mode = mode;
+    if (mode === 'cards' || mode === 'story') SP.door = 'learn';
+    else if (['listen','missing','spell','sight'].includes(mode)) SP.door = 'drill';
+    else if (['board','match'].includes(mode)) SP.door = 'play';
+    else if (mode === 'test') SP.door = 'exam';
+
+    if (mode === 'listen') initSpListen();
+    else if (mode === 'missing') initSpMissing();
+    else if (mode === 'spell') initSpSpell();
+    else if (mode === 'match') initSpMatch();
+    else if (mode === 'sight') initSpSightQ();
+    spTone('click');
+    spRerender();
+  };
+
+  window.spTapWord = function (idx) {
+    const list = getActiveWords();
+    if (!list[idx]) return;
+    SP.wordIdx = idx;
+    SP.blendVal = 0;
+    spSafeSay(list[idx].w, 'en', null);
+    spRerender();
+  };
+
+  window.spToggleMastered = function (idx) {
+    ensureSpStore();
+    const list = getActiveWords();
+    const it = list[idx];
+    if (!it) return;
+    const k = getWordKey(it.w);
+    const i = store.spMastered.indexOf(k);
+    if (i >= 0) {
+      store.spMastered.splice(i, 1);
+      spTone('click');
+    } else {
+      store.spMastered.push(k);
+      spReward(2, 0, '⭐ أتقنت كلمة: ' + it.w);
+    }
+    spSave();
+    spRerender();
+  };
+
+  window.spSpeakCurExample = function () {
+    const list = getActiveWords();
+    const it = list[SP.wordIdx % list.length];
+    if (it) spSafeSay(it.ex, 'en', 0.85);
+  };
+  window.spSpeakBlendPart = function (part) {
+    spSafePhoneme(part);
+  };
+  window.spSpeakBlendWord = function () {
+    const list = getActiveWords();
+    const it = list[SP.wordIdx % list.length];
+    if (!it) return;
+    spSafeSeq([it.on, it.rm, it.w]);
+  };
+  window.spOnBlendSlide = function (val) {
+    SP.blendVal = Number(val);
+    const list = getActiveWords();
+    const it = list[SP.wordIdx % list.length];
+    if (!it) return;
+    if (SP.blendVal >= 90) { spTone('clap'); spSafeSay(it.w, 'en', 0.82); }
+    else if (SP.blendVal >= 45 && SP.blendVal < 58) { spTone('click'); spSafeSay(it.rm, 'en', 0.78); }
+    else if (SP.blendVal > 8 && SP.blendVal < 22) { spTone('click'); spSafePhoneme(it.on); }
+  };
+  window.spToggleChant = function () {
+    if (SP.chantOn) { stopSpChant(); spRerender(); return; }
+    const list = getActiveWords();
+    if (!list.length) return;
+    SP.chantOn = true;
+    let i = 0;
+    function step() {
+      if (!SP.chantOn || (typeof ui !== 'undefined' && ui.tab !== 'sp')) { stopSpChant(); return; }
+      if (i >= list.length) {
+        stopSpChant();
+        spReward(6, 1, '🎵 أحسنت! أنهيت أنشودة الوحدة!');
+        spRerender();
+        return;
+      }
+      const it = list[i];
+      SP.chantIdx = i;
+      SP.wordIdx = i;
+      spRerender();
+      spTone('kick');
+      SP.chantTimers.push(setTimeout(() => { if (SP.chantOn) spTone('kick'); }, 240));
+      SP.chantTimers.push(setTimeout(() => { if (SP.chantOn) spTone('clap'); }, 500));
+      spSafeSay(it.on + ', ' + it.rm + ', ' + it.w + '!', 'en', 0.86, () => {
+        i++;
+        SP.chantTimers.push(setTimeout(step, 260));
+      });
+    }
+    step();
+  };
+
+  window.spPlayStoryLine = function (idx) {
+    const u = getUnit();
+    if (!u || !u.story || !u.story.lines[idx]) return;
+    spSafeSay(u.story.lines[idx][0], 'en', 0.84);
+  };
+  window.spPlayFullStory = function () {
+    const u = getUnit();
+    if (!u || !u.story) return;
+    spSafeSeq(u.story.lines.map(l => l[0]));
+  };
+  window.spSpeakUnitSight = function (idx) {
+    const u = getUnit();
+    if (!u || !u.story || !u.story.sight[idx]) return;
+    spSafeSay(u.story.sight[idx], 'en', 0.82);
+  };
+  window.spAnswerStoryQ = function (qi, oi) {
+    const u = getUnit();
+    if (!u || !u.story) return;
+    const q = u.story.qs[qi];
+    if (!q) return;
+    const chosen = q[1][oi];
+    const ok = chosen === q[2];
+    const key = SP.bookId + '-' + u.num + '-' + qi;
+    SP.storyAns[key] = { chosen, ok };
+    spStat(ok);
+    if (ok) {
+      spReward(6, 1, '📖 إجابة صحيحة!');
+      spTeacher('ok', 'رائع! فهمت القصة بشكل ممتاز!', q[0] + ' → ' + q[2]);
+      spSafeSay(q[2], 'en', 0.85);
+    } else {
+      spTone('err');
+      spTeacher('gentle', 'حاول مرة ثانية! اقرأ سطور القصة بالأعلى.', 'الإجابة الصحيحة: ' + q[2]);
+      spMistake('School Phonics Story', q[0], q[2], q[1]);
+    }
+    spRerender();
+  };
+
+  // --- DRILL 1: LISTEN & CHECK ---
+  function initSpListen() {
+    SP.listenFb = null;
+    const pool = getActiveWords();
+    const bookPool = getAllBookWords();
+    if (!pool.length) return;
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    const dist = bookPool.filter(x => x.w !== target.w).sort(() => Math.random() - 0.5).slice(0, 3);
+    SP.listenQ = { target, opts: [target, ...dist].sort(() => Math.random() - 0.5) };
+    spSafeSay(target.w, 'en', 0.82);
+  }
+  window.spNextListen = function () { initSpListen(); spRerender(); };
+  window.spSayListenTarget = function () { if (SP.listenQ) spSafeSay(SP.listenQ.target.w, 'en', 0.82); };
+  window.spSayListenOpt = function (i) { if (SP.listenQ && SP.listenQ.opts[i]) spSafeSay(SP.listenQ.opts[i].w, 'en', 0.84); };
+  window.spAnswerListen = function (i) {
+    if (SP.listenFb || !SP.listenQ) return;
+    const o = SP.listenQ.opts[i];
+    const t = SP.listenQ.target;
+    const ok = o.w === t.w;
+    spStat(ok);
+    if (ok) {
+      SP.listenFb = { ok: true, idx: i, msg: '✅ أحسنت! الكلمة هي: ' + t.w + ' (' + t.ar + ')' };
+      spReward(6, 1, '🎧 ' + t.w);
+      spTeacher('ok', 'سمع ممتاز يا بطل!', t.w + ' = ' + t.ar + ' (نمط: ' + t.p + ')');
+      spSafeSay(t.w, 'en', 0.84, () => {
+        setTimeout(() => { if (SP.mode === 'listen' && SP.listenFb && SP.listenFb.ok) { initSpListen(); spRerender(); } }, 600);
+      });
+    } else {
+      spTone('err');
+      SP.listenFb = { ok: false, idx: i, msg: '❌ خطأ! اخترت «' + o.w + '»، الصواب هو «' + t.w + '» (' + t.ar + ')' };
+      spTeacher('gentle', 'استمع لصوت البداية والنهاية جيداً.', 'الصواب: ' + t.w + ' (' + t.on + ' + ' + t.rm + ')');
+      spMistake('School Phonics Listen', 'استمع واختر: ' + t.e + ' (' + t.ar + ')', t.w, SP.listenQ.opts.map(x => x.w));
+      spSafeSay(t.w, 'en', 0.78);
+    }
+    spRerender();
+  };
+
+  // --- DRILL 2: MISSING SOUND / PATTERN ---
+  function initSpMissing() {
+    SP.missFb = null;
+    const b = getBook();
+    const u = getUnit();
+    const pool = (SP.missScope === 'unit' && u) ? getActiveWords() : getAllBookWords(b);
+    if (!pool.length) return;
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    let ans = target.p.split('(')[0].split('/')[0].trim();
+    const low = target.w.toLowerCase();
+    let idx = -1, len = ans.length;
+    if (ans.length === 2 && ans[0].toLowerCase() === ans[1].toLowerCase()) {
+      ans = ans[0].toLowerCase();
+      idx = low.indexOf(ans);
+      len = 1;
+    } else {
+      idx = low.indexOf(ans.toLowerCase());
+      if (idx < 0) {
+        ans = target.rm;
+        idx = low.indexOf(ans.toLowerCase());
+        len = ans.length;
+      }
+      if (idx < 0) {
+        ans = low[0]; idx = 0; len = 1;
+      }
+    }
+    const mask = target.w.slice(0, idx) + '_'.repeat(Math.max(1, len)) + target.w.slice(idx + len);
+    const allPats = [];
+    b.units.forEach(un => un.pats.forEach(pt => {
+      const clean = pt.split('(')[0].split('/')[0].trim();
+      const tok = (clean.length === 2 && clean[0].toLowerCase() === clean[1].toLowerCase()) ? clean[0].toLowerCase() : clean;
+      if (tok && tok.toLowerCase() !== ans.toLowerCase() && !allPats.includes(tok)) allPats.push(tok);
+    }));
+    const dist = allPats.sort(() => Math.random() - 0.5).slice(0, 3);
+    const opts = [target.w.slice(idx, idx + len), ...dist].sort(() => Math.random() - 0.5);
+    SP.missQ = { target, mask, ans: target.w.slice(idx, idx + len), opts };
+    spSafeSay(target.w, 'en', 0.8);
+  }
+  window.spSetMissScope = function (sc) { SP.missScope = sc; initSpMissing(); spRerender(); };
+  window.spNextMissing = function () { initSpMissing(); spRerender(); };
+  window.spSayMissing = function () { if (SP.missQ) spSafeSay(SP.missQ.target.w, 'en', 0.78); };
+  window.spAnswerMissing = function (i) {
+    if (SP.missFb || !SP.missQ) return;
+    const chosen = SP.missQ.opts[i];
+    const ok = chosen.toLowerCase() === SP.missQ.ans.toLowerCase();
+    const t = SP.missQ.target;
+    spStat(ok);
+    if (ok) {
+      SP.missFb = { ok: true, idx: i, msg: '✅ ممتاز! الكلمة الكاملة: ' + t.w + ' (' + t.ar + ')' };
+      spReward(6, 1, '🔤 ' + t.w);
+      spTeacher('ok', 'تركيب صوتي رائع!', t.on + ' + ' + t.rm + ' = ' + t.w);
+      spSafeSay(t.w, 'en', 0.84, () => {
+        setTimeout(() => { if (SP.mode === 'missing' && SP.missFb && SP.missFb.ok) { initSpMissing(); spRerender(); } }, 650);
+      });
+    } else {
+      spTone('err');
+      SP.missFb = { ok: false, idx: i, msg: '❌ خطأ! الصواب هو (' + SP.missQ.ans + ') ← ' + t.w };
+      spTeacher('gentle', 'لاحظ النمط الصوتي للوحدة.', t.w + ' تُقسم إلى: ' + t.on + ' + ' + t.rm);
+      spMistake('School Phonics Sound', 'الصوت الناقص في: ' + SP.missQ.mask + ' (' + t.ar + ')', SP.missQ.ans, SP.missQ.opts);
+      spSafeSay(t.w, 'en', 0.78);
+    }
+    spRerender();
+  };
+
+  // --- DRILL 3: SPELLING (TILES / TYPE) ---
+  function initSpSpell() {
+    SP.spellFb = null;
+    SP.spellTyped = '';
+    SP.spellPicked = [];
+    const pool = getActiveWords();
+    if (!pool.length) return;
+    const t = pool[Math.floor(Math.random() * pool.length)];
+    const clean = t.w.toLowerCase().replace(/[^a-z]/g, '');
+    SP.spellQ = { target: t, clean };
+    SP.spellTiles = clean.split('').map((ch, i) => ({ ch, i, used: false })).sort(() => Math.random() - 0.5);
+    spSafeSay(t.w, 'en', 0.78);
+  }
+  window.spNextSpell = function () { initSpSpell(); spRerender(); };
+  window.spSetSpellMode = function (m) { SP.spellMode = m; SP.spellFb = null; spRerender(); };
+  window.spSaySpellWord = function () { if (SP.spellQ) spSafeSay(SP.spellQ.target.w, 'en', 0.76); };
+  window.spSpellLetters = function () {
+    if (!SP.spellQ) return;
+    const arr = SP.spellQ.clean.toUpperCase().split('');
+    arr.push(SP.spellQ.target.w);
+    spSafeSeq(arr);
+  };
+  window.spPickSpellTile = function (ti) {
+    const tile = SP.spellTiles.find(x => x.i === ti);
+    if (!tile || tile.used) return;
+    tile.used = true;
+    SP.spellPicked.push({ ch: tile.ch, i: tile.i });
+    spTone('click');
+    spRerender();
+  };
+  window.spUnpickSpellTile = function (pi) {
+    const it = SP.spellPicked[pi];
+    if (!it) return;
+    const tile = SP.spellTiles.find(x => x.i === it.i);
+    if (tile) tile.used = false;
+    SP.spellPicked.splice(pi, 1);
+    spRerender();
+  };
+  window.spResetSpellTiles = function () {
+    SP.spellPicked = [];
+    SP.spellTiles.forEach(t => t.used = false);
+    SP.spellFb = null;
+    spRerender();
+  };
+  window.spTypeSpell = function (v) { SP.spellTyped = v; };
+  window.spCheckSpell = function () {
+    if (!SP.spellQ) return;
+    const user = (SP.spellMode === 'tiles' ? SP.spellPicked.map(x => x.ch).join('') : SP.spellTyped.trim().toLowerCase().replace(/[^a-z]/g, ''));
+    const target = SP.spellQ.clean;
+    const ok = user === target;
+    spStat(ok);
+    if (ok) {
+      SP.spellFb = { ok: true, msg: '✅ إملاء مثالي! ' + SP.spellQ.target.w + ' (' + SP.spellQ.target.ar + ')' };
+      spReward(8, 1, '✍️ تهجئة صحيحة!');
+      spTeacher('ok', 'بطل الإملاء!', SP.spellQ.target.w + ' = ' + SP.spellQ.target.ar);
+      spSafeSay(SP.spellQ.target.w, 'en', 0.84, () => {
+        setTimeout(() => { if (SP.mode === 'spell' && SP.spellFb && SP.spellFb.ok) { initSpSpell(); spRerender(); } }, 700);
+      });
+    } else {
+      spTone('err');
+      const diff = target.split('').map((ch, i) => '<span style="padding:2px 6px;border-radius:6px;margin:0 2px;display:inline-block;background:' + (user[i] === ch ? '#d1fae5;color:#065f46' : '#ffe4e6;color:#9f1239') + ';">' + spEsc(ch) + '</span>').join('');
+      SP.spellFb = { ok: false, msg: '❌ التصحيح: ' + diff };
+      spMistake('School Phonics Spelling', 'اكتب كلمة: ' + SP.spellQ.target.e + ' (' + SP.spellQ.target.ar + ')', SP.spellQ.target.w, [SP.spellQ.target.w, user || '---']);
+      spSpellLetters();
+    }
+    spRerender();
+  };
+
+  // --- DRILL 4: SIGHT WORDS BANK & FLASH QUIZ ---
+  function initSpSightQ() {
+    SP.sightFb = null;
+    const b = getBook();
+    const list = b.sightWords;
+    if (!list.length) return;
+    const target = list[Math.floor(Math.random() * list.length)];
+    const dist = list.filter(x => x[0] !== target[0]).sort(() => Math.random() - 0.5).slice(0, 3);
+    SP.sightQ = { target, opts: [target, ...dist].sort(() => Math.random() - 0.5) };
+  }
+  window.spSetSightSearch = function (v) { SP.sightSearch = v; spRerender(); };
+  window.spSaySightIdx = function (idx) {
+    const b = getBook();
+    if (b.sightWords[idx]) spSafeSay(b.sightWords[idx][0], 'en', 0.82);
+  };
+  window.spSaySightQ = function () { if (SP.sightQ) spSafeSay(SP.sightQ.target[0], 'en', 0.8); };
+  window.spAnswerSight = function (i) {
+    if (!SP.sightQ || SP.sightFb) return;
+    const o = SP.sightQ.opts[i], t = SP.sightQ.target;
+    const ok = o[0] === t[0];
+    spStat(ok);
+    if (ok) {
+      SP.sightFb = { ok: true, msg: '✅ ممتاز! ' + t[0] + ' = ' + t[1] };
+      spReward(5, 1, '🌟 ' + t[0]);
+      spSafeSay(t[0], 'en', 0.84, () => {
+        setTimeout(() => { if (SP.mode === 'sight' && SP.sightFb && SP.sightFb.ok) { initSpSightQ(); spRerender(); } }, 550);
+      });
+    } else {
+      spTone('err');
+      SP.sightFb = { ok: false, msg: '❌ الصواب: «' + t[0] + '» (' + t[1] + ')' };
+      spSafeSay(t[0], 'en', 0.8);
+    }
+    spRerender();
+  };
+  window.spNextSightQ = function () { initSpSightQ(); spRerender(); };
+
+  // --- PLAY 1: BOARD GAME (1-2 PLAYERS, 20 SPACES) ---
+  const BG_SPECIAL = {
+    3: { kind: 'bonus', lbl: '+2 ⏩', move: 2 },
+    6: { kind: 'chal', lbl: '🎤 تحدّي' },
+    9: { kind: 'trap', lbl: '-2 ⏪', move: -2 },
+    12: { kind: 'bonus', lbl: '🚀 +3', move: 3 },
+    14: { kind: 'chal', lbl: '⭐ نجم' },
+    16: { kind: 'trap', lbl: '-3 ⏪', move: -3 }
+  };
+  window.spSetBgPlayers = function (n) {
+    SP.bgPlayers = n;
+    window.spResetBoard();
+  };
+  window.spResetBoard = function () {
+    SP.bgPos = [0, 0]; SP.bgTurn = 0; SP.bgDie = 0; SP.bgCard = null; SP.bgWinner = -1; SP.bgScore = [0, 0];
+    spRerender();
+  };
+  window.spRollDie = function () {
+    if (SP.bgWinner >= 0 || SP.bgCard) return;
+    const d = Math.floor(Math.random() * 6) + 1;
+    SP.bgDie = d;
+    spTone('kick');
+    const p = SP.bgTurn;
+    let np = Math.min(19, SP.bgPos[p] + d);
+    let note = '';
+    const sp = BG_SPECIAL[np];
+    if (sp && sp.move) {
+      note = sp.move > 0 ? ('🎉 خانة مكافأة! تقدم ' + sp.move + ' خطوات!') : ('😮 خانة فخ! ارجع ' + Math.abs(sp.move) + ' خطوات!');
+      np = Math.max(0, Math.min(19, np + sp.move));
+    }
+    SP.bgPos[p] = np;
+    const pool = getAllBookWords();
+    const card = pool[Math.floor(Math.random() * pool.length)];
+    if (np >= 19) {
+      SP.bgWinner = p;
+      SP.bgCard = null;
+      spConfetti();
+      spTone('fanfare');
+      spReward(20, 4, '🏆 مبروك! فاز اللاعب ' + (p + 1) + '!');
+    } else {
+      SP.bgCard = { word: card, note, player: p, bonus: Boolean(sp && sp.kind === 'chal') };
+      spSafeSay(card.w, 'en', 0.84);
+    }
+    spRerender();
+  };
+  window.spBgSayCard = function () { if (SP.bgCard) spSafeSay(SP.bgCard.word.w, 'en', 0.82); };
+  window.spBgCompleteCard = function (saidOk) {
+    if (!SP.bgCard) return;
+    const p = SP.bgCard.player;
+    if (saidOk) {
+      SP.bgScore[p] += SP.bgCard.bonus ? 2 : 1;
+      spReward(SP.bgCard.bonus ? 8 : 4, 0, '🃏 أحسنت! قرأت: ' + SP.bgCard.word.w);
+    }
+    SP.bgCard = null;
+    if (SP.bgPlayers === 2) SP.bgTurn = (p === 0 ? 1 : 0);
+    spRerender();
+  };
+
+  // --- PLAY 2: FLASHCARDS MEMORY MATCH ---
+  function initSpMatch() {
+    const pool = getActiveWords().slice();
+    const ws = pool.sort(() => Math.random() - 0.5).slice(0, 6);
+    const deck = [];
+    ws.forEach((x, i) => {
+      deck.push({ pair: i, kind: 'w', w: x.w, ar: x.ar, e: x.e });
+      deck.push({ pair: i, kind: 'e', w: x.w, ar: x.ar, e: x.e });
+    });
+    SP.memCards = deck.sort(() => Math.random() - 0.5);
+    SP.memOpen = [];
+    SP.memDone = [];
+  }
+  window.spResetMatch = function () { initSpMatch(); spRerender(); };
+  window.spFlipMem = function (i) {
+    const c = SP.memCards[i];
+    if (!c || SP.memDone.includes(c.pair) || SP.memOpen.includes(i) || SP.memOpen.length >= 2) return;
+    SP.memOpen.push(i);
+    if (c.kind === 'w') spSafeSay(c.w, 'en', 0.84);
+    else spTone('click');
+    spRerender();
+    if (SP.memOpen.length === 2) {
+      const a = SP.memCards[SP.memOpen[0]];
+      const b = SP.memCards[SP.memOpen[1]];
+      if (a.pair === b.pair) {
+        SP.memDone.push(a.pair);
+        SP.memOpen = [];
+        spTone('ok');
+        if (SP.memDone.length >= Math.floor(SP.memCards.length / 2)) {
+          spStat(true);
+          spConfetti();
+          spReward(12, 2, '🧩 ذاكرة ممتازة! طابقت كل البطاقات!');
+          setTimeout(() => { if (SP.mode === 'match') { initSpMatch(); spRerender(); } }, 1200);
+        } else spRerender();
+      } else {
+        setTimeout(() => { SP.memOpen = []; spRerender(); }, 750);
+      }
+    }
+  };
+
+  // --- EXAM: 100-POINT BOOK TEST + OFFICIAL RUBRIC ---
+  window.spSetTestLen = function (n) { SP.testLen = n; SP.test = null; spRerender(); };
+  window.spStartTest = function () {
+    const b = getBook();
+    const all = getAllBookWords(b);
+    const n = SP.testLen === 30 ? 30 : 10;
+    const qs = [];
+    for (let i = 0; i < n; i++) {
+      const t = all[Math.floor(Math.random() * all.length)];
+      const kind = i % 3; // 0 listen/word, 1 emoji->word, 2 sentence gap
+      const dist = all.filter(x => x.w !== t.w).sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [t, ...dist].sort(() => Math.random() - 0.5);
+      const pts = n === 30 ? (i < 20 ? 3 : 4) : 10; // matches 20*3 + 10*4 = 100 in PDFs!
+      if (kind === 0) {
+        qs.push({ kind: 'listen', pts, prompt: 'استمع واختر الكلمة الصحيحة (Part 1):', spk: t.w, ans: t.w, opts: opts.map(x => [x.w, x.e + ' ' + x.ar]) });
+      } else if (kind === 1) {
+        qs.push({ kind: 'pic', pts, prompt: 'اختر الكلمة المناسبة للصورة: ' + t.e + ' (' + t.ar + ')', spk: t.w, ans: t.w, opts: opts.map(x => [x.w, x.w]) });
+      } else {
+        const re = new RegExp('\\b' + t.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+        const sent = re.test(t.ex) ? t.ex.replace(re, '_____') : ('Look at the _____. (' + t.ar + ')');
+        qs.push({ kind: 'sent', pts, prompt: 'أكمل الجملة: ' + sent, spk: t.ex, ans: t.w, opts: opts.map(x => [x.w, x.w]) });
+      }
+    }
+    SP.test = { bookId: b.id, qs, idx: 0, score: 0, answers: [], done: false };
+    spTone('click');
+    if (qs[0].kind === 'listen') spSafeSay(qs[0].spk, 'en', 0.8);
+    spRerender();
+  };
+  window.spSayTestQ = function () {
+    if (!SP.test || SP.test.done) return;
+    spSafeSay(SP.test.qs[SP.test.idx].spk, 'en', 0.82);
+  };
+  window.spAnswerTest = function (oi) {
+    const tx = SP.test;
+    if (!tx || tx.done) return;
+    const q = tx.qs[tx.idx];
+    const chosen = q.opts[oi][0];
+    const ok = chosen === q.ans;
+    spStat(ok);
+    if (ok) { tx.score += q.pts; spTone('ok'); }
+    else {
+      spTone('err');
+      spMistake('School Phonics Test B' + tx.bookId, q.prompt, q.ans, q.opts.map(x => x[0]));
+    }
+    tx.answers.push({ q: q.prompt, chosen, ans: q.ans, ok, pts: q.pts });
+    tx.idx++;
+    if (tx.idx >= tx.qs.length) {
+      tx.done = true;
+      ensureSpStore();
+      const prev = store.spBestScores[tx.bookId] || 0;
+      if (tx.score > prev) store.spBestScores[tx.bookId] = tx.score;
+      if (tx.score >= 76) {
+        if (!store.spMedals.includes(tx.bookId)) store.spMedals.push(tx.bookId);
+        spConfetti();
+        spTone('fanfare');
+        spReward(25, 6, '🏅 ممتاز! نتيجتك ' + tx.score + '/100 — مستعد للمستوى التالي!');
+        spTeacher('ok', 'نتيجة بطل: ' + tx.score + '/100!', 'مستعد للانتقال إلى المستوى التالي! تم فتح الميدالية الذهبية 🏅');
+      } else {
+        spReward(Math.max(3, Math.round(tx.score / 10)), 1, 'نتيجتك ' + tx.score + '/100');
+        spTeacher('gentle', 'نتيجتك ' + tx.score + '/100', tx.score >= 51 ? 'راجع الوحدات قليلاً ثم حاول مجدداً!' : 'راجع البطاقات والقصص ثم أعد الاختبار.');
+      }
+      spSave();
+    } else if (tx.qs[tx.idx].kind === 'listen') {
+      spSafeSay(tx.qs[tx.idx].spk, 'en', 0.8);
+    }
+    spRerender();
+  };
+
+  window.spSetSearch = function (v) { SP.search = v; spRerender(); };
+  window.spSaySearchWord = function (bId, w) { spSafeSay(w, 'en', 0.84); };
+
+  // --- MAIN RENDER ---
+  function renderSpHeader() {
+    ensureSpStore();
+    const medalsCount = (store.spMedals || []).length;
+    const b = getBook();
+    const u = getUnit();
+    const searchVal = (SP.search || '').trim().toLowerCase();
+    let searchHtml = '';
+    if (searchVal.length >= 2) {
+      const hits = [];
+      SP_BOOKS.forEach(bk => {
+        bk.units.forEach(un => {
+          un.words.forEach(w => {
+            if (w[0].toLowerCase().includes(searchVal) || w[2].includes(searchVal) || w[1].toLowerCase().includes(searchVal)) {
+              hits.push({ bk: bk.id, u: un.title, w: w[0], ar: w[2], e: w[3], p: w[1] });
+            }
+          });
+        });
+      });
+      searchHtml = '<div class="card" style="padding:10px;"><div class="muted" style="margin-bottom:6px;">🔎 نتائج البحث (' + hits.length + ')</div>' +
+        (hits.slice(0, 12).map(h => '<div onclick="spSaySearchWord(' + h.bk + ',\'' + spEsc(h.w) + '\')" class="row-between" style="padding:6px 8px;border-radius:10px;background:var(--accent-soft);margin-bottom:4px;cursor:pointer;"><span>' + h.e + ' <b class="font-en">' + spEsc(h.w) + '</b> <span class="muted">(' + spEsc(h.ar) + ')</span></span><span class="badge">B' + h.bk + ' • ' + spEsc(h.p) + '</span></div>').join('') || '<div class="muted text-center">لا توجد نتائج مطابقة</div>') +
+        '</div>';
+    }
+
+    return '' +
+      '<div class="card" style="padding:12px;">' +
+        '<div class="row-between" style="margin-bottom:8px;">' +
+          '<div><h3 class="title-md" style="margin:0;">🏫 منهج School Phonics 1–4 الكامل</h3><div class="muted">304 كلمة • 37 قصة • كلمات بصرية • ألعاب اللوح • اختبارات 100 درجة</div></div>' +
+          '<div class="flex-row"><span class="badge">🏅 ' + medalsCount + '/4</span>' + (typeof setTab === 'function' ? '<button onclick="setTab(\'oxford\')" class="btn btn-soft" style="padding:5px 9px;font-size:11px;">📚 Oxford L1–L6</button>' : '') + '</div>' +
+        '</div>' +
+        '<div class="sp-book-grid" style="margin-bottom:8px;">' +
+          SP_BOOKS.map(bk => {
+            const m = getBookMastery(bk);
+            const hasMedal = (store.spMedals || []).includes(bk.id);
+            const active = bk.id === SP.bookId;
+            return '<button onclick="spSelectBook(' + bk.id + ')" class="sp-book-btn ' + (active ? 'active' : '') + '" style="' + (active ? 'background:' + bk.color + ';' : '') + '">' +
+              '<span style="font-size:20px;">' + bk.emoji + (hasMedal ? ' 🏅' : '') + '</span>' +
+              '<span class="font-en" style="font-size:12px;">' + bk.title + '</span>' +
+              '<span style="font-size:10px;opacity:0.9;">' + m.done + '/' + m.total + ' كلمة</span>' +
+              '<div class="sp-b-bar"><div class="sp-b-fill" style="width:' + m.pct + '%;"></div></div>' +
+            '</button>';
+          }).join('') +
+        '</div>' +
+        '<input class="inp" value="' + spEsc(SP.search) + '" oninput="spSetSearch(this.value)" placeholder="🔎 ابحث في الـ 304 كلمة (إنجليزي أو عربي أو صوت)..." style="padding:7px 10px;font-size:12px;" />' +
+      '</div>' +
+      searchHtml +
+      '<div class="sp-door-bar">' +
+        [['learn','📖','تعلّم'],['drill','✏️','تدرّب'],['play','🎮','العب'],['exam','📝','امتحن']].map(([k, ic, lb]) =>
+          '<button onclick="spSetDoor(\'' + k + '\')" class="sp-door-btn ' + (SP.door === k ? 'active' : '') + '"><span style="font-size:18px;">' + ic + '</span><span>' + lb + '</span></button>'
+        ).join('') +
+      '</div>' +
+      '<div class="scroll-row">' +
+        (SP.door === 'learn'
+          ? [['cards','🃏 البطاقات والإيقاع والدمج'],['story','📖 القصة والكلمات البصرية']]
+          : SP.door === 'drill'
+          ? [['listen','🎧 استمع واختر'],['missing','🔤 الصوت الناقص'],['spell','✍️ الإملاء والكتابة'],['sight','🌟 بنك الكلمات البصرية']]
+          : SP.door === 'play'
+          ? [['board','🎲 لعبة اللوح'],['match','🧩 مطابقة البطاقات']]
+          : [['test','📝 اختبار الكتاب (100 درجة)']]
+        ).map(([k, lb]) => '<button onclick="spSetMode(\'' + k + '\')" class="btn ' + (SP.mode === k ? 'btn-amber' : 'btn-soft') + '">' + lb + '</button>').join('') +
+      '</div>' +
+      '<div class="scroll-row">' +
+        b.units.map((un, idx) => '<button onclick="spSelectUnit(' + idx + ')" class="btn ' + (SP.unitIdx === idx ? 'btn-blue' : 'btn-soft') + '" style="font-size:11px;padding:6px 10px;">' + spEsc(un.title) + '</button>').join('') +
+        '<button onclick="spSelectUnit(-1)" class="btn ' + (SP.unitIdx === -1 ? 'btn-primary' : 'btn-soft') + '" style="font-size:11px;padding:6px 10px;">📚 كل الكتاب (' + getAllBookWords(b).length + ')</button>' +
+      '</div>';
+  }
+
+  function renderSpCards() {
+    ensureSpStore();
+    const u = getUnit();
+    const list = getActiveWords();
+    if (SP.wordIdx >= list.length) SP.wordIdx = 0;
+    const cur = list[SP.wordIdx] || list[0];
+    const pats = u ? u.pats : [];
+    return '<div class="card">' +
+      (pats.length ? '<div class="row-between" style="margin-bottom:8px;">' +
+        '<div class="scroll-row ltr">' +
+          '<button onclick="spSelectPat(\'ALL\')" class="btn font-en ' + (SP.patFilter === 'ALL' ? 'btn-primary' : 'btn-soft') + '" style="font-size:11px;">ALL (' + u.words.length + ')</button>' +
+          pats.map(pt => '<button onclick="spSelectPat(\'' + spEsc(pt) + '\')" class="btn font-en ' + (SP.patFilter === pt ? 'btn-primary' : 'btn-soft') + '" style="font-size:11px;">' + spEsc(pt) + '</button>').join('') +
+        '</div>' +
+        '<button onclick="spToggleChant()" class="btn ' + (SP.chantOn ? 'btn-rose' : 'btn-amber') + '" style="font-size:11px;">' + (SP.chantOn ? '⏹️ إيقاف' : '🎵 إيقاع Chant') + '</button>' +
+      '</div>' : '<div class="row-between" style="margin-bottom:8px;"><span class="badge">📚 مراجعة كل كلمات ' + getBook().title + '</span><button onclick="spToggleChant()" class="btn ' + (SP.chantOn ? 'btn-rose' : 'btn-amber') + '">' + (SP.chantOn ? '⏹️ إيقاف' : '🎵 إيقاع') + '</button></div>') +
+      '<div class="sp-word-grid" style="margin-bottom:12px;">' +
+        list.map((it, i) => {
+          const mast = (store.spMastered || []).includes(getWordKey(it.w));
+          const cls = SP.chantIdx === i ? 'chant-glow' : (SP.wordIdx === i ? 'active' : '');
+          return '<div onclick="spTapWord(' + i + ')" class="sp-word-card ' + cls + (mast ? ' mastered' : '') + '">' +
+            (mast ? '<span class="sp-star-mark">✅</span>' : '') +
+            '<div class="sp-emoji">' + it.e + '</div>' +
+            '<div class="sp-en font-en">' + highlightPattern(it.w, it.p) + '</div>' +
+            '<div class="sp-ar">' + spEsc(it.ar) + '</div>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      (cur ? '<div class="sp-blend-box">' +
+        '<div class="row-between" style="margin-bottom:6px;">' +
+          '<span class="badge font-en">' + spEsc(cur.p) + ' • ' + spEsc(cur.uTitle) + '</span>' +
+          '<div class="flex-row">' +
+            '<button onclick="spSpeakBlendWord()" class="btn btn-blue" style="padding:4px 9px;font-size:11px;">🔊 دمج صوتي</button>' +
+            '<button onclick="spToggleMastered(' + SP.wordIdx + ')" class="btn btn-emerald" style="padding:4px 9px;font-size:11px;">' + ((store.spMastered || []).includes(getWordKey(cur.w)) ? '✅ متقنة' : '⭐ أتقنتها') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sp-blend-eq">' +
+          '<button onclick="spSpeakBlendPart(\'' + spEsc(cur.on) + '\')" class="sp-tile">' + spEsc(cur.on) + '</button>' +
+          '<span style="font-size:20px;font-weight:900;">+</span>' +
+          '<button onclick="spSpeakBlendPart(\'' + spEsc(cur.rm) + '\')" class="sp-tile rime">' + spEsc(cur.rm) + '</button>' +
+          '<span style="font-size:20px;font-weight:900;">→</span>' +
+          '<button onclick="spTapWord(' + SP.wordIdx + ')" class="sp-tile full">' + cur.e + ' ' + spEsc(cur.w) + '</button>' +
+        '</div>' +
+        '<input type="range" min="0" max="100" value="' + SP.blendVal + '" oninput="spOnBlendSlide(this.value)" class="blend-slider ltr" />' +
+        '<div onclick="spSpeakCurExample()" style="margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--card-bg);border:2px dashed var(--card-border);cursor:pointer;text-align:center;" class="font-en ltr"><b>💬 🔊 ' + spEsc(cur.ex) + '</b></div>' +
+      '</div>' : '') +
+    '</div>';
+  }
+
+  function renderSpStory() {
+    const u = getUnit() || getBook().units[0];
+    if (!u || !u.story) return '<div class="card text-center muted">اختر وحدة لعرض قصتها.</div>';
+    const st = u.story;
+    return '<div class="card">' +
+      '<div class="row-between" style="margin-bottom:10px;">' +
+        '<div><h3 class="title-md font-en ltr" style="margin:0;">📖 ' + spEsc(st.title) + '</h3><div class="muted">' + spEsc(u.title) + ' • صفحة ' + st.page + ' في الكتاب</div></div>' +
+        '<div class="flex-row">' +
+          '<button onclick="spPlayFullStory()" class="btn btn-blue" style="padding:5px 9px;font-size:11px;">🔊 القصة كاملة</button>' +
+          '<button onclick="SP.storyAr=!SP.storyAr; render()" class="btn btn-soft" style="padding:5px 9px;font-size:11px;">' + (SP.storyAr ? 'إخفاء عربي' : '🌐 ترجمة') + '</button>' +
+          '<button onclick="SP.storyHl=!SP.storyHl; render()" class="btn btn-soft" style="padding:5px 9px;font-size:11px;">' + (SP.storyHl ? 'إلغاء التظليل' : '✨ تظليل') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">' +
+        st.lines.map((ln, i) =>
+          '<div onclick="spPlayStoryLine(' + i + ')" class="sp-panel">' +
+            '<div class="font-en ltr" style="font-size:16px;font-weight:800;line-height:1.6;">' +
+              '<span class="sp-panel-num">' + (i + 1) + '</span>🔊 ' + highlightStoryLine(ln[0], st.targets, st.sight) +
+            '</div>' +
+            (SP.storyAr ? '<div class="muted" style="margin-top:4px;font-size:12.5px;">🌐 ' + spEsc(ln[1]) + '</div>' : '') +
+          '</div>'
+        ).join('') +
+      '</div>' +
+      '<div style="margin-bottom:12px;padding:10px;border-radius:14px;background:var(--card-bg);border:2px solid var(--card-border);">' +
+        '<div class="muted" style="margin-bottom:6px;">🌟 كلمات القصة البصرية (Sight Words) — اضغط للاستماع:</div>' +
+        '<div class="flex-row ltr" style="flex-wrap:wrap;gap:6px;">' +
+          st.sight.map((sw, i) => '<button onclick="spSpeakUnitSight(' + i + ')" class="btn btn-soft font-en" style="padding:4px 10px;font-size:12px;min-height:30px;background:#fef9c3;color:#713f12;">' + spEsc(sw) + '</button>').join('') +
+        '</div>' +
+      '</div>' +
+      st.qs.map((q, qi) => {
+        const key = SP.bookId + '-' + u.num + '-' + qi;
+        const ansObj = SP.storyAns[key];
+        return '<div style="padding:10px;border:2px solid var(--card-border);border-radius:14px;margin-bottom:8px;">' +
+          '<div class="font-en ltr" style="font-weight:900;margin-bottom:6px;">' + (qi + 1) + '. ' + spEsc(q[0]) + '</div>' +
+          '<div class="grid-3">' +
+            q[1].map((o, oi) => {
+              const cls = ansObj ? (o === q[2] ? 'btn-emerald' : (ansObj.chosen === o ? 'btn-rose' : 'btn-soft')) : 'btn-soft';
+              return '<button onclick="spAnswerStoryQ(' + qi + ',' + oi + ')" class="btn ' + cls + ' font-en" style="font-size:12px;padding:9px 6px;">' + spEsc(o) + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      }).join('') +
+    '</div>';
+  }
+
+  function renderSpListen() {
+    if (!SP.listenQ) initSpListen();
+    const q = SP.listenQ;
+    return '<div class="card text-center">' +
+      '<div class="row-between" style="margin-bottom:8px;"><span class="badge">🎧 استمع واختر (Listen &amp; Check)</span><button onclick="spNextListen()" class="btn btn-soft" style="padding:4px 9px;font-size:11px;">🔄 سؤال آخر</button></div>' +
+      '<button onclick="spSayListenTarget()" class="btn btn-blue" style="font-size:16px;padding:12px 22px;margin:8px 0 12px;">🔊 استمع للكلمة المطلوبة</button>' +
+      '<div class="grid-2">' +
+        q.opts.map((o, i) => {
+          const cls = SP.listenFb ? (o.w === q.target.w ? 'opt-ok' : (SP.listenFb.idx === i ? 'opt-err' : '')) : '';
+          return '<div class="sp-opt-wrap">' +
+            '<button onclick="event.stopPropagation(); spSayListenOpt(' + i + ')" class="sp-opt-spk" title="استمع">🔊</button>' +
+            '<button onclick="spAnswerListen(' + i + ')" class="btn btn-soft ' + cls + '" style="width:100%;flex-direction:column;padding:14px 8px;">' +
+              '<span style="font-size:36px;">' + o.e + '</span>' +
+              '<span class="font-en" style="font-size:17px;">' + spEsc(o.w) + '</span>' +
+              '<span class="muted">' + spEsc(o.ar) + '</span>' +
+            '</button>' +
+          '</div>';
+        }).join('') +
+      '</div>' +
+      (SP.listenFb ? '<div class="fb-box ' + (SP.listenFb.ok ? 'fb-ok' : 'fb-err') + '">' + SP.listenFb.msg + '</div><button onclick="spNextListen()" class="btn btn-primary" style="width:100%;">التالية ▶️</button>' : '') +
+    '</div>';
+  }
+
+  function renderSpMissing() {
+    if (!SP.missQ) initSpMissing();
+    const q = SP.missQ;
+    return '<div class="card text-center">' +
+      '<div class="grid-2" style="margin-bottom:10px;">' +
+        '<button onclick="spSetMissScope(\'unit\')" class="btn ' + (SP.missScope === 'unit' ? 'btn-primary' : 'btn-soft') + '">📘 من هذه الوحدة</button>' +
+        '<button onclick="spSetMissScope(\'book\')" class="btn ' + (SP.missScope === 'book' ? 'btn-amber' : 'btn-soft') + '">📚 من الكتاب كله</button>' +
+      '</div>' +
+      '<div style="font-size:50px;">' + q.target.e + '</div>' +
+      '<div class="muted" style="font-size:16px;font-weight:900;margin:2px 0;">' + spEsc(q.target.ar) + '</div>' +
+      '<div class="font-en ltr" style="font-size:32px;font-weight:900;letter-spacing:4px;color:var(--accent);background:var(--accent-soft);padding:12px;border-radius:16px;margin:8px 0;">' + spEsc(q.mask) + '</div>' +
+      '<button onclick="spSayMissing()" class="btn btn-blue" style="margin-bottom:10px;">🔊 استمع للكلمة</button>' +
+      '<div class="grid-2">' +
+        q.opts.map((o, i) => {
+          const cls = SP.missFb ? (o.toLowerCase() === q.ans.toLowerCase() ? 'opt-ok' : (SP.missFb.idx === i ? 'opt-err' : '')) : '';
+          return '<button onclick="spAnswerMissing(' + i + ')" class="btn btn-soft font-en ' + cls + '" style="font-size:20px;padding:12px;">' + spEsc(o) + '</button>';
+        }).join('') +
+      '</div>' +
+      (SP.missFb ? '<div class="fb-box ' + (SP.missFb.ok ? 'fb-ok' : 'fb-err') + '">' + SP.missFb.msg + '</div><button onclick="spNextMissing()" class="btn btn-primary" style="width:100%;">التالية ▶️</button>' : '') +
+    '</div>';
+  }
+
+  function renderSpSpell() {
+    if (!SP.spellQ) initSpSpell();
+    const q = SP.spellQ;
+    return '<div class="card text-center">' +
+      '<div class="grid-2" style="margin-bottom:10px;">' +
+        '<button onclick="spSetSpellMode(\'tiles\')" class="btn ' + (SP.spellMode === 'tiles' ? 'btn-primary' : 'btn-soft') + '">🧩 بلاطات الحروف</button>' +
+        '<button onclick="spSetSpellMode(\'type\')" class="btn ' + (SP.spellMode === 'type' ? 'btn-amber' : 'btn-soft') + '">⌨️ كتابة بالكيبورد</button>' +
+      '</div>' +
+      '<div style="font-size:52px;">' + q.target.e + '</div>' +
+      '<div class="muted" style="font-size:15px;font-weight:900;margin-bottom:6px;">' + spEsc(q.target.ar) + ' <span class="badge font-en">' + spEsc(q.target.p) + '</span></div>' +
+      '<div class="grid-2" style="margin-bottom:10px;">' +
+        '<button onclick="spSaySpellWord()" class="btn btn-blue">🔊 استمع</button>' +
+        '<button onclick="spSpellLetters()" class="btn btn-amber">🔤 تهجئة الحروف</button>' +
+      '</div>' +
+      (SP.spellMode === 'tiles'
+        ? '<div class="flex-row ltr" style="justify-content:center;min-height:48px;padding:8px;border-radius:14px;border:2px dashed var(--accent);margin-bottom:8px;flex-wrap:wrap;">' +
+            (SP.spellPicked.map((t, i) => '<button onclick="spUnpickSpellTile(' + i + ')" class="btn btn-primary font-en" style="font-size:19px;">' + spEsc(t.ch) + '</button>').join('') || '<span class="muted">اضغط الحروف بالترتيب...</span>') +
+          '</div>' +
+          '<div class="flex-row ltr" style="justify-content:center;flex-wrap:wrap;margin-bottom:10px;">' +
+            SP.spellTiles.map(t => '<button ' + (t.used ? 'disabled' : '') + ' onclick="spPickSpellTile(' + t.i + ')" class="btn btn-soft font-en" style="font-size:19px;min-width:42px;">' + spEsc(t.ch) + '</button>').join('') +
+          '</div>'
+        : '<input class="inp font-en ltr text-center" style="font-size:22px;letter-spacing:3px;margin-bottom:10px;" value="' + spEsc(SP.spellTyped) + '" oninput="spTypeSpell(this.value)" placeholder="Type here..." />') +
+      '<div class="grid-3">' +
+        '<button onclick="spCheckSpell()" class="btn btn-emerald">✅ تحقق</button>' +
+        '<button onclick="spResetSpellTiles()" class="btn btn-soft">🔄 مسح</button>' +
+        '<button onclick="spNextSpell()" class="btn btn-primary">التالية ▶️</button>' +
+      '</div>' +
+      (SP.spellFb ? '<div class="fb-box ' + (SP.spellFb.ok ? 'fb-ok' : 'fb-err') + '">' + SP.spellFb.msg + '</div>' : '') +
+    '</div>';
+  }
+
+  function renderSpSight() {
+    const b = getBook();
+    if (!SP.sightQ) initSpSightQ();
+    const srch = (SP.sightSearch || '').trim().toLowerCase();
+    const filtered = b.sightWords.map((x, idx) => ({ w: x[0], ar: x[1], idx })).filter(x => !srch || x.w.toLowerCase().includes(srch) || x.ar.includes(srch));
+    return '<div class="card">' +
+      '<h3 class="title-md">🌟 بنك الكلمات البصرية — ' + b.title + ' (' + b.sightWords.length + ' كلمة)</h3>' +
+      '<div class="text-center" style="background:var(--accent-soft);padding:12px;border-radius:16px;margin:8px 0 12px;">' +
+        '<button onclick="spSaySightQ()" class="btn btn-blue" style="margin-bottom:8px;">🔊 استمع واختر الكلمة البصرية</button>' +
+        '<div class="grid-2">' +
+          SP.sightQ.opts.map((o, i) => '<button onclick="spAnswerSight(' + i + ')" class="btn btn-soft font-en" style="font-size:16px;padding:10px;">' + spEsc(o[0]) + '</button>').join('') +
+        '</div>' +
+        (SP.sightFb ? '<div class="fb-box ' + (SP.sightFb.ok ? 'fb-ok' : 'fb-err') + '">' + SP.sightFb.msg + '</div><button onclick="spNextSightQ()" class="btn btn-primary" style="width:100%;">التالية ▶️</button>' : '') +
+      '</div>' +
+      '<input class="inp" value="' + spEsc(SP.sightSearch) + '" oninput="spSetSightSearch(this.value)" placeholder="بحث في الكلمات البصرية..." style="margin-bottom:8px;" />' +
+      '<div class="sp-word-grid">' +
+        filtered.map(x => '<div onclick="spSaySightIdx(' + x.idx + ')" class="sp-word-card"><div class="sp-en font-en" style="color:var(--accent);">🔊 ' + spEsc(x.w) + '</div><div class="sp-ar">' + spEsc(x.ar) + '</div></div>').join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderSpBoard() {
+    const b = getBook();
+    const cells = [];
+    for (let i = 0; i < 20; i++) {
+      const sp = BG_SPECIAL[i];
+      let cls = '', lbl = i + 1;
+      if (i === 0) { cls = 'start'; lbl = 'START'; }
+      else if (i === 19) { cls = 'finish'; lbl = '🏆 FINISH'; }
+      else if (sp) { cls = sp.kind; lbl = (i + 1) + '<br/>' + sp.lbl; }
+      const p0 = SP.bgPos[0] === i ? '🦁' : '';
+      const p1 = (SP.bgPlayers === 2 && SP.bgPos[1] === i) ? '🐼' : '';
+      cells.push('<div class="sp-bcell ' + cls + '"><div>' + lbl + '</div><div class="sp-pawn-row">' + p0 + p1 + '</div></div>');
+    }
+    return '<div class="card text-center">' +
+      '<div class="row-between" style="margin-bottom:8px;">' +
+        '<div><h3 class="title-md" style="margin:0;">🎲 ' + spEsc(b.boardName) + '</h3><div class="muted">' + b.title + ' — كل بطاقة تتحدى قراءة الكلمات!</div></div>' +
+        '<div class="flex-row">' +
+          '<button onclick="spSetBgPlayers(1)" class="btn ' + (SP.bgPlayers === 1 ? 'btn-primary' : 'btn-soft') + '" style="padding:4px 9px;font-size:11px;">1 لاعب</button>' +
+          '<button onclick="spSetBgPlayers(2)" class="btn ' + (SP.bgPlayers === 2 ? 'btn-primary' : 'btn-soft') + '" style="padding:4px 9px;font-size:11px;">2 لاعبين</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="row-between" style="background:var(--accent-soft);padding:8px 12px;border-radius:14px;margin-bottom:8px;font-weight:900;font-size:12px;">' +
+        '<span>🦁 لاعب 1: ' + SP.bgScore[0] + ' بطاقة ' + (SP.bgTurn === 0 && SP.bgWinner < 0 ? '◀' : '') + '</span>' +
+        (SP.bgPlayers === 2 ? '<span>🐼 لاعب 2: ' + SP.bgScore[1] + ' بطاقة ' + (SP.bgTurn === 1 && SP.bgWinner < 0 ? '◀' : '') + '</span>' : '') +
+      '</div>' +
+      '<div class="sp-board-grid">' + cells.join('') + '</div>' +
+      (SP.bgWinner >= 0
+        ? '<div class="fb-box fb-ok" style="font-size:16px;">🏆 مبروك! فاز ' + (SP.bgWinner === 0 ? '🦁 اللاعب 1' : '🐼 اللاعب 2') + ' بالوصول لـ FINISH!</div><button onclick="spResetBoard()" class="btn btn-emerald" style="width:100%;">🔄 مباراة جديدة</button>'
+        : SP.bgCard
+        ? '<div style="background:var(--accent-soft);border:3px solid var(--accent);border-radius:18px;padding:12px;margin-top:8px;">' +
+            (SP.bgCard.note ? '<div class="badge" style="margin-bottom:6px;">' + SP.bgCard.note + '</div>' : '') +
+            '<div style="font-size:48px;">' + SP.bgCard.word.e + '</div>' +
+            '<div class="font-en" style="font-size:24px;font-weight:900;">' + highlightPattern(SP.bgCard.word.w, SP.bgCard.word.p) + '</div>' +
+            '<div class="muted" style="margin-bottom:8px;">' + spEsc(SP.bgCard.word.ar) + ' — اقرأ الكلمة بصوت عالٍ!</div>' +
+            '<div class="grid-3">' +
+              '<button onclick="spBgSayCard()" class="btn btn-blue">🔊 استمع</button>' +
+              '<button onclick="spBgCompleteCard(true)" class="btn btn-emerald">✅ قرأتها!</button>' +
+              '<button onclick="spBgCompleteCard(false)" class="btn btn-soft">تخطي</button>' +
+            '</div>' +
+          '</div>'
+        : '<div class="flex-row" style="justify-content:center;gap:12px;margin-top:8px;">' +
+            '<div class="sp-die">' + (SP.bgDie || '🎲') + '</div>' +
+            '<button onclick="spRollDie()" class="btn btn-primary" style="padding:14px 22px;font-size:15px;">🎲 ارمِ النرد (' + (SP.bgTurn === 0 ? '🦁' : '🐼') + ')</button>' +
+            '<button onclick="spResetBoard()" class="btn btn-soft">🔄</button>' +
+          '</div>') +
+    '</div>';
+  }
+
+  function renderSpMatch() {
+    if (!SP.memCards.length) initSpMatch();
+    return '<div class="card text-center">' +
+      '<div class="row-between" style="margin-bottom:8px;"><h3 class="title-md" style="margin:0;">🧩 مطابقة بطاقات الفلاش كارد</h3><button onclick="spResetMatch()" class="btn btn-soft" style="padding:4px 10px;">🔄 جديدة</button></div>' +
+      '<div class="grid-4" style="gap:8px;">' +
+        SP.memCards.map((c, i) => {
+          const isDone = SP.memDone.includes(c.pair);
+          const isOpen = isDone || SP.memOpen.includes(i);
+          return '<button onclick="spFlipMem(' + i + ')" class="sp-mem-card ' + (isDone ? 'done' : isOpen ? 'open' : '') + '">' +
+            (isOpen
+              ? (c.kind === 'w' ? '<span class="font-en" style="font-size:13px;">' + spEsc(c.w) + '</span>' : '<span style="font-size:28px;">' + c.e + '</span><span style="font-size:9px;">' + spEsc(c.ar) + '</span>')
+              : '❓') +
+          '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderSpTest() {
+    ensureSpStore();
+    const b = getBook();
+    const best = store.spBestScores[b.id] || 0;
+    const hasMedal = (store.spMedals || []).includes(b.id);
+    if (!SP.test || SP.test.bookId !== b.id) {
+      return '<div class="card text-center">' +
+        '<div class="row-between" style="margin-bottom:8px;"><span class="badge">📝 اختبار ' + b.title + ' (100 درجة)</span><span class="badge">أفضل درجة: ' + best + '/100 ' + (hasMedal ? '🏅' : '') + '</span></div>' +
+        '<div style="font-size:52px;margin:8px 0;">📝🏅</div>' +
+        '<div class="grid-2" style="margin-bottom:12px;">' +
+          '<button onclick="spSetTestLen(10)" class="btn ' + (SP.testLen === 10 ? 'btn-primary' : 'btn-soft') + '">⚡ سريع (10 أسئلة)</button>' +
+          '<button onclick="spSetTestLen(30)" class="btn ' + (SP.testLen === 30 ? 'btn-amber' : 'btn-soft') + '">📘 كامل كالكتاب (30 سؤال)</button>' +
+        '</div>' +
+        '<div style="text-align:right;margin-bottom:12px;">' +
+          '<div class="sp-rubric-row"><span>0–50 درجة</span><span>يحتاج متابعة دراسة ' + b.title + '</span></div>' +
+          '<div class="sp-rubric-row"><span>51–75 درجة</span><span>يحتاج مراجعة قبل الانتقال</span></div>' +
+          '<div class="sp-rubric-row"><span>76–100 درجة</span><span>🏅 مستعد للانتقال إلى ' + b.nextLabel + '</span></div>' +
+        '</div>' +
+        '<button onclick="spStartTest()" class="btn btn-emerald" style="width:100%;padding:14px;font-size:15px;">🚀 ابدأ الاختبار الآن</button>' +
+      '</div>';
+    }
+    const tx = SP.test;
+    if (tx.done) {
+      const r1 = tx.score <= 50, r2 = tx.score >= 51 && tx.score <= 75, r3 = tx.score >= 76;
+      return '<div class="card text-center">' +
+        '<div style="font-size:54px;">' + (r3 ? '🏅🎉' : r2 ? '🌟' : '💪') + '</div>' +
+        '<h3 class="title-md">نتيجتك: ' + tx.score + ' / 100</h3>' +
+        '<div style="text-align:right;margin:10px 0;">' +
+          '<div class="sp-rubric-row ' + (r1 ? 'hit' : '') + '"><span>0–50 درجة</span><span>متابعة دراسة ' + b.title + '</span></div>' +
+          '<div class="sp-rubric-row ' + (r2 ? 'hit' : '') + '"><span>51–75 درجة</span><span>مراجعة سريعة قبل الانتقال</span></div>' +
+          '<div class="sp-rubric-row ' + (r3 ? 'hit' : '') + '"><span>76–100 درجة</span><span>🏅 مستعد للانتقال إلى ' + b.nextLabel + '</span></div>' +
+        '</div>' +
+        '<div style="max-height:190px;overflow-y:auto;text-align:right;margin-bottom:10px;">' +
+          tx.answers.map((a, i) => '<div style="padding:6px 9px;border-radius:10px;font-size:11.5px;font-weight:800;margin-bottom:4px;background:' + (a.ok ? '#d1fae5;color:#065f46' : '#ffe4e6;color:#9f1239') + ';">' + (i + 1) + '. ' + spEsc(a.chosen) + (a.ok ? ' ✅ (+' + a.pts + ')' : ' ❌ (الصواب: ' + spEsc(a.ans) + ')') + '</div>').join('') +
+        '</div>' +
+        '<button onclick="spStartTest()" class="btn btn-primary" style="width:100%;">🔄 إعادة الاختبار</button>' +
+      '</div>';
+    }
+    const q = tx.qs[tx.idx];
+    return '<div class="card text-center">' +
+      '<div class="row-between" style="margin-bottom:8px;"><span class="badge">سؤال ' + (tx.idx + 1) + ' / ' + tx.qs.length + ' (' + q.pts + ' نقاط)</span><span class="badge">النقاط: ' + tx.score + '</span></div>' +
+      '<div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:' + Math.round((tx.idx / tx.qs.length) * 100) + '%"></div></div>' +
+      '<div style="font-size:18px;font-weight:900;background:var(--accent-soft);padding:14px;border-radius:16px;margin-bottom:10px;">' + spEsc(q.prompt) + '</div>' +
+      '<button onclick="spSayTestQ()" class="btn btn-blue" style="margin-bottom:10px;">🔊 استمع</button>' +
+      '<div class="grid-2">' +
+        q.opts.map((o, i) => '<button onclick="spAnswerTest(' + i + ')" class="btn btn-soft font-en" style="padding:12px;font-size:16px;">' + spEsc(o[1]) + '</button>').join('') +
+      '</div>' +
+    '</div>';
+  }
+
+  window.renderSchoolPhonics = function () {
+    let body = '';
+    if (SP.mode === 'cards') body = renderSpCards();
+    else if (SP.mode === 'story') body = renderSpStory();
+    else if (SP.mode === 'listen') body = renderSpListen();
+    else if (SP.mode === 'missing') body = renderSpMissing();
+    else if (SP.mode === 'spell') body = renderSpSpell();
+    else if (SP.mode === 'sight') body = renderSpSight();
+    else if (SP.mode === 'board') body = renderSpBoard();
+    else if (SP.mode === 'match') body = renderSpMatch();
+    else if (SP.mode === 'test') body = renderSpTest();
+    return '<div class="sp-wrap">' + renderSpHeader() + body + '</div>';
+  };
+
+  // --- HOOK INTO OXFORD GENIUS PRO HOST (SAFE & IDEMPOTENT) ---
+  function attachToHost() {
+    if (typeof stopAllMedia === 'function' && !stopAllMedia.__spHooked) {
+      const _prevStop = stopAllMedia;
+      stopAllMedia = function () {
+        stopSpChant();
+        _prevStop();
+      };
+      stopAllMedia.__spHooked = true;
+    }
+    if (typeof render === 'function' && !render.__spHooked) {
+      const _prevRender = render;
+      render = function () {
+        if (typeof ui !== 'undefined' && ui.tab === 'sp') {
+          const el = document.getElementById('content');
+          if (el) el.innerHTML = window.renderSchoolPhonics();
+          setTimeout(spFillMissingArt, 120);
+          setTimeout(spFillMissingArt, 500);
+          return;
+        }
+        _prevRender();
+      };
+      render.__spHooked = true;
+    }
+    // Ensure nav button exists even if host HTML wasn't pre-patched
+    const nav = document.getElementById('mainNav');
+    if (nav && !document.getElementById('tab-sp')) {
+      const btn = document.createElement('button');
+      btn.id = 'tab-sp';
+      btn.className = 'nav-tab';
+      btn.textContent = '🏫 School Phonics 1–4';
+      btn.setAttribute('onclick', "setTab('sp')");
+      const ox = document.getElementById('tab-oxford');
+      if (ox && ox.nextSibling) nav.insertBefore(btn, ox.nextSibling);
+      else nav.appendChild(btn);
+    }
+    // Register quick jump items if available
+    if (typeof QUICK_JUMP_ITEMS !== 'undefined' && Array.isArray(QUICK_JUMP_ITEMS) && !QUICK_JUMP_ITEMS.__spAdded) {
+      QUICK_JUMP_ITEMS.__spAdded = true;
+      QUICK_JUMP_ITEMS.unshift(
+        { label: '🏫 School Phonics 1 — Single Letter Sounds (80 كلمة)', tab: 'sp', fn: () => { SP.bookId = 1; SP.unitIdx = 0; SP.door = 'learn'; SP.mode = 'cards'; } },
+        { label: '🏫 School Phonics 2 — Short Vowels CVC (72 كلمة)', tab: 'sp', fn: () => { SP.bookId = 2; SP.unitIdx = 0; SP.door = 'learn'; SP.mode = 'cards'; } },
+        { label: '🏫 School Phonics 3 — Long Vowels & Blends (80 كلمة)', tab: 'sp', fn: () => { SP.bookId = 3; SP.unitIdx = 0; SP.door = 'learn'; SP.mode = 'cards'; } },
+        { label: '🏫 School Phonics 4 — Double Letter Vowels (72 كلمة)', tab: 'sp', fn: () => { SP.bookId = 4; SP.unitIdx = 0; SP.door = 'learn'; SP.mode = 'cards'; } },
+        { label: '🎲 School Phonics — ألعاب اللوح واختبارات 100 درجة', tab: 'sp', fn: () => { SP.door = 'play'; SP.mode = 'board'; } }
+      );
+    }
+  }
+  attachToHost();
+  setTimeout(spFillMissingArt, 200);
+  setTimeout(spFillMissingArt, 700);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attachToHost);
+  window.addEventListener('load', attachToHost);
 })();
 
 </script>
