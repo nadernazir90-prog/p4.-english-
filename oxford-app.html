@@ -14975,9 +14975,21 @@ var D = {
   var T = window.__v20tS = window.__v20tS || { tool:'', lv:null, u:0, timer:null, q:null };
 
   function levels() { try { return Object.keys(OXFORD).sort(); } catch (e) { return ['1','2','3','4','5','6']; } }
-  function curLv() { if (!T.lv) { var L = levels(); T.lv = (typeof ui !== 'undefined' && ui.oxLevel && OXFORD[ui.oxLevel]) ? ui.oxLevel : L[0]; } return T.lv; }
+  /* the tools follow the unit the teacher is studying until they pick one here */
+  function curLv() {
+    var lv = (typeof ui !== 'undefined' && ui.oxLevel && OXFORD[ui.oxLevel]) ? String(ui.oxLevel) : '';
+    if (!T.pinned && lv) T.lv = lv;
+    if (!T.lv || !OXFORD[T.lv]) { var L = levels(); T.lv = lv || L[0]; }
+    return String(T.lv);
+  }
   function units() { try { return OXFORD[curLv()].units; } catch (e) { return []; } }
-  function curUnit() { var u = units(); if (!u.length) return null; if (T.u >= u.length) T.u = 0; return u[T.u]; }
+  function curUnit() {
+    var u = units();
+    if (!u.length) return null;
+    if (!T.pinned && typeof ui !== 'undefined' && ui.oxUnitIdx != null && ui.oxUnitIdx < u.length) T.u = ui.oxUnitIdx;
+    if (T.u >= u.length || T.u < 0) T.u = 0;
+    return u[T.u];
+  }
   function unitWords(u) {
     var out = [];
     (u.pats || []).forEach(function (p) { (p.w || []).forEach(function (w) { if (w && w[0]) out.push(w); }); });
@@ -14986,8 +14998,8 @@ var D = {
   function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   window.v20tOpen = function (t) { T.tool = (T.tool === t ? '' : t); T.q = null; render(); };
-  window.v20tLv = function (l) { T.lv = l; T.u = 0; T.q = null; render(); };
-  window.v20tUnit = function (i) { T.u = i; T.q = null; render(); };
+  window.v20tLv = function (l) { T.pinned = true; T.lv = String(l); T.u = 0; T.q = null; render(); };
+  window.v20tUnit = function (i) { T.pinned = true; T.u = i; T.q = null; render(); };
 
   /* ---------- 1. QR per unit ---------- */
   /* the published home of this app; the QR always points here, never at a
