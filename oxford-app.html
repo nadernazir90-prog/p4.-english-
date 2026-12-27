@@ -15148,14 +15148,450 @@ var D = {
   window.addEventListener('hashchange', openFromHash);
 
   window.v20ToolsCard = function () {
+    var extra = window.__v20tExtra || [];
     var body = T.tool === 'qr' ? qrBody() : T.tool === 'rep' ? reportBody() : T.tool === 'proj' ? projBody() : T.tool === 'ws' ?
       '<div class="muted" style="margin-bottom:8px;">ورقة عمل من الوحدة الحالية مع مفتاح الإجابة في صفحة منفصلة.</div><div class="muted" style="margin-bottom:8px;">الوحدة: <b>' + esc(String((curUnit() || {}).u || '')) + '</b> — ' + unitWords(curUnit() || {}).length + ' كلمة</div><button onclick="v20tPrintWs()" class="btn btn-primary" style="width:100%; padding:12px;">اطبع ورقة العمل</button>' : '';
+    if (!body) {
+      var hit = null;
+      extra.forEach(function (e) { if (e.id === T.tool) hit = e; });
+      if (hit) { try { body = hit.body(); } catch (err) { body = '<div class="muted">تعذر فتح الأداة.</div>'; } }
+    }
     var btn = function (id, label, cls) { return '<button onclick="v20tOpen(\'' + id + '\')" class="btn ' + (T.tool === id ? 'btn-primary' : 'btn-soft') + '" style="padding:12px;">' + label + '</button>'; };
     return '<div class="card"><div class="row-between" style="margin-bottom:8px;"><b>أدوات المدرس</b><span class="muted">' + esc(String((curUnit() || {}).u || '')) + '</span></div>' +
-      '<div class="grid-2" style="gap:8px;">' + btn('qr', 'QR للوحدة') + btn('rep', 'تقرير ولي الأمر') + btn('proj', 'وضع الحصة') + btn('ws', 'ورقة عمل') + '</div>' +
+      '<div class="grid-2" style="gap:8px;">' + btn('qr', 'QR للوحدة') + btn('rep', 'تقرير ولي الأمر') + btn('proj', 'وضع الحصة') + btn('ws', 'ورقة عمل') +
+      extra.map(function (e) { return btn(e.id, e.label); }).join('') + '</div>' +
       (body ? '<div style="margin-top:10px; border-top:1px dashed var(--card-border); padding-top:10px;">' + body + '</div>' : '') +
       '</div>';
   };
+})();
+
+/* ===================== v20 teacher tools, part 2 =====================
+   dictation, exam paper, printable flashcards, lesson plan, class board,
+   finger tracing, unit chant, unit-word games, questions from any pasted
+   text, class result analysis, WhatsApp messages, six lines from the unit.
+   Everything is built from the unit's own word data; nothing is fetched. */
+(function () {
+  if (window.__v20tools2) return; window.__v20tools2 = 1;
+
+  var X = window.__v20tExtra = window.__v20tExtra || [];
+  function S() { return window.__v20tS; }
+  function levels() { try { return Object.keys(OXFORD).sort(); } catch (e) { return ['1', '2', '3', '4', '5', '6']; } }
+  function curLv() { var t = S(); if (!t.lv || !OXFORD[t.lv]) t.lv = (typeof ui !== 'undefined' && ui.oxLevel && OXFORD[ui.oxLevel]) ? ui.oxLevel : levels()[0]; return t.lv; }
+  function units() { try { return OXFORD[curLv()].units; } catch (e) { return []; } }
+  function curUnit() { var u = units(), t = S(); if (!u.length) return null; if (t.u >= u.length) t.u = 0; return u[t.u]; }
+  function words(u) { var o = []; ((u && u.pats) || []).forEach(function (p) { (p.w || []).forEach(function (w) { if (w && w[0]) o.push(w); }); }); return o; }
+  function pats(u) { return ((u && u.pats) || []).filter(function (p) { return p && p.p; }); }
+  function esc(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function ar(t) { return String(t == null ? '' : t); }
+  function say(txt) { try { if (typeof speak === 'function') speak(txt, 'en', null); } catch (e) {} }
+  function shuffle(a) { var b = a.slice(); for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = b[i]; b[i] = b[j]; b[j] = x; } return b; }
+  function uniqWords(u) { var seen = {}, out = []; words(u).forEach(function (w) { var k = String(w[0]).toLowerCase().trim(); if (!seen[k]) { seen[k] = 1; out.push(w); } }); return out; }
+  function head(title, sub) {
+    var u = curUnit() || {};
+    return '<div class="row-between" style="margin-bottom:6px;"><b>' + esc(title) + '</b><span class="muted">' + esc(String(u.u || '')) + '</span></div>' +
+      (sub ? '<div class="muted" style="margin-bottom:8px; font-size:12px;">' + sub + '</div>' : '');
+  }
+  function lvUnitPickers() {
+    return '<div class="scroll-row" style="margin-bottom:6px;">' + levels().map(function (l) {
+      return '<button onclick="v20tLv(\'' + l + '\')" class="btn ' + (l === curLv() ? 'btn-primary' : 'btn-soft') + '">Level ' + esc(l) + '</button>';
+    }).join('') + '</div><div class="scroll-row" style="margin-bottom:8px;">' + units().map(function (x, i) {
+      return '<button onclick="v20tUnit(' + i + ')" class="btn ' + (i === S().u ? 'btn-amber' : 'btn-soft') + '">' + esc(String(x.u || ('U' + (i + 1))).slice(0, 14)) + '</button>';
+    }).join('') + '</div>';
+  }
+  function printHTML(html, title) {
+    var w = window.open('', '_blank');
+    if (!w) return;
+    w.document.write('<html dir="ltr"><head><meta charset="utf-8"><title>' + esc(title || 'Print') + '</title>' +
+      '<style>body{font-family:Arial,Helvetica,sans-serif;padding:24px;color:#111;font-size:15px}' +
+      'h1{font-size:21px;margin:0 0 6px}h2{font-size:16px;margin:16px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}' +
+      'li{margin:6px 0}table{width:100%;border-collapse:collapse}td,th{border:1px solid #999;padding:7px;text-align:left}' +
+      '.ar{direction:rtl;text-align:right}.muted{color:#666;font-size:12px}' +
+      '.box{border:1px solid #999;padding:8px;margin:6px 0}.line{border-bottom:1px solid #bbb;height:22px}' +
+      '.cards{display:flex;flex-wrap:wrap;gap:8px}.fc{border:1px dashed #777;border-radius:8px;padding:8px;width:31%;min-width:0;box-sizing:border-box;min-height:96px;overflow-wrap:anywhere}' +
+      '.fc .w{font-size:19px;font-weight:bold}.fc .m{font-size:14px;color:#333}.fc .s{font-size:11px;color:#555;margin-top:4px}' +
+      '.head{display:flex;justify-content:space-between;font-size:13px;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px}' +
+      '.q{margin:12px 0}.gap{display:inline-block;border-bottom:1px solid #333;min-width:60px;height:16px}' +
+      '@media print{.fc{page-break-inside:avoid}}</style></head><body>' + html + '</body></html>');
+    w.document.close(); w.focus(); w.print();
+  }
+  function paperHead(examTitle, right) {
+    var u = curUnit() || {};
+    var teacher = (typeof store !== 'undefined' && store.teacherName) || '';
+    return '<div class="head"><div><b>' + esc(teacher) + '</b><br><span class="muted">Oxford Phonics — Level ' + esc(curLv()) + ' — ' + esc(String(u.u || '')) + '</span></div>' +
+      '<div style="text-align:right">' + esc(examTitle) + '<br><span class="muted">' + esc(right) + '</span></div></div>' +
+      '<div style="font-size:13px;margin-bottom:10px;">Name: <span class="gap" style="min-width:180px"></span> &nbsp; Class: <span class="gap"></span> &nbsp; Date: <span class="gap"></span></div>';
+  }
+  function pick(u, n) { var w = uniqWords(u); if (!w.length) return []; return w.slice(0, n); }
+  function mixed(u, n) { var w = uniqWords(u); return shuffle(w).slice(0, n); }
+
+  /* ---------- 1. dictation ---------- */
+  function dictState() { var t = S(); if (!t.dict) t.dict = { i: 0, ok: 0, tries: 0, typed: '', done: false, res: [] }; return t.dict; }
+  window.v20xDictReset = function () { var t = S(); t.dict = { i: 0, ok: 0, tries: 0, typed: '', done: false, res: [] }; render(); };
+  window.v20xDictPlay = function () { var w = dictWord(); if (w) say(String(w[0]).split('/')[0]); };
+  function dictList() { var u = curUnit(); return uniqWords(u).slice(0, 10); }
+  function dictWord() { var L = dictList(); var d = dictState(); return L[d.i] || null; }
+  window.v20xDictType = function (v) { dictState().typed = v; };
+  window.v20xDictCheck = function () {
+    var d = dictState(), w = dictWord(); if (!w || d.done) return;
+    var a = String(d.typed || '').toLowerCase().replace(/[^a-z]/g, '');
+    var b = String(w[0]).toLowerCase().split('/')[0].replace(/[^a-z]/g, '');
+    d.tries++;
+    if (a && a === b) { d.ok++; d.res.push({ w: w[0], right: true, said: d.typed }); } else { d.res.push({ w: w[0], right: false, said: d.typed }); }
+    d.i++; d.typed = '';
+    if (d.i >= dictList().length) d.done = true;
+    render();
+  };
+  window.v20xDictPrint = function () {
+    var u = curUnit() || {}, L = dictList();
+    var sheet = '<h1>Dictation</h1>' + paperHead('Dictation sheet', L.length + ' words') +
+      '<ol style="font-size:16px;line-height:2.2">' + L.map(function () { return '<li><span class="gap" style="min-width:170px"></span></li>'; }).join('') + '</ol>' +
+      '<div style="page-break-before:always"><h2>Teacher list</h2><ol style="font-size:15px;line-height:1.9">' +
+      L.map(function (w) { return '<li><b>' + esc(w[0]) + '</b> <span class="muted">— ' + esc(w[1]) + '</span></li>'; }).join('') + '</ol></div>';
+    printHTML(sheet, 'Dictation');
+  };
+  function dictBody() {
+    var d = dictState(), L = dictList(), w = dictWord();
+    if (!L.length) return head('الإملاء') + '<div class="muted">لا توجد كلمات في هذه الوحدة.</div>';
+    if (d.done) {
+      var pct = Math.round(d.ok / L.length * 100);
+      return head('الإملاء', 'انتهى') + '<div class="text-center" style="font-size:20px;font-weight:900;margin:8px 0;">' + d.ok + ' من ' + L.length + ' — ' + pct + '%</div>' +
+        '<table style="width:100%;font-size:12px;border-collapse:collapse;">' + d.res.map(function (r) {
+          return '<tr><td style="border-bottom:1px solid #eee;padding:4px;">' + (r.right ? '✅' : '❌') + '</td><td style="border-bottom:1px solid #eee;padding:4px;" class="ltr">' + esc(r.w) + '</td><td style="border-bottom:1px solid #eee;padding:4px;" class="ltr muted">' + esc(r.said || '—') + '</td></tr>';
+        }).join('') + '</table>' +
+        '<div class="row-between" style="margin-top:8px;"><button onclick="v20xDictPrint()" class="btn btn-soft">اطبع ورقة الإملاء</button><button onclick="v20xDictReset()" class="btn btn-primary">من جديد</button></div>';
+    }
+    return head('الإملاء', 'اسمع الكلمة واكتبها. الكلمة ' + (d.i + 1) + ' من ' + L.length) +
+      '<div class="text-center" style="margin:8px 0;"><div style="font-size:34px;">' + esc(w[2] || '🔊') + '</div>' +
+      '<div class="muted" style="font-size:12px;">' + esc(w[1]) + '</div></div>' +
+      '<div class="row-between" style="gap:8px;margin-bottom:8px;"><button onclick="v20xDictPlay()" class="btn btn-amber" style="flex:1;">🔊 اسمع</button>' +
+      '<button onclick="v20xDictPrint()" class="btn btn-soft" style="flex:1;">اطبع الورقة</button></div>' +
+      '<input id="v20xDictIn" class="ltr" style="width:100%;padding:12px;font-size:18px;border:2px solid var(--card-border);border-radius:12px;text-align:center;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="v20xDictType(this.value)" value="' + esc(d.typed) + '">' +
+      '<button onclick="v20xDictCheck()" class="btn btn-primary" style="width:100%;margin-top:8px;padding:12px;">تحقق</button>' +
+      '<div class="muted" style="margin-top:6px;font-size:11px;">لو الجوال ما نطق الكلمة، اضغط 🔊 مرة أخرى، أو اقرأها أنت من قائمة المدرس في الورقة المطبوعة.</div>';
+  }
+
+  /* ---------- 2. exam paper ---------- */
+  window.v20xExam = function () {
+    var u = curUnit() || {}, L = uniqWords(u);
+    if (L.length < 6) { alert('الوحدة صغيرة جدًا لعمل امتحان.'); return; }
+    var q1 = pick(u, 8), q2 = pick(u, 6), q3 = mixed(u, 6), q4 = pick(u, 5);
+    var h = '<h1>Unit Test</h1>' + paperHead('Unit test', '31 marks');
+    h += '<h2>1. Write the missing letter (' + q1.length + ' marks)</h2><ol style="font-size:16px;line-height:2">' +
+      q1.map(function (w) { var s = String(w[0]).split('/')[0]; var i = Math.max(1, Math.floor(s.length / 2)); return '<li class="ltr">' + esc(s.slice(0, i)) + ' __ ' + esc(s.slice(i + 1)) + '</li>'; }).join('') + '</ol>';
+    h += '<h2>2. Match the word with its meaning (' + q2.length + ' marks)</h2><table><tr><th>Word</th><th>Meaning</th></tr>' +
+      q2.map(function (w, i) { return '<tr><td class="ltr">' + esc(w[0]) + '</td><td class="ar">' + esc(q2[(i + 2) % q2.length][1]) + '</td></tr>'; }).join('') + '</table>';
+    h += '<h2>3. Put the letters in the right order (' + q3.length + ' marks)</h2><ol style="font-size:16px;line-height:2">' +
+      q3.map(function (w) { var s = String(w[0]).split('/')[0].replace(/\s+/g, '').toLowerCase(); return '<li class="ltr">' + esc(shuffle(s.split('')).join(' ')) + '</li>'; }).join('') + '</ol>';
+    h += '<h2>4. Complete the sentence (' + q4.length + ' marks)</h2>' +
+      '<div class="box"><b>Word box:</b> <span class="ltr">' + q4.map(function (w) { return esc(w[0]); }).join(' &nbsp;•&nbsp; ') + '</span></div>' +
+      '<ol style="font-size:15px;line-height:2">' + q4.map(function (w) {
+        var s = String(w[3] || ''); var en = String(w[0]).split('/')[0];
+        var blank = s.replace(new RegExp('\\b' + en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i'), '__________');
+        return '<li class="ltr">' + esc(blank || s) + '</li>';
+      }).join('') + '</ol>';
+    h += '<h2>5. Write a sentence with each word (6 marks)</h2><ol class="ltr" style="font-size:15px;line-height:2.4">' +
+      q4.slice(0, 3).map(function (w) { return '<li><b>' + esc(w[0]) + '</b> <span class="gap" style="min-width:230px"></span></li>'; }).join('') + '</ol>';
+    h += '<div style="page-break-before:always"><h2>Answer key</h2>' +
+      '<p><b>1.</b> ' + q1.map(function (w) { return esc(w[0]); }).join(', ') + '</p>' +
+      '<p><b>2.</b> ' + q2.map(function (w) { return esc(w[0]) + ' = ' + esc(w[1]); }).join(', ') + '</p>' +
+      '<p><b>3.</b> ' + q3.map(function (w) { return esc(w[0]); }).join(', ') + '</p>' +
+      '<p><b>4.</b> ' + q4.map(function (w) { return esc(w[0]) + ': ' + esc(w[3] || ''); }).join('<br>') + '</p>' +
+      '<p><b>5.</b> any correct sentence with: ' + q4.slice(0, 3).map(function (w) { return esc(w[0]); }).join(', ') + '</p></div>';
+    printHTML(h, 'Unit test');
+  };
+
+  /* ---------- 3. printable flashcards ---------- */
+  window.v20xCards = function () {
+    var u = curUnit() || {}, L = uniqWords(u);
+    if (!L.length) return;
+    var h = '<h1>Flashcards</h1><div class="muted">Cut along the dashed lines. ' + esc(String(u.u || '')) + ' — ' + L.length + ' cards</div><div class="cards" style="margin-top:10px;">' +
+      L.map(function (w) {
+        return '<div class="fc"><div class="w ltr">' + esc(w[0]) + '</div><div class="m ar">' + esc(w[1]) + '</div><div class="s ltr">' + esc(w[3] || '') + '</div></div>';
+      }).join('') + '</div>';
+    printHTML(h, 'Flashcards');
+  };
+
+  /* ---------- 4. lesson plan ---------- */
+  window.v20xPlan = function () {
+    var u = curUnit() || {}, L = uniqWords(u), p = pats(u)[0] || {};
+    var teacher = (typeof store !== 'undefined' && store.teacherName) || '';
+    var h = '<h1>Lesson Plan</h1>' + paperHead('Lesson plan — 45 minutes', 'one lesson') +
+      '<h2>Target</h2><p>Sound: <b class="ltr">' + esc(p.s || '') + '</b> &nbsp; Letter / pattern: <b class="ltr">' + esc(p.p || '') + '</b> &nbsp; Words: <b>' + L.length + '</b></p>' +
+      '<h2>Objectives</h2><ul><li>Hear and say the sound <span class="ltr">' + esc(p.s || '') + '</span> in words.</li>' +
+      '<li>Read and write the ' + L.length + ' words of ' + esc(String(u.u || '')) + '.</li>' +
+      '<li>Use three of the words in a sentence.</li></ul>' +
+      '<h2>Steps</h2><table><tr><th style="width:70px">Time</th><th>Teacher</th><th>Student</th></tr>' +
+      '<tr><td>5 min</td><td>Greet, review last sound, show the letter card.</td><td>Repeat the sound three times.</td></tr>' +
+      '<tr><td>10 min</td><td>Say each word, show the picture, write it on the board.</td><td>Repeat, then read alone.</td></tr>' +
+      '<tr><td>10 min</td><td>Dictation: four words from the list.</td><td>Write in the copybook.</td></tr>' +
+      '<tr><td>10 min</td><td>Matching game on the app, then the class board.</td><td>Match word to meaning, collect points.</td></tr>' +
+      '<tr><td>7 min</td><td>Ask each student to say one sentence.</td><td>Say a sentence with a word from the list.</td></tr>' +
+      '<tr><td>3 min</td><td>Set homework, close the lesson.</td><td>Copy the words once.</td></tr></table>' +
+      '<h2>Words of the lesson</h2><table><tr><th>Word</th><th>Meaning</th><th>Sentence</th></tr>' +
+      L.map(function (w) { return '<tr><td class="ltr">' + esc(w[0]) + '</td><td class="ar">' + esc(w[1]) + '</td><td class="ltr">' + esc(w[3] || '') + '</td></tr>'; }).join('') + '</table>' +
+      '<h2>Homework</h2><p>Write each word twice, then read the list aloud to a parent.</p>' +
+      '<p class="muted">' + esc(teacher) + '</p>';
+    printHTML(h, 'Lesson plan');
+  };
+
+  /* ---------- 5. class board ---------- */
+  function board() {
+    if (!store.classboard || !store.classboard.length) {
+      store.classboard = ((store.podium || []).map(function (x) { return { n: x.name, p: x.pts || 0 }; }));
+      if (!store.classboard.length) store.classboard = [{ n: 'طالب 1', p: 0 }, { n: 'طالب 2', p: 0 }];
+    }
+    return store.classboard;
+  }
+  function boardSave() { try { if (typeof saveStore === 'function') saveStore(); } catch (e) {} }
+  window.v20xBAdd = function () {
+    var el = document.getElementById('v20xBName'); var v = el ? String(el.value || '').trim() : '';
+    if (!v) return; board().push({ n: v, p: 0 }); boardSave(); render();
+  };
+  window.v20xBPoint = function (i, d) { var b = board(); if (b[i]) { b[i].p = (b[i].p || 0) + d; boardSave(); render(); } };
+  window.v20xBReset = function () { board().forEach(function (x) { x.p = 0; }); boardSave(); render(); };
+  window.v20xBClear = function () { store.classboard = []; boardSave(); render(); };
+  function boardBody() {
+    var b = board();
+    return head('سبورة الفصل', 'اضغط + أو − لجمع النقاط في الحصة. الأسماء محفوظة على هذا الجهاز.') +
+      '<div style="display:flex;flex-direction:column;gap:6px;">' + b.map(function (s, i) {
+        return '<div class="row-between" style="background:#fff;border:2px solid var(--card-border);border-radius:12px;padding:8px 10px;">' +
+          '<b style="font-size:15px;">' + esc(s.n) + '</b>' +
+          '<span style="display:flex;align-items:center;gap:6px;"><button onclick="v20xBPoint(' + i + ',-1)" class="btn btn-soft" style="padding:6px 12px;">−</button>' +
+          '<b style="font-size:20px;min-width:34px;text-align:center;">' + (s.p || 0) + '</b>' +
+          '<button onclick="v20xBPoint(' + i + ',1)" class="btn btn-primary" style="padding:6px 12px;">+</button></span></div>';
+      }).join('') + '</div>' +
+      '<div class="row-between" style="margin-top:8px;gap:6px;"><input id="v20xBName" placeholder="اسم الطالب" style="flex:1;min-width:0;padding:10px;border:2px solid var(--card-border);border-radius:12px;">' +
+      '<button onclick="v20xBAdd()" class="btn btn-amber">أضف</button></div>' +
+      '<div class="row-between" style="margin-top:8px;"><button onclick="v20xBReset()" class="btn btn-soft">تصفير النقاط</button><button onclick="v20xBClear()" class="btn btn-soft">حذف الأسماء</button></div>';
+  }
+
+  /* ---------- 6. finger tracing ---------- */
+  function traceLetters() { var u = curUnit(), p = pats(u).map(function (x) { return String(x.p); }); return p.length ? p : ['A']; }
+  window.v20xTraceDraw = function () {
+    var c = document.getElementById('v20xTrace'); if (!c) return;
+    var w = c.clientWidth || 300; c.width = w; c.height = w;
+    var ctx = c.getContext('2d'); ctx.clearRect(0, 0, w, w);
+    var t = S(); var ch = traceLetters()[t.traceI || 0] || 'A';
+    ctx.fillStyle = '#f6f4ff'; ctx.fillRect(0, 0, w, w);
+    ctx.strokeStyle = '#ddd'; ctx.setLineDash([6, 6]); ctx.lineWidth = 2; ctx.strokeRect(6, 6, w - 12, w - 12); ctx.setLineDash([]);
+    ctx.fillStyle = '#d9d2f5'; ctx.font = '900 ' + Math.round(w * 0.62) + 'px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    var letters = String(ch).replace(/[^A-Za-z]/g, '') || 'A';
+    ctx.fillText(letters.slice(0, 1).toUpperCase() + letters.slice(1).toLowerCase(), w / 2, w / 2 + w * 0.03);
+    var cv = c, on = false;
+    function pos(e) { var r = cv.getBoundingClientRect(); var t2 = (e.touches && e.touches[0]) || e; return { x: (t2.clientX - r.left) * (cv.width / r.width), y: (t2.clientY - r.top) * (cv.height / r.height) }; }
+    function start(e) { on = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = Math.max(8, w * 0.06); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; if (e.cancelable) e.preventDefault(); }
+    function move(e) { if (!on) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); if (e.cancelable) e.preventDefault(); }
+    function end() { on = false; }
+    cv.onmousedown = start; cv.onmousemove = move; cv.onmouseup = end; cv.onmouseleave = end;
+    cv.ontouchstart = start; cv.ontouchmove = move; cv.ontouchend = end;
+  };
+  window.v20xTraceNext = function () { var t = S(); var L = traceLetters(); t.traceI = ((t.traceI || 0) + 1) % L.length; render(); };
+  window.v20xTraceClear = function () { window.v20xTraceDraw(); };
+  function traceBody() {
+    var L = traceLetters(), t = S(); var ch = L[t.traceI || 0] || 'A';
+    setTimeout(function () { try { window.v20xTraceDraw(); } catch (e) {} }, 60);
+    return head('التتبع بالإصبع', 'اكتب الحرف بإصبعك فوق الرمادي. الحرف: <b class="ltr">' + esc(ch) + '</b>') +
+      '<canvas id="v20xTrace" style="width:100%;max-width:320px;height:auto;aspect-ratio:1/1;display:block;margin:0 auto;border-radius:14px;touch-action:none;border:2px solid var(--card-border);"></canvas>' +
+      '<div class="row-between" style="margin-top:8px;"><button onclick="v20xTraceClear()" class="btn btn-soft">امسح</button><button onclick="v20xTraceNext()" class="btn btn-primary">الحرف التالي</button></div>' +
+      '<div class="muted" style="margin-top:6px;font-size:11px;">أمسك الجوال أفقيًا أو اتركه رأسيًا، المساحة تتسع لعرض الشاشة.</div>';
+  }
+
+  /* ---------- 7. chant ---------- */
+  function chantLines() {
+    var u = curUnit() || {}, L = uniqWords(u), p = pats(u)[0] || {};
+    var s = String(p.s || '').replace(/[\/\[\]]/g, '').trim() || 'a';
+    var w1 = (L[0] || ['cat'])[0], w2 = (L[1] || ['hat'])[0], w3 = (L[2] || ['mat'])[0];
+    return [
+      'Listen, listen, /' + s + '/ /' + s + '/ /' + s + '/!',
+      w1 + ', ' + w1 + ', /' + s + '/ /' + s + '/ /' + s + '/!',
+      w2 + ' and ' + w3 + ', /' + s + '/ /' + s + '/ /' + s + '/!',
+      'We can read, we can read, /' + s + '/ /' + s + '/ /' + s + '/!'
+    ];
+  }
+  window.v20xChantSay = function (i) { var L = chantLines(); if (L[i]) say(L[i].replace(/\//g, ' ')); };
+  window.v20xChantAll = function () { var L = chantLines(); var k = 0; (function nx() { if (k >= L.length) return; say(L[k].replace(/\//g, ' ')); k++; setTimeout(nx, 2600); })(); };
+  window.v20xChantPrint = function () {
+    var L = chantLines(), u = curUnit() || {};
+    printHTML('<h1>Unit chant</h1><div class="muted">' + esc(String(u.u || '')) + '</div><ol style="font-size:18px;line-height:2.2">' + L.map(function (x) { return '<li class="ltr">' + esc(x) + '</li>'; }).join('') + '</ol><p class="muted">Clap once on every sound.</p>', 'Chant');
+  };
+  function chantBody() {
+    var L = chantLines();
+    return head('أنشودة الوحدة', 'اضرب باليد على كل صوت، واقرأها بصوت عالٍ مع الفصل.') +
+      '<div style="background:#fff;border:2px solid var(--card-border);border-radius:14px;padding:10px;">' + L.map(function (x, i) {
+        return '<div class="ltr" style="font-size:15px;padding:6px 0;border-bottom:1px dashed #eee;">' + esc(x) + ' <button onclick="v20xChantSay(' + i + ')" class="btn btn-soft" style="padding:4px 8px;font-size:11px;">🔊</button></div>';
+      }).join('') + '</div>' +
+      '<div class="row-between" style="margin-top:8px;"><button onclick="v20xChantAll()" class="btn btn-primary">اقرأها كلها</button><button onclick="v20xChantPrint()" class="btn btn-soft">اطبعها</button></div>';
+  }
+
+  /* ---------- 8. unit-word games ---------- */
+  function gameState() { var t = S(); if (!t.game) t.game = { i: 0, ok: 0, n: 0, q: null }; return t.game; }
+  function gameNew() {
+    var u = curUnit(), L = uniqWords(u); var g = gameState();
+    if (L.length < 4) { g.q = null; return; }
+    var w = L[Math.floor(Math.random() * L.length)];
+    var others = shuffle(L.filter(function (x) { return x !== w; })).slice(0, 3);
+    var mode = Math.floor(Math.random() * 3);
+    var opts = shuffle([w].concat(others));
+    g.q = { w: w, opts: opts, mode: mode, ans: w[0] };
+  }
+  window.v20xGameNew = function () { gameState().q = null; render(); };
+  window.v20xGameAnswer = function (v) {
+    var g = gameState(); if (!g.q) return;
+    g.n++; if (String(v) === String(g.q.ans)) g.ok++;
+    g.q = null; render();
+  };
+  function gameBody() {
+    var g = gameState(); var u = curUnit(); var L = uniqWords(u);
+    if (L.length < 4) return head('ألعاب من كلمات الوحدة') + '<div class="muted">الوحدة تحتاج أربع كلمات على الأقل.</div>';
+    if (!g.q) { gameNew(); g = gameState(); }
+    var q = g.q;
+    var prompt = q.mode === 0 ? ('اختر الكلمة الإنجليزية: <b class="ar" style="font-size:18px;">' + esc(q.w[1]) + '</b>')
+      : q.mode === 1 ? ('الكلمة الناقصة: <b class="ltr">' + esc(String(q.ans).split('/')[0].replace(/[aeiouAEIOU]/, '_')) + '</b> <span class="muted">(' + esc(q.w[1]) + ')</span>')
+      : ('اختر المعنى: <b class="ltr" style="font-size:18px;">' + esc(q.ans) + '</b>');
+    return head('ألعاب من كلمات الوحدة', 'النقاط: ' + g.ok + ' من ' + g.n) +
+      '<div style="background:#fff;border:2px solid var(--card-border);border-radius:14px;padding:10px;text-align:center;margin-bottom:8px;">' + prompt + '</div>' +
+      '<div class="grid-2" style="gap:8px;">' + q.opts.map(function (o) {
+        var label = q.mode === 2 ? o[1] : o[0];
+        return '<button onclick="v20xGameAnswer(\'' + esc(String(o[0]).replace(/'/g, '')) + '\')" class="btn btn-soft" style="padding:12px;' + (q.mode === 2 ? '' : 'font-size:13px;') + '">' + esc(label) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="row-between" style="margin-top:8px;"><button onclick="v20xGameNew()" class="btn btn-primary">سؤال جديد</button><span class="muted">' + (g.n ? Math.round(g.ok / g.n * 100) + '%' : '—') + '</span></div>';
+  }
+
+  /* ---------- 9. questions from any pasted text ---------- */
+  window.v20xText2Q = function () {
+    var el = document.getElementById('v20xTxt'); var txt = el ? String(el.value || '') : '';
+    var clean = txt.replace(/\s+/g, ' ').trim();
+    if (clean.length < 40) { alert('الصق نصًا أطول (سطرين على الأقل).'); return; }
+    var sents = clean.split(/(?<=[.!?])\s+/).filter(function (s) { return s.split(' ').length > 3; }).slice(0, 12);
+    var wds = clean.split(/[^A-Za-z']+/).filter(function (w) { return w.length > 3; });
+    var uniq = []; var seen = {};
+    wds.forEach(function (w) { var k = w.toLowerCase(); if (!seen[k]) { seen[k] = 1; uniq.push(w); } });
+    var h = '<h1>Questions from a text</h1><div class="muted">' + sents.length + ' sentences, ' + uniq.length + ' words</div>';
+    h += '<h2>1. Fill in the missing word</h2><ol style="font-size:15px;line-height:2">' + sents.map(function (s) {
+      var ws = s.split(' ');
+      var idx = -1, best = 0;
+      ws.forEach(function (x, i) { var w2 = x.replace(/[^A-Za-z']/g, ''); if (i > 0 && w2.length > best) { best = w2.length; idx = i; } });
+      if (idx < 0 || best < 4) return '<li class="ltr">' + esc(s) + '</li>';
+      ws[idx] = '__________'; return '<li class="ltr">' + esc(ws.join(' ')) + '</li>';
+    }).join('') + '</ol>';
+    h += '<h2>2. Put the words in order</h2><ol style="font-size:15px;line-height:2">' + sents.slice(0, 6).map(function (s) {
+      var ws = s.split(' ').slice(0, 9); return '<li class="ltr">' + esc(shuffle(ws).join(' / ')) + '</li>';
+    }).join('') + '</ol>';
+    h += '<h2>3. Read and answer</h2><p style="font-size:15px" class="ltr">' + esc(sents.slice(0, 4).join(' ')) + '</p>' +
+      '<p>A. What is the text about? <span class="gap" style="min-width:220px"></span></p>' +
+      '<p>B. Write two words you found in the text: <span class="gap" style="min-width:150px"></span> , <span class="gap" style="min-width:150px"></span></p>' +
+      '<div style="page-break-before:always"><h2>Word list</h2><table><tr><th>#</th><th>Word</th><th>#</th><th>Word</th></tr>' +
+      (function () { var out = ''; for (var i = 0; i < uniq.length; i += 2) { out += '<tr><td>' + (i + 1) + '</td><td class="ltr">' + esc(uniq[i]) + '</td><td>' + (i + 2) + '</td><td class="ltr">' + esc(uniq[i + 1] || '') + '</td></tr>'; } return out; })() +
+      '</table></div>';
+    printHTML(h, 'Questions from a text');
+  };
+  function text2qBody() {
+    return head('أسئلة من أي نص', 'الصق أي قطعة إنجليزية (من كتاب المدرسة مثلًا) واحصل على ورقة أسئلة جاهزة للطباعة.') +
+      '<textarea id="v20xTxt" class="ltr" rows="5" placeholder="Paste the text here..." style="width:100%;padding:10px;border:2px solid var(--card-border);border-radius:12px;font-size:14px;"></textarea>' +
+      '<button onclick="v20xText2Q()" class="btn btn-primary" style="width:100%;margin-top:8px;padding:12px;">اعمل الأسئلة واطبعها</button>';
+  }
+
+  /* ---------- 10. class result analysis ---------- */
+  function analysisBody() {
+    var st = (typeof store !== 'undefined' && store.stats) || {};
+    var LAB = { oxford: 'أكسفورد', egypt: 'المنهج المصري', arabic: 'العربي', math_en: 'Math', math_ar: 'الحساب' };
+    var rows = [], tot = 0, ok = 0;
+    Object.keys(st).forEach(function (k) { var s = st[k] || {}; if (!s.att) return; rows.push({ n: LAB[k] || k, att: s.att, ok: s.ok || 0, pct: Math.round((s.ok || 0) / s.att * 100) }); tot += s.att; ok += (s.ok || 0); });
+    if (!rows.length) return head('تحليل نتائج الفصل', '') + '<div class="muted">لا توجد إجابات مسجلة بعد. العب أي نشاط وسيظهر التحليل هنا.</div>';
+    rows.sort(function (a, b) { return a.pct - b.pct; });
+    var weakest = rows[0], best = rows[rows.length - 1];
+    return head('تحليل نتائج الفصل', 'من إجابات هذا الجهاز') +
+      '<div class="text-center" style="font-size:22px;font-weight:900;margin:6px 0;">' + ok + ' من ' + tot + '</div>' +
+      '<div class="text-center muted" style="margin-bottom:8px;">' + Math.round(ok / tot * 100) + '% إجابات صحيحة</div>' +
+      rows.map(function (r) {
+        return '<div style="margin-bottom:6px;"><div class="row-between" style="font-size:12px;"><span>' + esc(r.n) + '</span><span>' + r.ok + ' من ' + r.att + ' — ' + r.pct + '%</span></div>' +
+          '<div style="height:8px;background:#eee;border-radius:6px;overflow:hidden;"><div style="height:8px;width:' + r.pct + '%;background:' + (r.pct >= 80 ? '#16a34a' : r.pct >= 60 ? '#f59e0b' : '#dc2626') + ';"></div></div></div>';
+      }).join('') +
+      '<div style="margin-top:8px;background:#fff;border:2px solid var(--card-border);border-radius:12px;padding:8px;font-size:12px;">' +
+      'أقوى مهارة: <b>' + esc(best.n) + '</b> (' + best.pct + '%)<br>أضعف مهارة: <b>' + esc(weakest.n) + '</b> (' + weakest.pct + '%)<br>' +
+      (weakest.pct < 60 ? 'الخطوة القادمة: راجع ' + esc(weakest.n) + ' عشر دقائق كل يوم قبل أي نشاط جديد.' : 'المستوى مستقر، ارفع الصعوبة بمستوى أعلى في ' + esc(best.n) + '.') + '</div>';
+  }
+
+  /* ---------- 11. whatsapp messages ---------- */
+  var WA = [
+    { id: 'absent', label: 'غياب', t: 'حضرتك، {student} غاب النهاردة عن حصة الإنجليزي. الدرس كان {unit}، ولو تحب أبعتلك الواجب والكلمات أبعتهم حالًا.' },
+    { id: 'good', label: 'تميز', t: 'حضرتك، {student} كان ممتاز النهاردة في {unit}. قرأ الكلمات كلها صح، وده يستاهل تشجيع في البيت. — {teacher}' },
+    { id: 'weak', label: 'مهارة ضعيفة', t: 'حضرتك، {student} محتاج مراجعة في {unit}. أنصح بعشر دقايق كل يوم من تطبيق التأسيس، وأنا متابع معاه في الحصة. — {teacher}' },
+    { id: 'hw', label: 'واجب', t: 'واجب {student} النهاردة: يكتب كلمات {unit} مرتين، ويقرأهم بصوت عالي على حضرتك. — {teacher}' },
+    { id: 'result', label: 'نتيجة', t: 'نتيجة {student} في اختبار {unit}: {score}. لو تحب أعمل خطة مراجعة للأسبوع الجاي قولّي. — {teacher}' }
+  ];
+  function waState() { var t = S(); if (!t.wa) t.wa = { id: 'absent', txt: '' }; return t.wa; }
+  function waFill(id) {
+    var u = curUnit() || {};
+    var student = (typeof store !== 'undefined' && store.studentName) || 'الطالب';
+    var teacher = (typeof store !== 'undefined' && store.teacherName) || '';
+    var m = WA.filter(function (x) { return x.id === id; })[0] || WA[0];
+    var score = '—';
+    try { var s = store.stats && store.stats.oxford; if (s && s.att) score = Math.round(s.ok / s.att * 100) + '%'; } catch (e) {}
+    return m.t.replace(/\{student\}/g, student).replace(/\{unit\}/g, String(u.u || '')).replace(/\{teacher\}/g, teacher).replace(/\{score\}/g, score);
+  }
+  window.v20xWaPick = function (id) { var w = waState(); w.id = id; w.txt = waFill(id); render(); };
+  window.v20xWaCopy = function () {
+    var w = waState(); var el = document.getElementById('v20xWaTxt'); var txt = el ? el.value : w.txt;
+    try { navigator.clipboard.writeText(txt); } catch (e) { }
+    var b = document.getElementById('v20xWaMsg'); if (b) b.textContent = 'تم النسخ. الصقه في واتساب.';
+  };
+  window.v20xWaOpen = function () {
+    var w = waState(); var el = document.getElementById('v20xWaTxt'); var txt = el ? el.value : w.txt;
+    var phone = ((typeof store !== 'undefined' && store.teacherPhone) || '').replace(/[^0-9]/g, '');
+    var url = 'https://wa.me/' + (phone ? ('20' + phone.replace(/^0/, '')) : '') + '?text=' + encodeURIComponent(txt);
+    window.open(url, '_blank');
+  };
+  function waBody() {
+    var w = waState(); if (!w.txt) w.txt = waFill(w.id);
+    return head('رسائل واتساب جاهزة', 'اختر الرسالة، عدّلها لو تحب، ثم انسخها أو افتح واتساب.') +
+      '<div class="scroll-row" style="margin-bottom:8px;">' + WA.map(function (m) {
+        return '<button onclick="v20xWaPick(\'' + m.id + '\')" class="btn ' + (w.id === m.id ? 'btn-primary' : 'btn-soft') + '">' + esc(m.label) + '</button>';
+      }).join('') + '</div>' +
+      '<textarea id="v20xWaTxt" rows="4" style="width:100%;padding:10px;border:2px solid var(--card-border);border-radius:12px;font-size:13px;">' + esc(w.txt) + '</textarea>' +
+      '<div class="row-between" style="margin-top:8px;gap:6px;"><button onclick="v20xWaCopy()" class="btn btn-soft" style="flex:1;">انسخ</button><button onclick="v20xWaOpen()" class="btn btn-primary" style="flex:1;">افتح واتساب</button></div>' +
+      '<div id="v20xWaMsg" class="muted" style="margin-top:6px;font-size:11px;"></div>' +
+      '<div class="muted" style="margin-top:6px;font-size:11px;">الرسالة تُفتح في واتساب من جهازك أنت، والتطبيق نفسه لا يرسل شيئًا لأحد.</div>';
+  }
+
+  /* ---------- 12. six lines from the unit ---------- */
+  function storyLines() {
+    var u = curUnit() || {}, L = uniqWords(u);
+    return L.slice(0, 6).map(function (w) { return { w: w[0], ar: w[1], em: w[2], s: w[3] || '' }; });
+  }
+  window.v20xStorySay = function (i) { var L = storyLines(); if (L[i]) say(L[i].s); };
+  window.v20xStoryAll = function () { var L = storyLines(); var k = 0; (function nx() { if (k >= L.length) return; say(L[k].s); k++; setTimeout(nx, 3000); })(); };
+  window.v20xStoryPrint = function () {
+    var L = storyLines(), u = curUnit() || {};
+    printHTML('<h1>Six lines from ' + esc(String(u.u || '')) + '</h1><ol style="font-size:16px;line-height:2.1">' +
+      L.map(function (x) { return '<li class="ltr">' + esc(x.s) + '</li>'; }).join('') + '</ol>' +
+      '<h2>Words</h2><table><tr><th>Word</th><th>Meaning</th></tr>' + L.map(function (x) { return '<tr><td class="ltr">' + esc(x.w) + '</td><td class="ar">' + esc(x.ar) + '</td></tr>'; }).join('') + '</table>' +
+      '<h2>Read at home</h2><p>Read the six lines aloud twice, then write the six words once.</p>', 'Six lines');
+  };
+  function storyBody() {
+    var L = storyLines();
+    if (!L.length) return head('ستة أسطر من الوحدة') + '<div class="muted">لا توجد كلمات.</div>';
+    return head('ستة أسطر من الوحدة', 'جُمل الوحدة نفسها، سطر لكل كلمة، للقراءة الجماعية.') +
+      '<div style="background:#fff;border:2px solid var(--card-border);border-radius:14px;padding:10px;">' + L.map(function (x, i) {
+        return '<div style="padding:6px 0;border-bottom:1px dashed #eee;"><div class="ltr" style="font-size:14px;">' + (i + 1) + '. ' + esc(x.s) + ' <button onclick="v20xStorySay(' + i + ')" class="btn btn-soft" style="padding:2px 8px;font-size:11px;">🔊</button></div>' +
+          '<div class="ar muted" style="font-size:11px;">' + esc(x.em || '') + ' ' + esc(x.ar) + '</div></div>';
+      }).join('') + '</div>' +
+      '<div class="row-between" style="margin-top:8px;"><button onclick="v20xStoryAll()" class="btn btn-primary">اقرأ الستة</button><button onclick="v20xStoryPrint()" class="btn btn-soft">اطبعها</button></div>';
+  }
+
+  /* ---------- register the tools ---------- */
+  X.push({ id: 'dict', label: 'إملاء', body: dictBody });
+  X.push({ id: 'exam', label: 'امتحان', body: function () { return head('امتحان الوحدة', 'ورقة امتحان بخمسة أسئلة ومفتاح إجابة في صفحة منفصلة.') + '<button onclick="v20xExam()" class="btn btn-primary" style="width:100%;padding:12px;">اطبع الامتحان</button>'; } });
+  X.push({ id: 'cards', label: 'كروت مطبوعة', body: function () { return head('كروت مطبوعة', 'كروت كلمات الوحدة للقص والتوزيع.') + '<button onclick="v20xCards()" class="btn btn-primary" style="width:100%;padding:12px;">اطبع الكروت</button>'; } });
+  X.push({ id: 'plan', label: 'خطة حصة', body: function () { return head('خطة الحصة', 'خطة 45 دقيقة جاهزة للطباعة من بيانات الوحدة.') + '<button onclick="v20xPlan()" class="btn btn-primary" style="width:100%;padding:12px;">اطبع الخطة</button>'; } });
+  X.push({ id: 'board', label: 'سبورة الفصل', body: boardBody });
+  X.push({ id: 'trace', label: 'تتبع بإصبع', body: traceBody });
+  X.push({ id: 'chant', label: 'أنشودة الوحدة', body: chantBody });
+  X.push({ id: 'game', label: 'ألعاب الوحدة', body: gameBody });
+  X.push({ id: 't2q', label: 'أسئلة من نص', body: text2qBody });
+  X.push({ id: 'anal', label: 'تحليل النتائج', body: analysisBody });
+  X.push({ id: 'wa', label: 'رسائل واتساب', body: waBody });
+  X.push({ id: 'story', label: 'ستة أسطر', body: storyBody });
 })();
 
 /* ===================== v20 grade tabs + paragraph trainer =====================
