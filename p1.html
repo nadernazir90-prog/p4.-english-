@@ -3536,6 +3536,7 @@ updateStats();
 render();
 // Show profile chooser modal on launch so each student selects their name or Guest Mode
 setTimeout(() => openProfileModal(), 120);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
 </html>
