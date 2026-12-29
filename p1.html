@@ -682,22 +682,56 @@ let waMode = 'overall';
 let waExamCtx = null; // { exKey, label, stats }
 let waSeqSent = {};
 
+function safeStorageGet(key){
+  try {
+    return window.localStorage.getItem(key);
+  } catch(error) {
+    return null;
+  }
+}
+
+function safeStorageSet(key, value){
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch(error) {
+    return false;
+  }
+}
+
 function loadStore(){
   let loaded = false;
+  let invalidMainStorage = false;
   try {
-    const raw = localStorage.getItem(STORE_KEY);
+    const raw = safeStorageGet(STORE_KEY);
     if(raw){
       const parsed = JSON.parse(raw);
-      if(parsed && typeof parsed === 'object' && parsed.students){
+      let validStudents = !!(parsed && typeof parsed === 'object' && parsed.students &&
+        typeof parsed.students === 'object' && !Array.isArray(parsed.students));
+      if(validStudents){
+        const parsedIds = Object.keys(parsed.students);
+        for(let i=0; i<parsedIds.length; i++){
+          const student = parsed.students[parsedIds[i]];
+          if(!student || typeof student !== 'object' || Array.isArray(student)){
+            validStudents = false;
+            break;
+          }
+        }
+      }
+      if(validStudents){
         store = Object.assign({ version:3, lastStudentId:null, teacherLocked:false, students:{} }, parsed);
         loaded = true;
+      } else {
+        invalidMainStorage = true;
       }
     }
-  } catch(e){}
+  } catch(error){
+    invalidMainStorage = true;
+  }
   // Migrate v32 single-profile data automatically if v3 store is empty
   if(!loaded || !Object.keys(store.students).length){
     try {
-      const legRaw = localStorage.getItem(LEGACY_SKEY);
+      const legRaw = safeStorageGet(LEGACY_SKEY);
       if(legRaw){
         const leg = JSON.parse(legRaw);
         const sid = 'stu_migrated_1';
@@ -725,16 +759,16 @@ function loadStore(){
             }
           });
         }
-        persistStore();
+        if(!invalidMainStorage) persistStore();
         loaded = true;
       }
-    } catch(e){}
+    } catch(error){}
   }
   if(!Object.keys(store.students).length){
     const sid = 'stu_default_1';
     store.students[sid] = freshStudent(sid, 'بطل أولى', '🦁', '');
     store.lastStudentId = sid;
-    persistStore();
+    if(!invalidMainStorage) persistStore();
   }
   const activeId = (store.lastStudentId && store.students[store.lastStudentId])
     ? store.lastStudentId : Object.keys(store.students)[0];
@@ -758,10 +792,14 @@ function ensureStudentShape(stu){
 
 function persistStore(){
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify(store));
-    return true;
-  } catch(e){
-    toast('⚠️ تعذّر الحفظ في المتصفح (قد تكون المساحة ممتلئة)');
+    const serialized = JSON.stringify(store);
+    const saved = safeStorageSet(STORE_KEY, serialized);
+    if(!saved){
+      try { toast('⚠️ تعذّر الحفظ في المتصفح (قد تكون المساحة ممتلئة)'); } catch(ignoreToastError){}
+    }
+    return saved;
+  } catch(error){
+    try { toast('⚠️ تعذّر الحفظ في المتصفح (قد تكون المساحة ممتلئة)'); } catch(ignoreToastError){}
     return false;
   }
 }
@@ -3643,17 +3681,95 @@ function render(){
   if(window.MutationObserver){ new MutationObserver(_chk).observe(document.body, {childList:true, subtree:true}); }
 })();
 
-// ==================== INIT ====================
-if(/FBAN|FBAV|Instagram|WhatsApp|Messenger/i.test(navigator.userAgent||'')){
-  document.getElementById('inAppWarn').style.display='block';
+function showInitErrorStrip(error){
+  try {
+    let strip = document.getElementById('p1InitErrorStrip');
+    if(!strip){
+      strip = document.createElement('div');
+      strip.id = 'p1InitErrorStrip';
+      strip.setAttribute('role', 'alert');
+      strip.style.position = 'fixed';
+      strip.style.left = '0';
+      strip.style.right = '0';
+      strip.style.zIndex = '2147483646';
+      strip.style.boxSizing = 'border-box';
+      strip.style.maxHeight = '96px';
+      strip.style.overflow = 'auto';
+      strip.style.padding = '10px 12px';
+      strip.style.backgroundColor = '#b91c1c';
+      strip.style.color = '#ffffff';
+      strip.style.font = '16px/1.4 Arial, sans-serif';
+      strip.style.direction = 'ltr';
+      strip.style.textAlign = 'left';
+      strip.style.whiteSpace = 'pre-wrap';
+      strip.style.wordWrap = 'break-word';
+      const target = document.body || document.documentElement;
+      if(target) target.appendChild(strip);
+    }
+    const query = window.location && window.location.search ? window.location.search : '';
+    const diagnosticMode = /(?:^|[?&])diag=1(?:&|$)/.test(query);
+    strip.style.top = diagnosticMode ? 'auto' : '0';
+    strip.style.bottom = diagnosticMode ? '0' : 'auto';
+    let message = error && error.message ? error.message : String(error || 'Unknown error');
+    if(message.length > 240) message = message.slice(0, 237) + '...';
+    strip.textContent = 'P1 startup error: ' + message;
+  } catch(ignoreStripError){}
 }
-loadStore();
-applyPrefs();
-updateStats();
-render();
-// Show profile chooser modal on launch so each student selects their name or Guest Mode
-setTimeout(() => openProfileModal(), 120);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+
+function recoverFromInitError(error){
+  try {
+    isGuest = true;
+    if(!store || typeof store !== 'object' || !store.students ||
+       typeof store.students !== 'object' || Array.isArray(store.students)){
+      store = { version:3, lastStudentId:null, teacherLocked:false, students:{} };
+    }
+    const fallbackIds = Object.keys(store.students);
+    for(let i=0; i<fallbackIds.length; i++){
+      const student = store.students[fallbackIds[i]];
+      if(!student || typeof student !== 'object' || Array.isArray(student)) delete store.students[fallbackIds[i]];
+    }
+    if(!Object.keys(store.students).length){
+      const defaultId = 'stu_default_1';
+      store.students[defaultId] = freshStudent(defaultId, 'بطل أولى', '🦁', '');
+      store.lastStudentId = defaultId;
+    }
+    S = freshStudent('__guest__', 'زائر', '🕵️', '');
+    try { resetRuntimeState(); } catch(ignoreResetError){}
+    try { applyPrefs(); } catch(ignorePrefsError){}
+    try { updateStats(); } catch(ignoreStatsError){}
+    try { render(); } catch(ignoreRenderError){}
+    showInitErrorStrip(error);
+    try {
+      openProfileModal();
+    } catch(profileError) {
+      showInitErrorStrip(profileError);
+    }
+  } catch(fallbackError){
+    showInitErrorStrip(error || fallbackError);
+  }
+}
+
+// ==================== INIT ====================
+try {
+  if(/FBAN|FBAV|Instagram|WhatsApp|Messenger/i.test(navigator.userAgent||'')){
+    document.getElementById('inAppWarn').style.display='block';
+  }
+  loadStore();
+  applyPrefs();
+  updateStats();
+  render();
+  // Show profile chooser modal on launch so each student selects their name or Guest Mode
+  setTimeout(function(){
+    try {
+      openProfileModal();
+    } catch(profileError) {
+      recoverFromInitError(profileError);
+    }
+  }, 120);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+} catch(initError) {
+  recoverFromInitError(initError);
+}
 window.__P1_DIAG_INIT_DONE__ = true;
 </script>
 </body>
