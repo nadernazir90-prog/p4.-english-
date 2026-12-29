@@ -3,6 +3,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<script>
+(function () {
+  var query = window.location && window.location.search ? window.location.search : '';
+  if (!/(?:^|[?&])diag=1(?:&|$)/.test(query)) return;
+
+  var panel = document.createElement('div');
+  panel.setAttribute('role', 'status');
+  panel.setAttribute('aria-live', 'polite');
+  panel.style.position = 'fixed';
+  panel.style.top = '0';
+  panel.style.left = '0';
+  panel.style.right = '0';
+  panel.style.zIndex = '2147483647';
+  panel.style.maxHeight = '45vh';
+  panel.style.overflow = 'auto';
+  panel.style.boxSizing = 'border-box';
+  panel.style.padding = '10px 12px';
+  panel.style.backgroundColor = '#7f1d1d';
+  panel.style.color = '#ffffff';
+  panel.style.font = '16px/1.4 Arial, sans-serif';
+  panel.style.whiteSpace = 'pre-wrap';
+  panel.style.wordWrap = 'break-word';
+  panel.style.overflowWrap = 'anywhere';
+  panel.style.direction = 'ltr';
+  panel.style.textAlign = 'left';
+  document.documentElement.appendChild(panel);
+
+  function addLine(value) {
+    panel.appendChild(document.createTextNode(String(value) + '\n'));
+  }
+  function exceptionText(error) {
+    var name = error && error.name ? error.name : 'Error';
+    var message = error && error.message ? error.message : String(error);
+    return name + ': ' + message;
+  }
+  function errorDetails(message, source, line, column) {
+    addLine('ERROR: ' + String(message || '(no message)') +
+      ' | source: ' + String(source || '(unknown)') +
+      ' | line: ' + String(line || '(unknown)') +
+      ' | column: ' + String(column || '(unknown)'));
+  }
+
+  addLine('P1 DIAGNOSTICS');
+  addLine('User agent: ' + String(navigator.userAgent || '(unavailable)'));
+  addLine('App version: ' + String(navigator.appVersion || '(unavailable)'));
+  addLine('Platform: ' + String(navigator.platform || '(unavailable)'));
+  addLine('Errors:');
+  var previousOnError = window.onerror;
+  window.onerror = function (message, source, line, column, error) {
+    errorDetails(message || (error && error.message), source, line, column);
+    if (typeof previousOnError === 'function') {
+      return previousOnError.apply(this, arguments);
+    }
+    return false;
+  };
+  window.addEventListener('error', function (event) {
+    var target = event && event.target;
+    var source = event && event.filename;
+    if (!source && target) source = target.src || target.href || '(resource)';
+    errorDetails(event && event.message, source, event && event.lineno, event && event.colno);
+  }, true);
+
+  addLine('Storage test:');
+  var storage = null;
+  var storageTestKey = null;
+  var storageTestAttempted = false;
+  try {
+    storage = window.localStorage;
+    storageTestKey = '__p1_diag_test_' + String(new Date().getTime());
+    storageTestAttempted = true;
+    storage.setItem(storageTestKey, 'ok');
+    if (storage.getItem(storageTestKey) !== 'ok') throw new Error('Read-back did not match the test value');
+    storage.removeItem(storageTestKey);
+    storageTestAttempted = false;
+    addLine('localStorage read/write/remove: OK');
+  } catch (storageError) {
+    addLine('localStorage test exception: ' + exceptionText(storageError));
+  } finally {
+    if (storageTestAttempted && storage && storageTestKey) {
+      try {
+        storage.removeItem(storageTestKey);
+      } catch (cleanupError) {
+        addLine('localStorage test cleanup exception: ' + exceptionText(cleanupError));
+      }
+    }
+  }
+
+  var appKeys = [
+    'p1_t1_megaarcade_v33_store',
+    'p1_t1_megaarcade_v32_mr_nader'
+  ];
+  var keyIndex;
+  for (keyIndex = 0; keyIndex < appKeys.length; keyIndex += 1) {
+    try {
+      if (!storage) storage = window.localStorage;
+      var rawValue = storage.getItem(appKeys[keyIndex]);
+      if (rawValue === null) {
+        addLine('JSON ' + appKeys[keyIndex] + ': not present');
+      } else {
+        JSON.parse(rawValue);
+        addLine('JSON ' + appKeys[keyIndex] + ': OK');
+      }
+    } catch (keyError) {
+      addLine('JSON ' + appKeys[keyIndex] + ' exception: ' + exceptionText(keyError));
+    }
+  }
+
+  var initStatus = document.createElement('div');
+  initStatus.style.fontWeight = 'bold';
+  panel.appendChild(initStatus);
+  window.setTimeout(function () {
+    initStatus.appendChild(document.createTextNode(
+      window.__P1_DIAG_INIT_DONE__ ? 'SCRIPT-END OK' : 'APP INIT DID NOT REACH END'
+    ));
+  }, 3000);
+}());
+</script>
 <meta name="theme-color" content="#1E3A8A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3537,6 +3654,7 @@ render();
 // Show profile chooser modal on launch so each student selects their name or Guest Mode
 setTimeout(() => openProfileModal(), 120);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+window.__P1_DIAG_INIT_DONE__ = true;
 </script>
 </body>
 </html>
