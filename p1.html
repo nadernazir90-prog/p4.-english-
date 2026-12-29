@@ -683,12 +683,12 @@ const UNIQUE_VOCAB = [];
 })();
 
 const TOTAL_ALL_QS = (function(){
-  const exCnt = ex => (ex.listen?.length||0) + (ex.match?.length||0) + (ex.tf?.length||0) + (ex.count?.length||0) + (ex.missing?.length||0) + 1;
+  const exCnt = ex => (ex.listen&&ex.listen.length||0) + (ex.match&&ex.match.length||0) + (ex.tf&&ex.tf.length||0) + (ex.count&&ex.count.length||0) + (ex.missing&&ex.missing.length||0) + 1;
   return DATA.saUnits.reduce((a,x)=>a+exCnt(x),0)
     + DATA.saTests.reduce((a,x)=>a+exCnt(x),0)
     + DATA.moTests.reduce((a,x)=>a+exCnt(x),0)
     + DATA.bbb.reduce((a,x)=>a+exCnt(x),0)
-    + DATA.saAssess.reduce((a,s)=>a+(s.items?.length||0),0);
+    + DATA.saAssess.reduce((a,s)=>a+(s.items&&s.items.length||0),0);
 })();
 
 let tab='home', saGrp='units', saId='u1', moSub='tests', moNum=1, moUnit=0, bbbNum=1, vocabUnit=0, hardOnly=false;
@@ -856,7 +856,7 @@ function openProfileModal(){
   const students = Object.values(store.students);
   const cards = students.map(stu => {
     ensureStudentShape(stu);
-    const totalAtt = Object.values(stu.attempts||{}).reduce((a,arr)=>a+(arr?.length||0),0);
+    const totalAtt = Object.values(stu.attempts||{}).reduce((a,arr)=>a+(arr&&arr.length||0),0);
     const isActive = !isGuest && S.id === stu.id;
     return `<div class="pcard ${isActive?'active':''}" onclick="switchStudent(${jsAttr(stu.id)})">
       <div class="pav">${esc(stu.avatar||'🦁')}</div>
@@ -884,8 +884,8 @@ function renderAvatarPicker(){
 }
 
 function createStudentFromModal(){
-  const name = (document.getElementById('pmNewName')?.value||'').trim();
-  const phone = (document.getElementById('pmNewPhone')?.value||'').trim();
+  const name = ((document.getElementById('pmNewName')||{}).value||'').trim();
+  const phone = ((document.getElementById('pmNewPhone')||{}).value||'').trim();
   if(!name){ toast('⚠️ اكتب اسم الطالب أولاً!'); return; }
   if(phone && !normalizeWA(phone)){ toast('⚠️ رقم الواتساب غير صحيح! اكتب مثلاً 01012345678'); return; }
   const id = 'stu_' + Date.now() + '_' + Math.floor(Math.random()*999);
@@ -948,8 +948,8 @@ function convertGuestPrompt(){
 }
 
 function confirmConvertGuest(){
-  const name = (document.getElementById('convGuestName')?.value||'').trim();
-  const phone = (document.getElementById('convGuestPhone')?.value||'').trim();
+  const name = ((document.getElementById('convGuestName')||{}).value||'').trim();
+  const phone = ((document.getElementById('convGuestPhone')||{}).value||'').trim();
   if(!name){ toast('⚠️ اكتب اسم الطالب!'); return; }
   if(phone && !normalizeWA(phone)){ toast('⚠️ رقم الواتساب غير صحيح!'); return; }
   const id = 'stu_' + Date.now();
@@ -1469,7 +1469,7 @@ document.addEventListener('pointerup', e => {
     if(d.moved){
       const under = document.elementFromPoint(e.clientX, e.clientY);
       const target = under ? under.closest('.mcard') : null;
-      if(target && target.closest('.match-board')?.id === d.boardId && target.dataset.side !== d.fromSide && !target.classList.contains('ok')){
+      if(target && (target.closest('.match-board')||{}).id === d.boardId && target.dataset.side !== d.fromSide && !target.classList.contains('ok')){
         const lKey = d.fromSide === 'l' ? d.fromKey : target.dataset.key;
         const rKey = d.fromSide === 'r' ? d.fromKey : target.dataset.key;
         delete mSel[d.boardId];
@@ -1659,7 +1659,7 @@ function renderExamCore(ex, prefix){
 }
 
 function checkCopy(k, target){
-  const v = (document.getElementById('hw_'+k)?.value || '').trim();
+  const v = ((document.getElementById('hw_'+k)||{}).value || '').trim();
   markAns(k, norm(v) === norm(target), v);
 }
 
@@ -2200,8 +2200,8 @@ function xoAIMove(){
   if(!empty.length) return;
   let pick = null;
   // Win if possible, else block X, else center/random
-  for(const i of empty){ const c=b.slice(); c[i]='O'; if(checkXOWin(c)?.w==='O'){ pick=i; break; } }
-  if(pick === null){ for(const i of empty){ const c=b.slice(); c[i]='X'; if(checkXOWin(c)?.w==='X'){ pick=i; break; } } }
+  for(const i of empty){ const c=b.slice(); c[i]='O'; if((checkXOWin(c)||{}).w==='O'){ pick=i; break; } }
+  if(pick === null){ for(const i of empty){ const c=b.slice(); c[i]='X'; if((checkXOWin(c)||{}).w==='X'){ pick=i; break; } } }
   if(pick === null) pick = empty.includes(4) ? 4 : empty[Math.floor(Math.random()*empty.length)];
   b[pick] = 'O';
   const res = checkXOWin(b);
@@ -3019,8 +3019,8 @@ function renderWAPhones(){
 }
 
 function addParentPhone(){
-  const lbl = (document.getElementById('waNewLabel')?.value||'').trim() || 'ولي الأمر';
-  const raw = (document.getElementById('waNewPhone')?.value||'').trim();
+  const lbl = ((document.getElementById('waNewLabel')||{}).value||'').trim() || 'ولي الأمر';
+  const raw = ((document.getElementById('waNewPhone')||{}).value||'').trim();
   const n = normalizeWA(raw);
   if(!n){ toast('⚠️ أدخل رقم واتساب صحيح (مثلاً: 01012345678 أو رقم دولي بكود الدولة)'); return; }
   if(!S.parentPhones) S.parentPhones = [];
@@ -3041,7 +3041,7 @@ function deleteParentPhone(id){
 }
 
 function sendWAToNumber(normNum, id, label){
-  const msg = document.getElementById('waMsgBox')?.value || generateWAReport(waMode);
+  const msg = (document.getElementById('waMsgBox')||{}).value || generateWAReport(waMode);
   waSeqSent[id] = true;
   renderWAPhones();
   window.open(`https://wa.me/${normNum}?text=${encodeURIComponent(msg)}`, '_blank');
@@ -3239,7 +3239,7 @@ function spinWheel(){
 }
 
 function addProfQuick(){
-  const v = (document.getElementById('newProf')?.value||'').trim();
+  const v = ((document.getElementById('newProf')||{}).value||'').trim();
   if(!v) return;
   const id = 'stu_' + Date.now() + '_' + Math.floor(Math.random()*999);
   const av = AVATARS[Object.keys(store.students).length % AVATARS.length];
@@ -3287,11 +3287,11 @@ function promptPinLock(){
       <button class="cbtn gold" onclick="confirmPinLock()">تأكيد</button>
     </div>`;
   openModal('actionModal');
-  setTimeout(() => document.getElementById('pinInput')?.focus(), 80);
+  setTimeout(() => { const _pinEl = document.getElementById('pinInput'); if(_pinEl) _pinEl.focus(); }, 80);
 }
 
 function confirmPinLock(){
-  const p = (document.getElementById('pinInput')?.value||'').trim();
+  const p = ((document.getElementById('pinInput')||{}).value||'').trim();
   if(p === '1234'){
     store.teacherLocked = !store.teacherLocked;
     persistStore();
