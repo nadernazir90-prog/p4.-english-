@@ -89,6 +89,12 @@ body.dark .sw::after{right:23px}
 .opt.sel{border-color:var(--pink);background:var(--pinksoft)}
 .opt.sel svg{opacity:1}
 .opt small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.bopt{display:flex;align-items:center;gap:11px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:15px;padding:12px;margin-bottom:9px;font-family:inherit;text-align:right}
+.bopt .ic{width:38px;height:38px;border-radius:12px;background:var(--pinksoft)}
+.bopt .sp{flex:1;min-width:0}
+.bopt b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.bopt small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:3px;line-height:1.65}
+.bopt:active{transform:scale(.985)}
 .ts-in{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--bg2);padding:13px;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);outline:none;text-align:right;margin-bottom:8px}
 .ts-in:focus{border-color:var(--pink)}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
@@ -373,7 +379,6 @@ table.tb th{background:var(--pinksoft);color:var(--pink);font-weight:800;font-si
     <button class="mrow" id="btn-themes"><div class="ic"><svg><use href="#i-pal"/></svg></div><div class="sp">ثيمات الألوان</div><span class="tag" id="theme-name" style="background:var(--pinksoft);color:var(--pink2)">ألوان النادي</span></button>
     <button class="mrow" id="btn-help"><div class="ic"><svg><use href="#i-help"/></svg></div><div class="sp">كيفية الاستخدام</div></button>
     <button class="mrow" id="btn-backup"><div class="ic"><svg><use href="#i-down"/></svg></div><div class="sp">نسخة احتياطية</div></button>
-    <button class="mrow" id="btn-drive"><div class="ic"><svg><use href="#i-up"/></svg></div><div class="sp">احفظ في الدرايف</div></button>
     <button class="mrow" id="btn-restore"><div class="ic"><svg><use href="#i-share"/></svg></div><div class="sp">استرجاع نسخة</div></button>
     <div class="ts-lbl" style="margin:-2px 6px 9px;font-weight:600;font-size:11.5px">لو محفوظ نسخة على الدرايف، اضغط «استرجاع نسخة» واختارها من الدرايف من نفس الشاشة.</div>
     <button class="mrow" id="btn-share"><div class="ic"><svg><use href="#i-share"/></svg></div><div class="sp">شارك التطبيق</div></button>
@@ -667,10 +672,7 @@ $('#btn-edit').addEventListener('click',function(){fillSetup();show('setup')});
 $('#btn-menu').addEventListener('click',function(){openOv('#ov-menu')});
 $('#btn-dark').addEventListener('click',function(){S.dark=!S.dark;save();document.body.classList.toggle('dark',S.dark);if(typeof applyClub==='function')applyClub()});
 $('#btn-help').addEventListener('click',function(){closeOv();info('كيفية الاستخدام','<b>1)</b> بيانات المعلم ← حفظ وابدأ.<br><b>2)</b> اختار الترم (الأول/الثاني) — كل ترم لوحده في الغياب والدرجات والتوزيع.<br><b>3)</b> ضيف أسماء الطلاب مرة واحدة.<br><b>4)</b> سجّل الغياب بالتاريخ، والدرجات لكل اختبار بتاريخه.<br><b>5)</b> ارفع توزيع المنهج (Excel أو CSV أو لصق) وشوف الأسابيع اللي فيها تقييم واللي مفيهاش.<br><b>6)</b> من «تصدير» تطلع كشوف PDF وملف Excel.<br><br>كل حاجة محفوظة على الموبايل وبتشتغل بدون إنترنت.')});
-$('#btn-backup').addEventListener('click',function(){try{
-  var b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(b);a.download='teacher-assistant-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
-  toast('تم تنزيل النسخة الاحتياطية')}catch(e){toast('مش عارف أنزّل الملف هنا')}});
+$('#btn-backup').addEventListener('click',function(){backupSheet()});
 $('#btn-restore').addEventListener('click',function(){closeOv();$('#file-restore').click()});
 $('#file-restore').addEventListener('change',function(){
   var f=this.files&&this.files[0];if(!f)return;
@@ -2196,13 +2198,37 @@ document.getElementById('file-badge').addEventListener('change',function(){
 });
 try{applyClub()}catch(e){}
 function backupName(){return 'teacher-assistant-backup-'+today()+'.json'}
+function saveLocal(){
+  try{
+    download(backupName(),new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+    toast('\u062a\u0645 \u2014 \u0627\u0644\u0646\u0633\u062e\u0629 \u0641\u064a \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644');
+  }catch(e){toast('\u0645\u0634 \u0639\u0627\u0631\u0641 \u0623\u0646\u0632\u0651\u0644 \u0627\u0644\u0645\u0644\u0641 \u0647\u0646\u0627')}
+}
+function backupSheet(){
+  $('#sheet-title').textContent='\u0646\u0633\u062e\u0629 \u0627\u062d\u062a\u064a\u0627\u0637\u064a\u0629';
+  var b=$('#sheet-body');b.innerHTML='';
+  function opt(ic,title,sub,fn){
+    var btn=document.createElement('button');btn.className='bopt';
+    btn.innerHTML='<span class="ic"><svg><use href="'+ic+'"/></svg></span><span class="sp"><b>'+esc(title)+'</b><small>'+esc(sub)+'</small></span>';
+    btn.addEventListener('click',fn);b.appendChild(btn);
+  }
+  opt('#i-down','\u0627\u062d\u0641\u0638\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u062c\u0647\u0627\u0632','\u0628\u062a\u0646\u0632\u0644 \u0641\u064a \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u2014 \u0645\u0646 \u063a\u064a\u0631 \u0625\u0646\u062a\u0631\u0646\u062a.',function(){closeOv();saveLocal()});
+  opt('#i-up','\u0627\u0631\u0641\u0639\u0647\u0627 \u0639\u0644\u0649 \u0627\u0644\u062f\u0631\u0627\u064a\u0641','\u0628\u062a\u0641\u062a\u062d \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0645\u0634\u0627\u0631\u0643\u0629 \u0648\u062a\u062e\u062a\u0627\u0631 \u0627\u0644\u062f\u0631\u0627\u064a\u0641 \u2014 \u0645\u062d\u062a\u0627\u062c\u0629 \u0625\u0646\u062a\u0631\u0646\u062a.',function(){closeOv();saveToDrive()});
+  var n=document.createElement('div');n.className='ts-lbl';n.style.fontWeight='600';
+  n.textContent='\u0627\u0644\u0646\u0633\u062e\u0629 \u0641\u064a\u0647\u0627 \u0627\u0644\u0641\u0635\u0648\u0644 \u0648\u0627\u0644\u0637\u0644\u0627\u0628 \u0648\u0627\u0644\u063a\u064a\u0627\u0628 \u0648\u0627\u0644\u062f\u0631\u062c\u0627\u062a \u0648\u0627\u0644\u062a\u0648\u0632\u064a\u0639 \u0641\u064a \u0645\u0644\u0641 \u0648\u0627\u062d\u062f. \u0627\u0644\u062c\u0647\u0627\u0632 \u0623\u0633\u0631\u0639\u060c \u0648\u0627\u0644\u062f\u0631\u0627\u064a\u0641 \u0623\u0636\u0645\u0646 \u0644\u0648 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0636\u0627\u0639.';
+  b.appendChild(n);
+  openOv('#ov-sheet');
+}
 function saveToDrive(){
-  var json=JSON.stringify(S,null,1),name=backupName();
+  var json=JSON.stringify(S,null,1),name=backupName(),driveNo=false;
   try{
     if(window.AndroidBridge&&typeof AndroidBridge.shareBackup==='function'){
-      AndroidBridge.shareBackup(json,name);
-      toast('\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u062f\u0631\u0627\u064a\u0641 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629');
-      return;
+      var ok=AndroidBridge.shareBackup(json,name);
+      if(ok!==false){
+        toast('\u0627\u062e\u062a\u0627\u0631 \u0627\u0644\u062f\u0631\u0627\u064a\u0641 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629');
+        return;
+      }
+      driveNo=true;
     }
   }catch(e){}
   try{
@@ -2212,10 +2238,10 @@ function saveToDrive(){
       return;
     }
   }catch(e){}
-  try{download(name,new Blob([json],{type:'application/json'}));toast('\u0627\u062a\u0646\u0632\u0644\u062a \u0646\u0633\u062e\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644')}
+  try{download(name,new Blob([json],{type:'application/json'}));
+    toast(driveNo?'\u0627\u0644\u062f\u0631\u0627\u064a\u0641 \u0645\u0634 \u0645\u062a\u0627\u062d \u062f\u0644\u0648\u0642\u062a\u064a \u2014 \u0627\u0644\u0646\u0633\u062e\u0629 \u0646\u0632\u0644\u062a \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644':'\u0627\u062a\u0646\u0632\u0644\u062a \u0646\u0633\u062e\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644')}
   catch(e){toast('\u0645\u0634 \u0639\u0627\u0631\u0641 \u0623\u0646\u0632\u0651\u0644 \u0627\u0644\u0645\u0644\u0641 \u0647\u0646\u0627')}
 }
-document.getElementById('btn-drive').addEventListener('click',saveToDrive);
 
 </script>
 </body>
