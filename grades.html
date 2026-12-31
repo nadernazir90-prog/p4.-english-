@@ -223,6 +223,7 @@ body.contrast .hint,body.contrast .note,body.contrast .pcnt,body.contrast .opens
 .prow .pcnt{font-size:11.5px;font-weight:700;color:var(--muted)}
 .wbbtn{flex:1;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 8px;font-family:inherit;font-size:14px;font-weight:800;color:var(--pink2);box-shadow:var(--shadow);cursor:pointer}
 .wbbtn.go{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;border:0}
+.screen>.wbbtn{flex:0 0 auto}
 .wbseg{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:4px;margin-bottom:10px}
 .wbseg button{flex:1;border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:800;color:var(--muted);padding:10px 4px;border-radius:10px}
 .wbseg button.on{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff}
@@ -321,6 +322,11 @@ body.contrast .hint,body.contrast .note,body.contrast .pcnt,body.contrast .opens
     </div>
     <button class="card" data-go="stu"><div class="ic"><svg><use href="#i-users"/></svg></div><div class="txt"><div class="t">شاشة الطالب</div><div class="v">كل حاجة عن طالب واحد</div></div></button>
     <button class="card" data-go="curr"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="txt"><div class="t">المنهج</div><div class="v">ارفع الملف وولّد كروت وامتحانات</div></div></button>
+    <div class="row2">
+      <button class="card" data-go="cert"><div class="ic"><svg><use href="#i-crown"/></svg></div><div class="txt"><div class="t">الشهادات</div><div class="v">الفصل كله مرة واحدة</div></div></button>
+      <button class="card" data-go="game"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="txt"><div class="t">ألعاب الوحدة</div><div class="v">من كلمات المنهج</div></div></button>
+    </div>
+    <button class="card" data-go="ask"><div class="ic"><svg><use href="#i-msg"/></svg></div><div class="txt"><div class="t">اطلب من المساعد</div><div class="v">تحضير · ورقة عمل · شرح · درس متحرك</div></div></button>
     <button class="card" data-go="weak"><div class="ic"><svg><use href="#i-chart"/></svg></div><div class="txt"><div class="t">نقاط الضعف</div><div class="v">تحليل المهارات</div></div></button>
     <button class="card" data-go="contact"><div class="ic"><svg><use href="#i-msg"/></svg></div><div class="txt"><div class="t">سجل التواصل</div><div class="v">مكالمات ورسايل</div></div></button>
     <button class="card" data-go="rank"><div class="ic"><svg><use href="#i-crown"/></svg></div><div class="txt"><div class="t">الترتيب</div><div class="v">لوحة شرف أعلى ٥</div></div></button>
@@ -579,7 +585,66 @@ body.contrast .hint,body.contrast .note,body.contrast .pcnt,body.contrast .opens
       <button class="wbbtn" id="cu-sheet">كشف الكلمات</button>
     </div>
     <button class="wbbtn" id="cu-flip" style="width:100%;margin-bottom:10px">اقلب العربي (لو المعاني طلعت مقلوبة)</button>
+    <div style="display:flex;gap:8px;margin-bottom:8px">
+      <button class="wbbtn" data-go="map">خريطة وعرض مراجعة</button>
+      <button class="wbbtn" data-go="game">ألعاب الوحدة</button>
+    </div>
     <div class="hint">الامتحان بيتولّد من كلمات الملف وجمله بس. لو وحدة مفيهاش جمل، جزء «اكمل الفراغ» و«رتّب» مش هيطلع فيها.</div>
+  </div>
+</section>
+
+<section id="cert" class="screen">
+  <div class="subhead"><button class="back" data-go="home"><svg><use href="#i-back"/></svg></button><h2>شهادات الفصل</h2><span class="tag" id="ce-count">—</span></div>
+  <div class="hint">شهادة لكل طالب في الفصل في طبعة واحدة. عدّل سطر الإنجاز مرة واحدة وهو بيتكرر على الكل.</div>
+  <div class="ts-lbl" style="font-weight:700">سطر الإنجاز</div>
+  <input class="ts-in" id="ce-line" placeholder="لفوزه بلقب الطالب المتميز في مادة اللغة الإنجليزية هذا الترم">
+  <button class="wbbtn go" id="ce-print" style="width:100%;margin:6px 0 10px">اطبع شهادات الفصل كله</button>
+  <div class="hint">الطبعة فيها اسم المدرسة والإدارة والمحافظة من بيانات المعلم، واسمك ورقمك في آخر الشهادة.</div>
+</section>
+
+<section id="map" class="screen">
+  <div class="subhead"><button class="back" data-go="home"><svg><use href="#i-back"/></svg></button><h2>خريطة وعرض</h2><span class="tag">من المنهج</span></div>
+  <div class="hint">الاتنين بيتولّدوا من وحدات المنهج المحمّل وكلماته وجمله.</div>
+  <div style="display:flex;gap:8px;margin:8px 0 10px">
+    <button class="wbbtn go" id="cu-map">خريطة ذهنية</button>
+    <button class="wbbtn go" id="cu-slides">عرض مراجعة</button>
+  </div>
+  <div class="hint">الخريطة: صفحة واحدة فيها المنهج والوحدات وكلماتها. العرض: صفحة لكل وحدة فيها الكلمات والمعاني، وصفحة للجمل.</div>
+</section>
+
+<section id="game" class="screen">
+  <div class="subhead"><button class="back" data-go="home"><svg><use href="#i-back"/></svg></button><h2>ألعاب الوحدة</h2><span class="tag" id="gm-score">النقط: 0</span></div>
+  <div class="seg" id="gm-seg" style="margin-bottom:8px"><button data-m="match" class="on">مطابقة</button><button data-m="letters">رتّب الحروف</button><button data-m="meaning">اختار المعنى</button></div>
+  <select class="ts-in" id="gm-unit" style="margin-bottom:8px"></select>
+  <div id="gm-body"></div>
+  <button class="wbbtn" id="gm-new" style="width:100%;margin-top:10px">جولة جديدة</button>
+  <div class="hint">الألعاب بتستخدم كلمات الوحدة المحمّلة بس — مفيش نت ومفيش كلمات من بره المنهج.</div>
+</section>
+
+<section id="book" class="screen">
+  <div class="subhead"><button class="back" data-go="home"><svg><use href="#i-back"/></svg></button><h2>صور لـ PDF</h2><span class="tag" id="bk-count">مفيش صور</span></div>
+  <div class="hint">اختار صور صفحات الكتاب بالترتيب اللي تحبه، والتطبيق يجمعهم في ملف PDF واحد — من غير نت.</div>
+  <div style="display:flex;gap:8px;margin:8px 0">
+    <button class="wbbtn go" id="bk-pick">اختار صور</button>
+    <button class="wbbtn" id="bk-make">اعمل PDF</button>
+  </div>
+  <input type="file" id="bk-file" class="filehide" accept="image/*" multiple>
+  <div style="display:flex;gap:8px;margin-bottom:10px"><button class="wbbtn" id="bk-clear" style="width:100%">امسح الصور</button></div>
+  <div class="hint" id="bk-status"></div>
+  <div id="bk-list"></div>
+</section>
+
+<section id="ask" class="screen">
+  <div class="subhead"><button class="back" data-go="home"><svg><use href="#i-back"/></svg></button><h2>اطلب من المساعد</h2><span class="tag">جاهز للإرسال</span></div>
+  <div class="hint">اختار الأداة والوحدة، والتطبيق يجهّز طلب فيه المنهج كامل — تنسخه أو تبعته في ضغطة.</div>
+  <div class="seg" id="as-seg" style="margin:8px 0"><button data-t="prep" class="on">تحضير</button><button data-t="work">ورقة عمل</button><button data-t="explain">شرح</button><button data-t="motion">درس متحرك</button></div>
+  <select class="ts-in" id="as-unit" style="margin-bottom:8px"></select>
+  <input class="ts-in" id="as-note" placeholder="ملاحظات زيادة (اختياري) — مثلاً: الحصة ٣ والأهداف تركز على القراءة">
+  <textarea class="ts-in" id="as-out" style="min-height:150px" dir="rtl"></textarea>
+  <div style="display:flex;gap:8px;margin-bottom:14px">
+    <button class="wbbtn go" id="as-copy">انسخ الطلب</button>
+    <button class="wbbtn" id="as-wa">واتساب</button>
+    <button class="wbbtn" id="as-share">شارك</button>
   </div>
 </section>
 <section id="export" class="screen">
@@ -631,6 +696,11 @@ body.contrast .hint,body.contrast .note,body.contrast .pcnt,body.contrast .opens
     <button class="mrow" id="btn-big"><div class="ic"><svg><use href="#i-pen"/></svg></div><div class="sp">خط كبير</div><span class="tag" id="wb-big-tag" style="background:var(--pinksoft);color:var(--pink)">عادي</span></button>
     <button class="mrow" id="btn-con"><div class="ic"><svg><use href="#i-pal"/></svg></div><div class="sp">تباين عالي</div><span class="tag" id="wb-con-tag" style="background:var(--pinksoft);color:var(--pink)">عادي</span></button>
     <button class="mrow" id="btn-curr"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="sp">المنهج والكروت</div><span class="tag" style="background:var(--pinksoft);color:var(--pink)">جديد</span></button>
+    <button class="mrow" id="btn-cert"><div class="ic"><svg><use href="#i-crown"/></svg></div><div class="sp">شهادات الفصل</div><span class="tag" style="background:var(--pinksoft);color:var(--pink)">جديد</span></button>
+    <button class="mrow" id="btn-map"><div class="ic"><svg><use href="#i-chart"/></svg></div><div class="sp">خريطة ذهنية وعرض مراجعة</div></button>
+    <button class="mrow" id="btn-game"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="sp">ألعاب الوحدة</div></button>
+    <button class="mrow" id="btn-book"><div class="ic"><svg><use href="#i-doc"/></svg></div><div class="sp">صور صفحات الكتاب ← PDF</div></button>
+    <button class="mrow" id="btn-ask"><div class="ic"><svg><use href="#i-msg"/></svg></div><div class="sp">اطلب من المساعد</div><span class="tag" style="background:var(--pinksoft);color:var(--pink)">4 أدوات</span></button>
     <button class="mrow" id="btn-help"><div class="ic"><svg><use href="#i-help"/></svg></div><div class="sp">كيفية الاستخدام</div></button>
     <button class="mrow" id="btn-backup"><div class="ic"><svg><use href="#i-down"/></svg></div><div class="sp">نسخة احتياطية</div></button>
     <button class="mrow" id="btn-restore"><div class="ic"><svg><use href="#i-share"/></svg></div><div class="sp">استرجاع نسخة</div></button>
@@ -4527,6 +4597,443 @@ var _openScreenCU=openScreen;
 openScreen=function(id){_openScreenCU(id);try{if(id==='curr')renderCurr()}catch(e){}};
 
 (function(){var b=document.getElementById('btn-curr');if(b)b.addEventListener('click',function(){closeOv();openScreen('curr')})})();
+
+</script>
+<script>
+/* ================= أدوات إضافية: شهادات · خريطة ذهنية · عرض مراجعة · ألعاب · صور لـPDF · اطلب من المساعد ================= */
+function exInit(){S.cert=S.cert||{};if(!S.cert.line)S.cert.line='لفوزه بلقب الطالب المتميز في مادة اللغة الإنجليزية هذا الترم';return S.cert}
+function exFoot(){return '<div class="pfoot">Mr Nader Ibrahim · 01221964504</div>'}
+function exHead(title){
+  var t=S.teacher||{};
+  return '<h1>'+esc(title)+'</h1><h2>'+esc(t.name||'Mr Nader Ibrahim')+' — '+esc(t.subject||'English')+'</h2>'+metaHTML();
+}
+/* ---------- ١) شهادات الفصل ---------- */
+function renderCert(){
+  exInit();
+  var n=S.students.length,c=document.getElementById('ce-count');
+  if(c)c.textContent=n?ltr(n)+' طالب':'مفيش طلاب';
+  var i=document.getElementById('ce-line');if(i)i.value=S.cert.line;
+}
+function certPage(st,idx){
+  var t=S.teacher||{},c=exInit();
+  var h='<div style="border:6px double #ee5b8d;border-radius:14px;padding:22px 18px;text-align:center;height:640px;box-sizing:border-box">';
+  h+='<div style="font-size:12pt;font-weight:700;color:#7e8ba5">'+esc(t.school||'')+(t.gov?' — '+esc(t.gov):'')+'</div>';
+  h+='<div style="font-size:26pt;font-weight:900;color:#ee5b8d;margin:14px 0 4px">شهادة تقدير</div>';
+  h+='<div style="font-size:10pt;color:#7e8ba5;margin-bottom:18px">'+(t.year?esc(t.year):'')+'</div>';
+  h+='<div style="font-size:13pt;margin-bottom:8px">تُمنح هذه الشهادة إلى</div>';
+  h+='<div style="font-size:24pt;font-weight:900;border-bottom:2px dashed #ee5b8d;display:inline-block;padding:0 18px 6px;margin-bottom:18px">'+esc(st.name||('طالب '+(idx+1)))+'</div>';
+  h+='<div style="font-size:13pt;line-height:1.9;margin:10px 40px">'+esc(c.line||'')+'</div>';
+  h+='<div style="font-size:12pt;margin-top:14px">'+esc((S.classes[S.cur]||{}).name||'')+' — '+esc(termName())+'</div>';
+  h+='<div style="display:flex;justify-content:space-between;margin-top:52px;font-size:11pt">';
+  h+='<span>توقيع المعلم: ....................</span><span>'+fdate(today())+'</span></div>';
+  h+='<div style="margin-top:26px;font-size:11pt;font-weight:800">'+esc(t.name||'Mr Nader Ibrahim')+'</div>';
+  h+='<div style="font-size:10pt;color:#7e8ba5">'+esc(t.subject||'English')+' — 01221964504</div>';
+  h+='</div>';
+  return h;
+}
+function printCerts(){
+  exInit();
+  if(!S.students.length){toast('ضيف الطلاب الأول');return}
+  var h='';
+  S.students.forEach(function(st,i){h+='<div style="page-break-after:always">'+certPage(st,i)+'</div>'});
+  doPrintStudentHTML(h,'شهادات الفصل');
+}
+/* ---------- ٢) خريطة ذهنية ---------- */
+function cuUnitsOrToast(){
+  cuLoad();
+  if(!CU||!CU.units.length){toast('ارفع المنهج الأول من قسم المنهج');return null}
+  return CU;
+}
+function printMindMap(){
+  var cu=cuUnitsOrToast();if(!cu)return;
+  var h=exHead('خريطة ذهنية — '+(cu.name||'المنهج'));
+  h+='<div style="text-align:center;margin:8px 0 12px"><span style="display:inline-block;background:#ee5b8d;color:#fff;border-radius:999px;padding:10px 22px;font-size:13pt;font-weight:900">'+esc(cu.name||'المنهج')+'</span></div>';
+  h+='<div style="display:flex;flex-wrap:wrap;gap:8px">';
+  cu.units.forEach(function(u){
+    var w=u.words.slice(0,10).map(function(x){return '<span style="display:inline-block;border:1px solid #d9e9f7;border-radius:8px;padding:3px 7px;margin:2px;font-size:9pt"><b style="direction:ltr">'+esc(x[0])+'</b> <span style="color:#7e8ba5">'+esc(x[1])+'</span></span>'}).join('');
+    h+='<div style="width:48%;border:2px solid #242845;border-radius:12px;padding:8px 10px;box-sizing:border-box;margin-bottom:8px">';
+    h+='<div style="font-size:10.5pt;font-weight:900;color:#242845;margin-bottom:4px">'+esc(u.t)+'</div>'+w;
+    if(u.sents.length)h+='<div style="font-size:8.5pt;color:#7e8ba5;margin-top:5px;direction:ltr;text-align:left">'+esc(u.sents[0][0])+'</div>';
+    h+='</div>';
+  });
+  h+='</div>'+exFoot();
+  doPrintStudentHTML(h,'خريطة ذهنية');
+}
+/* ---------- ٣) عرض مراجعة ---------- */
+function printSlides(){
+  var cu=cuUnitsOrToast();if(!cu)return;
+  var h='';
+  h+='<div style="page-break-after:always;text-align:center;padding-top:150px"><div style="font-size:30pt;font-weight:900;color:#ee5b8d">'+esc(cu.name||'المنهج')+'</div>'+
+     '<div style="font-size:14pt;margin-top:10px">مراجعة — '+esc((S.teacher||{}).subject||'English')+'</div>'+
+     '<div style="font-size:11pt;color:#7e8ba5;margin-top:20px">'+esc((S.teacher||{}).name||'Mr Nader Ibrahim')+' · '+fdate(today())+'</div></div>';
+  cu.units.forEach(function(u){
+    if(u.words.length){
+      h+='<div style="page-break-after:always"><div style="font-size:18pt;font-weight:900;color:#242845;border-bottom:3px solid #ee5b8d;padding-bottom:6px;margin-bottom:12px">'+esc(u.t)+'</div>';
+      h+='<div style="font-size:13pt;line-height:2">';
+      u.words.slice(0,12).forEach(function(x){h+='<div style="display:flex;justify-content:space-between;border-bottom:1px dotted #d9e9f7;padding:3px 0"><b style="direction:ltr">'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'});
+      h+='</div></div>';
+    }
+    if(u.sents.length){
+      h+='<div style="page-break-after:always"><div style="font-size:18pt;font-weight:900;color:#242845;border-bottom:3px solid #ee5b8d;padding-bottom:6px;margin-bottom:12px">'+esc(u.t)+' — جمل</div>';
+      u.sents.slice(0,6).forEach(function(s){
+        h+='<div style="margin-bottom:12px"><div style="font-size:14pt;font-weight:700;direction:ltr;text-align:left">'+esc(s[0])+'</div>'+
+           (s[1]?'<div style="font-size:11pt;color:#7e8ba5">'+esc(s[1])+'</div>':'')+'</div>';
+      });
+      h+='</div>';
+    }
+  });
+  h+=exFoot();
+  doPrintStudentHTML(h,'عرض مراجعة');
+}
+/* ---------- ٤) ألعاب من كلمات الوحدة ---------- */
+var gm={mode:'match',unit:0,idx:0,score:0,total:0,pool:[],round:[],sel:null,letters:[]};
+function gmPool(){
+  var cu=cuLoad();if(!cu||!cu.units.length)return [];
+  var u=cu.units[Math.min(gm.unit,cu.units.length-1)];
+  return (u&&u.words)||[];
+}
+function renderGame(){
+  var cu=cuLoad();
+  var box=document.getElementById('gm-body');if(!box)return;
+  var sel=document.getElementById('gm-unit');
+  if(sel){
+    sel.innerHTML='';
+    (cu.units||[]).forEach(function(u,i){
+      var o=document.createElement('option');o.value=i;o.textContent=u.t;if(i===gm.unit)o.selected=true;sel.appendChild(o);
+    });
+  }
+  var seg=document.getElementById('gm-seg');
+  if(seg){var cs=seg.children;for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].dataset.m===gm.mode)}
+  var pool=gmPool();
+  if(pool.length<3){box.innerHTML='<div class="hint">الوحدة دي فيها '+ltr(pool.length)+' كلمة — محتاج ٣ كلمات على الأقل. ارفع منهج فيه كلمات أكتر أو اختار وحدة تانية.</div>';return}
+  if(!gm.round.length||gm.roundDone)gmStart();
+  var sc=document.getElementById('gm-score');if(sc)sc.textContent='النقط: '+ltr(gm.score)+' من '+ltr(gm.total);
+  box.innerHTML='';
+  if(gm.mode==='match'){
+    var left=document.createElement('div');left.className='partgrid';
+    gm.round.forEach(function(it,i){
+      var b=document.createElement('button');b.className='pbtn'+(it.done?' hit':'');
+      var n=document.createElement('div');n.className='pnm2';n.style.direction='ltr';n.style.textAlign='left';n.textContent=it.w;
+      b.appendChild(n);
+      b.addEventListener('click',function(){gmTapWord(i)});
+      left.appendChild(b);
+    });
+    box.appendChild(left);
+    var ml=document.createElement('div');ml.style.cssText='margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px';
+    gm.shuffled.forEach(function(m,i){
+      var b=document.createElement('button');b.className='pbtn'+(m.done?' hit':'');b.textContent=m.m;
+      b.addEventListener('click',function(){gmTapMeaning(i)});
+      ml.appendChild(b);
+    });
+    box.appendChild(ml);
+  }else if(gm.mode==='letters'){
+    var it=gm.round[gm.idx];if(!it)return;
+    var q=document.createElement('div');q.style.cssText='text-align:center;font-size:15px;font-weight:800;color:var(--ink);margin:6px 0 12px';
+    q.textContent='رتّب الحروف: '+it.m;
+    box.appendChild(q);
+    var row=document.createElement('div');row.style.cssText='display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px';
+    gm.letters.forEach(function(ch,i){
+      var b=document.createElement('button');b.className='wbbtn';b.style.cssText='flex:0 0 auto;min-width:38px;padding:10px 8px;font-size:16px';
+      b.textContent=ch;b.addEventListener('click',function(){gmPickLetter(i)});
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    var cur=document.createElement('div');cur.style.cssText='text-align:center;font-size:20px;font-weight:900;direction:ltr;color:var(--pink);min-height:30px';
+    cur.textContent=gm.typed||'';box.appendChild(cur);
+  }else{
+    var it2=gm.round[gm.idx];if(!it2)return;
+    var q2=document.createElement('div');q2.style.cssText='text-align:center;font-size:15px;font-weight:800;color:var(--ink);margin:6px 0 12px';
+    q2.textContent='إيه معنى «'+it2.w+'»؟';
+    box.appendChild(q2);
+    it2.opts.forEach(function(o){
+      var b=document.createElement('button');b.className='wbbtn';b.style.cssText='width:100%;margin-bottom:8px;font-size:15px';
+      b.textContent=o;b.addEventListener('click',function(){gmAnswer(o===it2.m,it2)});
+      box.appendChild(b);
+    });
+  }
+}
+function gmStart(){
+  var pool=gmPool().slice();
+  gm.round=[];gm.typed='';gm.score=0;gm.total=0;gm.idx=0;gm.sel=null;gm.roundDone=false;
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
+  var n=Math.min(6,pool.length);
+  if(gm.mode==='match'){
+    gm.round=pool.slice(0,n).map(function(w){return {w:w[0],m:w[1],done:false}});
+    gm.shuffled=gm.round.map(function(x){return {m:x.m,done:false}});
+    for(var k=gm.shuffled.length-1;k>0;k--){var j2=Math.floor(Math.random()*(k+1));var t2=gm.shuffled[k];gm.shuffled[k]=gm.shuffled[j2];gm.shuffled[j2]=t2}
+    gm.total=gm.round.length;
+  }else if(gm.mode==='letters'){
+    gm.round=pool.slice(0,n).map(function(w){return {w:w[0],m:w[1]}});
+    gm.total=gm.round.length;
+    gmLetters();
+  }else{
+    var all=pool.map(function(w){return w[1]});
+    gm.round=pool.slice(0,n).map(function(w){
+      var others=all.filter(function(m){return m!==w[1]});
+      for(var i=others.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=others[i];others[i]=others[j];others[j]=t}
+      var opts=[w[1]].concat(others.slice(0,2));
+      for(var k=opts.length-1;k>0;k--){var j2=Math.floor(Math.random()*(k+1));var t2=opts[k];opts[k]=opts[j2];opts[j2]=t2}
+      return {w:w[0],m:w[1],opts:opts};
+    });
+    gm.total=gm.round.length;
+  }
+  renderGame();
+}
+function gmLetters(){
+  var it=gm.round[gm.idx];if(!it)return;
+  var w=it.w.replace(/\s+/g,'');
+  var a=w.split('');
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  gm.letters=a;gm.typed='';
+}
+function gmTapWord(i){
+  gm.sel=i;renderGame();
+  var b=document.querySelectorAll('#gm-body .partgrid .pbtn')[i];
+  if(b)b.classList.add('hit');
+}
+function gmTapMeaning(i){
+  if(gm.sel===null){toast('اختار كلمة الأول');return}
+  var m=gm.shuffled[i],w=gm.round[gm.sel];
+  if(m.done)return;
+  if(m.m===w.m){m.done=true;w.done=true;gm.score++;gm.sel=null;toast('صح');renderGame();
+    if(gm.round.every(function(x){return x.done}))gmFinish();
+  }else{toast('مش صح — جرّب تاني')}
+}
+function gmPickLetter(i){
+  var it=gm.round[gm.idx];if(!it)return;
+  gm.typed=(gm.typed||'')+gm.letters[i];
+  if(gm.typed.replace(/\s/g,'').length>=it.w.replace(/\s+/g,'').length){
+    if(gm.typed.toLowerCase()===it.w.replace(/\s+/g,'').toLowerCase()){gm.score++;toast('صح')}
+    else toast('الصح: '+it.w);
+    gm.idx++;gm.typed='';
+    if(gm.idx>=gm.round.length){gmFinish();return}
+    gmLetters();
+  }
+  renderGame();
+}
+function gmAnswer(ok,it){
+  if(ok){gm.score++;toast('صح')}else toast('الصح: '+it.m);
+  gm.idx++;
+  if(gm.idx>=gm.round.length){gmFinish();return}
+  renderGame();
+}
+function gmFinish(){
+  gm.roundDone=true;
+  var pct=gm.total?Math.round(gm.score*100/gm.total):0;
+  info('خلصت الجولة','نتيجتك: <b>'+ltr(gm.score)+' من '+ltr(gm.total)+'</b> ('+ltr(pct)+'%)<br><br>'+(pct>=80?'ممتاز!':(pct>=50?'كويس — جرّب تاني':'راجع الكلمات وجرّب تاني')),'العب تاني');
+  document.getElementById('info-ok').onclick=function(){closeOv();gmStart()};
+}
+/* ---------- ٥) صور → PDF ---------- */
+var bkImgs=[];
+function renderBook(){
+  var box=document.getElementById('bk-list');if(!box)return;
+  var c=document.getElementById('bk-count');if(c)c.textContent=bkImgs.length?ltr(bkImgs.length)+' صورة':'مفيش صور';
+  box.innerHTML='';
+  bkImgs.forEach(function(im,i){
+    var d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 9px;margin-bottom:7px';
+    var t=document.createElement('img');t.src=im.thumb;t.style.cssText='width:38px;height:50px;object-fit:cover;border-radius:6px';
+    var n=document.createElement('div');n.style.cssText='flex:1;font-size:12.5px;font-weight:700;color:var(--ink)';n.textContent=(i+1)+'. '+(im.name||'صورة');
+    var up=document.createElement('button');up.className='st';up.textContent='▲';up.style.cssText='border:0;background:none;color:var(--pink);font-size:13px';
+    up.addEventListener('click',function(){if(i>0){var t2=bkImgs[i-1];bkImgs[i-1]=bkImgs[i];bkImgs[i]=t2;renderBook()}});
+    var dn=document.createElement('button');dn.className='st';dn.textContent='▼';dn.style.cssText='border:0;background:none;color:var(--pink);font-size:13px';
+    dn.addEventListener('click',function(){if(i<bkImgs.length-1){var t3=bkImgs[i+1];bkImgs[i+1]=bkImgs[i];bkImgs[i]=t3;renderBook()}});
+    var del=document.createElement('button');del.className='st';del.textContent='✕';del.style.cssText='border:0;background:none;color:var(--muted);font-size:14px';
+    del.addEventListener('click',function(){bkImgs.splice(i,1);renderBook()});
+    d.appendChild(t);d.appendChild(n);d.appendChild(up);d.appendChild(dn);d.appendChild(del);
+    box.appendChild(d);
+  });
+}
+function imgToJpeg(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      var max=1600,sc=Math.min(1,max/Math.max(img.width,img.height));
+      var c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);
+      var g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      var du=c.toDataURL('image/jpeg',0.85);
+      URL.revokeObjectURL(url);
+      res({b64:du.split(',')[1],w:c.width,h:c.height,thumb:du,name:file.name||''});
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('الصورة مش مقروءة'))};
+    img.src=url;
+  });
+}
+function b64ToBytes(b64){var s=atob(b64),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function buildImagePdf(imgs){
+  var parts=[],len=0;
+  function push(x){var u=(typeof x==='string')?new TextEncoder().encode(x):x;parts.push(u);len+=u.length}
+  var offsets=[],objN=1;
+  push('%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n');
+  function obj(n,body){offsets[n]=len;push(n+' 0 obj\n'+body+'\nendobj\n')}
+  var PW=595.28,PH=841.89;
+  var kids=[],next=3;
+  var pageData=imgs.map(function(im){
+    var num=next;next+=3;
+    kids.push(num+' 0 R');
+    return {num:num,im:im};
+  });
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+imgs.length+' >>');
+  pageData.forEach(function(p){
+    var im=p.im;
+    var sc=Math.min((PW-40)/im.w,(PH-40)/im.h);
+    var w=Math.round(im.w*sc),h=Math.round(im.h*sc);
+    var x=Math.round((PW-w)/2),y=Math.round((PH-h)/2);
+    var content='q '+w+' 0 0 '+h+' '+x+' '+y+' cm /Im0 Do Q';
+    obj(p.num,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /XObject << /Im0 '+(p.num+2)+' 0 R >> >> /Contents '+(p.num+1)+' 0 R >>');
+    obj(p.num+1,'<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+    var jpg=b64ToBytes(im.b64);
+    offsets[p.num+2]=len;
+    push(p.num+2+' 0 obj\n<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.length+' >>\nstream\n');
+    push(jpg);
+    push('\nendstream\nendobj\n');
+  });
+  var maxN=next-1;
+  var xref=len;
+  var xr='xref\n0 '+(maxN+1)+'\n0000000000 65535 f \n';
+  for(var i=1;i<=maxN;i++)xr+=String(offsets[i]||0).padStart(10,'0')+' 00000 n \n';
+  push(xr+'trailer\n<< /Size '+(maxN+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  var total=0;parts.forEach(function(p){total+=p.length});
+  var out=new Uint8Array(total),o=0;
+  parts.forEach(function(p){out.set(p,o);o+=p.length});
+  return out;
+}
+function bookMake(){
+  if(!bkImgs.length){toast('اختار صور الأول');return}
+  var st=document.getElementById('bk-status');if(st)st.textContent='بجهّز الـ PDF…';
+  try{
+    var bytes=buildImagePdf(bkImgs);
+    var name='كتاب-صفحات-'+(S.sel.klass||'فصل')+'.pdf';
+    var blob=new Blob([bytes],{type:'application/pdf'});
+    var file=null;
+    try{file=new File([blob],name,{type:'application/pdf'})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){
+      navigator.share({files:[file],title:name}).then(function(){if(st)st.textContent='اتشارك ✓'}).catch(function(){bookDownload(blob,name,st)});
+    }else{
+      bookDownload(blob,name,st);
+    }
+  }catch(e){
+    if(st)st.textContent='حصلت مشكلة: '+e.message;
+    toast('مقدرتش أعمل الـ PDF');
+  }
+}
+function bookDownload(blob,name,st){
+  try{
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
+    if(st)st.textContent='الملف اتنزّل: '+name+' ('+Math.round(blob.size/1024)+' كيلوبايت)';
+  }catch(e){if(st)st.textContent='مقدرتش أنزّل الملف على المتصفح ده';}
+}
+/* ---------- ٦) اطلب من المساعد ---------- */
+var askTool='prep',askNote='';
+function askText(){
+  var cu=cuLoad(),t=S.teacher||{};
+  var unitName=(cu.units[askUnit()]||{}).t||'';
+  var u=cu.units[askUnit()]||{words:[],sents:[]};
+  var L=[];
+  L.push('طلب من مساعد المعلم');
+  L.push('الأداة: '+({prep:'تحضير حصة / دفتر تحضير',work:'ورقة عمل أو امتحان بالإجابات',explain:'شرح الدرس',motion:'درس متحرك + اختبار'})[askTool]);
+  L.push('المعلم: '+(t.name||'')+(t.subject?' — '+t.subject:''));
+  L.push('الصف: '+(S.sel.grade||'')+' · الفصل: '+((S.classes[S.cur]||{}).name||''));
+  L.push('المنهج: '+(cu.name||'مفيش منهج محمّل'));
+  L.push('الوحدة: '+(unitName||'—'));
+  L.push('عدد الطلاب: '+S.students.length);
+  if(u.words.length){
+    L.push('كلمات الوحدة ('+u.words.length+'):');
+    L.push(u.words.slice(0,40).map(function(w){return w[0]+' = '+w[1]}).join(' · '));
+  }
+  if(u.sents.length){
+    L.push('جمل من الوحدة:');
+    L.push(u.sents.slice(0,8).map(function(s){return s[0]}).join(' | '));
+  }
+  if(askNote.trim())L.push('ملاحظات: '+askNote.trim());
+  L.push('(المطلوب أوفلاين وجاهز للطباعة)');
+  return L.join('\n');
+}
+function askUnit(){var cu=cuLoad();var v=+(document.getElementById('as-unit')||{}).value||0;return Math.min(Math.max(v,0),Math.max(cu.units.length-1,0))}
+function renderAsk(){
+  var cu=cuLoad();
+  var seg=document.getElementById('as-seg');
+  if(seg){var cs=seg.children;for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].dataset.t===askTool)}
+  var sel=document.getElementById('as-unit');
+  if(sel){
+    sel.innerHTML='';
+    if(!cu.units.length){var o=document.createElement('option');o.textContent='مفيش منهج محمّل';sel.appendChild(o)}
+    cu.units.forEach(function(u,i){var o2=document.createElement('option');o2.value=i;o2.textContent=u.t;sel.appendChild(o2)});
+  }
+  var out=document.getElementById('as-out');if(out)out.value=askText();
+}
+/* ---------- ربط ---------- */
+(function(){
+  function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn)}
+  on('ce-line',null);
+  var li=document.getElementById('ce-line');
+  if(li)li.addEventListener('input',function(){exInit();S.cert.line=this.value;save()});
+  on('ce-print',function(){printCerts()});
+  on('cu-map',function(){printMindMap()});
+  on('cu-slides',function(){printSlides()});
+  on('gm-seg',null);
+  var gs=document.getElementById('gm-seg');
+  if(gs)gs.addEventListener('click',function(e){var b=e.target.closest('button[data-m]');if(!b)return;gm.mode=b.dataset.m;gmStart()});
+  var gu=document.getElementById('gm-unit');
+  if(gu)gu.addEventListener('change',function(){gm.unit=+this.value;gmStart()});
+  on('gm-new',function(){gmStart()});
+  on('bk-pick',function(){pickFile(document.getElementById('bk-file'),'اختار صور صفحات الكتاب')});
+  var bf=document.getElementById('bk-file');
+  if(bf)bf.addEventListener('change',function(){
+    var fs=this.files?[].slice.call(this.files):[];this.value='';
+    if(!fs.length)return;
+    var st=document.getElementById('bk-status');if(st)st.textContent='بجهّز الصور…';
+    var seq=Promise.resolve(),done=0;
+    fs.forEach(function(f){
+      seq=seq.then(function(){return imgToJpeg(f).then(function(im){bkImgs.push(im);done++;if(st)st.textContent='جهزت '+done+' من '+fs.length;renderBook()}).catch(function(){})});
+    });
+    seq.then(function(){if(st)st.textContent='جاهز — اضغط «اعمل PDF»'});
+  });
+  on('bk-make',function(){bookMake()});
+  on('bk-clear',function(){bkImgs=[];renderBook();var st=document.getElementById('bk-status');if(st)st.textContent=''});
+  var asg=document.getElementById('as-seg');
+  if(asg)asg.addEventListener('click',function(e){var b=e.target.closest('button[data-t]');if(!b)return;askTool=b.dataset.t;renderAsk()});
+  var au=document.getElementById('as-unit');
+  if(au)au.addEventListener('change',function(){renderAsk()});
+  var an=document.getElementById('as-note');
+  if(an)an.addEventListener('input',function(){askNote=this.value;renderAsk()});
+  on('as-copy',function(){
+    var t=document.getElementById('as-out').value;
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('اتنسخ الطلب')},function(){toast('مقدرتش أنسخ — اختار النص وانسخه')})}
+    else toast('اختار النص وانسخه');
+  });
+  on('as-wa',function(){
+    var t=document.getElementById('as-out').value;
+    var url='https://wa.me/?text='+encodeURIComponent(t);
+    try{window.open(url,'_blank')}catch(e){location.href=url}
+  });
+  on('as-share',function(){
+    var t=document.getElementById('as-out').value;
+    if(navigator.share){try{navigator.share({text:t}).catch(function(){})}catch(e){}}else toast('النسخ أسهل على الجهاز ده');
+  });
+})();
+var _openEx=openScreen;
+openScreen=function(id){
+  _openEx(id);
+  try{
+    if(id==='cert')renderCert();
+    if(id==='game'){gmStart()}
+    if(id==='book')renderBook();
+    if(id==='ask')renderAsk();
+    if(id==='map'){}
+  }catch(e){}
+};
+
+(function(){
+  function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn)}
+  on('btn-cert',function(){closeOv();openScreen('cert')});
+  on('btn-map',function(){closeOv();openScreen('map')});
+  on('btn-game',function(){closeOv();openScreen('game')});
+  on('btn-book',function(){closeOv();openScreen('book')});
+  on('btn-ask',function(){closeOv();openScreen('ask')});
+})();
 
 </script>
 </body>
