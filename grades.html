@@ -85,6 +85,15 @@ body.dark .sw::after{right:23px}
 .opt svg{width:15px;height:15px;stroke:var(--pink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
 .opt.sel{border-color:#efb6cd;background:var(--pinksoft)}
 .opt.sel svg{opacity:1}
+.opt small{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-top:2px}
+.ts-in{width:100%;border:1px solid var(--line);border-radius:13px;background:var(--bg2);padding:13px;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);outline:none;text-align:right;margin-bottom:8px}
+.ts-in:focus{border-color:var(--pink)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 10px}
+.chip{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink)}
+.chip.on{border-color:var(--pink);background:var(--pinksoft);color:var(--pink2)}
+.ts-lbl{font-size:12.5px;font-weight:800;color:var(--muted);margin:12px 0 6px;line-height:1.6}
+.ts-go{width:100%;border:0;border-radius:13px;padding:14px;font-family:inherit;font-size:15.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),var(--pink2));margin-top:4px}
+.ts-alt{width:100%;background:none;border:0;font-family:inherit;font-size:13px;font-weight:700;color:var(--pink2);padding:10px 0 2px;text-decoration:underline}
 .note{font-size:14px;line-height:1.95;color:var(--ink);font-weight:600;margin:0}
 .note b{color:var(--pink)}
 .toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;transition:.22s;z-index:60;pointer-events:none;max-width:86vw;text-align:center}
@@ -408,7 +417,10 @@ function load(){
   try{
     var r=JSON.parse(localStorage.getItem(KEY));
     if(!r){var o=JSON.parse(localStorage.getItem(V1)||'null');
-      if(o){var n=clone(DEF);n.teacher=Object.assign(n.teacher,o.teacher||{});n.sel=Object.assign(n.sel,o.sel||{});n.opens=o.opens||0;n.dark=!!o.dark;return n}
+      if(o){var n=clone(DEF);n.teacher=Object.assign(n.teacher,o.teacher||{});n.sel=Object.assign(n.sel,o.sel||{});n.opens=o.opens||0;n.dark=!!o.dark;
+        var cn0=(n.sel.klass||'').trim()||'فصل أ',ck0=nkey(cn0);
+        n.classes={};n.classes[ck0]={name:cn0,stage:n.sel.stage||'ابتدائي',grade:n.sel.grade||'',count:n.sel.count||'',students:n.students,terms:n.terms};
+        n.cur=ck0;n.sel.klass=cn0;return n}
       return clone(DEF)}
     var d=clone(DEF);d.teacher=Object.assign(d.teacher,r.teacher||{});d.sel=Object.assign(d.sel,r.sel||{});
     d.term=r.term||1;d.opens=r.opens||0;d.dark=!!r.dark;d.students=r.students||[];
@@ -416,10 +428,41 @@ function load(){
       b.start=t.start||'';b.end=t.end||'';b.att=t.att||{};b.tests=t.tests||[];b.wk=t.wk||{};b.wk=t.wk||{};
       b.plan={start:(t.plan||{}).start||'',end:(t.plan||{}).end||'',weeks:fixWeeks((t.plan||{}).weeks),asked:!!(t.plan||{}).asked,w1asked:!!(t.plan||{}).w1asked};
       d.terms[k]=b});
+    if(r.classes&&Object.keys(r.classes).length){
+      d.classes={};Object.keys(r.classes).forEach(function(k){var c=r.classes[k]||{};c.name=c.name||k;fixRec(c);d.classes[k]=c});
+      d.cur=(r.cur&&d.classes[r.cur])?r.cur:Object.keys(d.classes)[0];
+      var cr=d.classes[d.cur];d.sel.klass=cr.name||d.sel.klass;
+      if(cr.stage)d.sel.stage=cr.stage;if(cr.grade)d.sel.grade=cr.grade;
+      if(cr.count!=null&&cr.count!=='')d.sel.count=cr.count;
+    }else{
+      var cn=(d.sel.klass||'').trim()||'فصل أ',ck=nkey(cn);
+      d.classes={};d.classes[ck]={name:cn,stage:d.sel.stage||'ابتدائي',grade:d.sel.grade||'',count:d.sel.count||'',students:d.students,terms:d.terms};
+      d.cur=ck;d.sel.klass=cn;
+    }
     return d;
   }catch(e){return clone(DEF)}
 }
 var S=load();
+function ensureClasses(){
+  if(!S.classes||!Object.keys(S.classes).length){
+    var cn=(S.sel.klass||'').trim(),k=nkey(cn);
+    S.classes={};S.classes[k]={name:cn,stage:S.sel.stage||'ابتدائي',grade:S.sel.grade||'',count:S.sel.count||'',
+      students:S.students||[],terms:S.terms||{1:bterm(),2:bterm()}};
+    S.cur=k;S.sel.klass=cn;
+  }
+  Object.keys(S.classes).forEach(function(k){var c=S.classes[k];if(!c||typeof c!=='object'){delete S.classes[k];return}
+    if(!c.name)c.name=k;fixRec(c)});
+  if(!S.classes[S.cur])S.cur=Object.keys(S.classes)[0];
+}
+function bindClass(){
+  ensureClasses();
+  if(!S.classes||!S.classes[S.cur])return;
+  ['students','terms'].forEach(function(k){
+    try{Object.defineProperty(S,k,{get:function(){return S.classes[S.cur][k]},
+      set:function(v){S.classes[S.cur][k]=v},enumerable:false,configurable:true})}catch(e){}
+  });
+}
+bindClass();
 var DEMO=new URLSearchParams(location.search).get('demo');
 function save(){if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('مساحة التخزين على الموبايل امتلأت')}}
 function T(){return S.terms[S.term]}
@@ -434,6 +477,107 @@ function sheet(title,items,cur,cb){$('#sheet-title').textContent=title;var b=$('
   items.forEach(function(v){var btn=document.createElement('button');btn.className='opt'+(v===cur?' sel':'');
     btn.innerHTML='<span></span><svg><use href="#i-check"/></svg>';btn.firstChild.textContent=v;
     btn.addEventListener('click',function(){cb(v);closeOv()});b.appendChild(btn)});openOv('#ov-sheet')}
+function nkey(s){return String(s==null?'':s).replace(/\s+/g,' ').trim().toLowerCase()}
+function hasAr(s){return /[\u0600-\u06FF]/.test(String(s||''))}
+function nm(s){s=String(s==null?'':s);if(!s)return s;return (!hasAr(s)&&/[A-Za-z0-9]/.test(s))?ltr(s):s}
+function uniq(a){var o={},r=[];(a||[]).forEach(function(x){x=String(x==null?'':x).replace(/\s+/g,' ').trim();if(!x)return;var k=nkey(x);if(o[k])return;o[k]=1;r.push(x)});return r}
+var SUG={stage:['ابتدائي','إعدادي','ثانوي','تمهيدي'],grade:['الأول','الثاني','الثالث','الرابع','الخامس','السادس','KG1','KG2'],klass:['فصل أ','فصل ب','فصل ج','فصل د','a1','a2','6/1','6/2','2/3']};
+function sugFor(f){var a=(SUG[f]||[]).slice();
+  Object.keys(S.classes||{}).forEach(function(k){var r=S.classes[k];if(r&&r[f])a.push(r[f])});
+  if(f==='klass')Object.keys(S.classes||{}).forEach(function(k){if(S.classes[k])a.push(S.classes[k].name)});
+  return uniq(a)}
+function textInputRow(b,val,ph,sug,onApply,opts){
+  opts=opts||{};
+  var inp=document.createElement('input');inp.className='ts-in';inp.type='text';inp.value=val||'';
+  inp.setAttribute('placeholder',ph||'');inp.setAttribute('autocomplete','off');inp.setAttribute('spellcheck','false');
+  b.appendChild(inp);
+  if(sug&&sug.length){
+    var ch=document.createElement('div');ch.className='chips';
+    uniq(sug).forEach(function(v){var c=document.createElement('button');c.className='chip'+(nkey(v)===nkey(val)?' on':'');
+      c.textContent=v;
+      c.addEventListener('click',function(){inp.value=v;var a=ch.children;for(var i=0;i<a.length;i++)a[i].classList.toggle('on',a[i]===c);inp.focus();if(opts.onType)opts.onType(inp)});
+      ch.appendChild(c)});
+    b.appendChild(ch);
+  }
+  if(opts.note){var n=document.createElement('div');n.className='ts-lbl';n.style.fontWeight='600';n.textContent=opts.note;b.appendChild(n)}
+  var go=document.createElement('button');go.className='ts-go';go.textContent=opts.go||'حفظ';b.appendChild(go);
+  function apply(){var v=inp.value.replace(/\s+/g,' ').trim();if(!v){toast('اكتب الاسم الأول');inp.focus();return}onApply(v)}
+  go.addEventListener('click',apply);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();apply()}});
+  if(opts.onType)inp.addEventListener('input',function(){opts.onType(inp)});
+  if(opts.after)opts.after(inp,b);
+  setTimeout(function(){try{inp.focus()}catch(e){}},80);
+  return inp;
+}
+function pickText(title,cur,sug,cb,note){
+  $('#sheet-title').textContent=title;
+  var b=$('#sheet-body');b.innerHTML='';
+  textInputRow(b,cur,'اكتب الاسم زي ما مدرستك بتكتبه',sug,function(v){closeOv();cb(v)},{note:note,go:'حفظ'});
+  openOv('#ov-sheet');
+}
+function fixRec(rec){
+  if(!rec)return rec;
+  if(!Array.isArray(rec.students))rec.students=[];
+  if(!rec.terms||!rec.terms[1]||!rec.terms[2]){var t=rec.terms||{},o={};
+    [1,2].forEach(function(k){var b=t[k]||{};o[k]={start:b.start||'',end:b.end||'',att:b.att||{},tests:b.tests||[],wk:b.wk||{},
+      plan:{start:(b.plan||{}).start||'',end:(b.plan||{}).end||'',weeks:fixWeeks((b.plan||{}).weeks),asked:!!(b.plan||{}).asked,w1asked:!!(b.plan||{}).w1asked}}});
+    rec.terms=o}
+  return rec;
+}
+function switchClass(name){
+  name=String(name||'').replace(/\s+/g,' ').trim();if(!name)return;
+  var k=nkey(name);
+  if(k===S.cur){S.sel.klass=(S.classes[k]||{}).name||name;save();renderHome();closeOv();return}
+  var curRec=S.classes[S.cur],fresh=false;
+  if(curRec&&!nkey(curRec.name)){
+    delete S.classes[S.cur];curRec.name=name;S.classes[k]=curRec;S.cur=k;S.sel.klass=name;
+    save();renderHome();closeOv();toast('الفصل: '+name);return}
+  var rec=fixRec(S.classes[k]);
+  if(!rec){rec={name:name,stage:S.sel.stage||'ابتدائي',grade:S.sel.grade||'',count:'',students:[],terms:{1:bterm(),2:bterm()}};
+    S.classes[k]=rec;fresh=true}
+  S.cur=k;S.sel.klass=rec.name;
+  if(rec.stage)S.sel.stage=rec.stage;
+  if(rec.grade)S.sel.grade=rec.grade;
+  S.sel.count=rec.count||'';
+  save();renderHome();closeOv();
+  toast(fresh?('فصل جديد فاضي — '+rec.name):('الفصل: '+rec.name));
+}
+function renameClass(name){
+  name=String(name||'').replace(/\s+/g,' ').trim();if(!name)return;
+  var k=nkey(name),rec=S.classes[S.cur];if(!rec)return;
+  if(k!==S.cur&&S.classes[k]){toast('فيه فصل بالاسم ده بالفعل');return}
+  var old=rec.name;
+  delete S.classes[S.cur];rec.name=name;S.classes[k]=rec;S.cur=k;S.sel.klass=name;
+  save();renderHome();closeOv();toast('اسم الفصل اتغيّر من '+old+' لـ '+name);
+}
+function classSheet(){
+  var keys=Object.keys(S.classes||{}),cur=(S.classes[S.cur]||{}).name||S.sel.klass||'';
+  $('#sheet-title').textContent='الفصل';
+  var b=$('#sheet-body');b.innerHTML='';
+  keys=keys.filter(function(k){var r=S.classes[k];return r&&nkey(r.name)});
+  if(keys.length){
+    var lab=document.createElement('div');lab.className='ts-lbl';lab.textContent='فصولك — كل فصل بطلابه وغيابه ودرجاته';b.appendChild(lab);
+    keys.forEach(function(k){var rec=S.classes[k];if(!rec)return;
+      var btn=document.createElement('button');btn.className='opt'+(k===S.cur?' sel':'');
+      btn.innerHTML='<span></span><svg><use href="#i-check"/></svg>';
+      btn.firstChild.textContent=nm(rec.name);
+      var sm=document.createElement('small');sm.textContent=((rec.students||[]).length||0)+' طالب'+(rec.grade?' · '+rec.grade:'');btn.firstChild.appendChild(sm);
+      btn.addEventListener('click',function(){switchClass(rec.name)});b.appendChild(btn)});
+  }
+  var lab2=document.createElement('div');lab2.className='ts-lbl';lab2.textContent=keys.length?'فصل جديد أو اسم تاني':'اكتب اسم الفصل';
+  b.appendChild(lab2);
+  textInputRow(b,cur,'a1 أو 6/1 أو فصل أ',sugFor('klass'),function(v){switchClass(v)},{
+    go:'افتح الفصل',
+    note:'اكتب الاسم بالحروف أو الأرقام زي ما مدرستك بتكتبه. الاسم الجديد بيفتح فصل فاضي بطلابه ودرجاته لوحده، والفصول اللي فوق بتفضل زي ما هي.',
+    after:function(inp,box){
+      var alt=document.createElement('button');alt.className='ts-alt';alt.textContent='غيّر اسم الفصل الحالي للاسم ده';alt.style.display='none';
+      box.appendChild(alt);
+      function sync(){var v=inp.value.replace(/\s+/g,' ').trim();alt.style.display=(v&&nkey(v)!==S.cur)?'block':'none'}
+      inp.addEventListener('input',sync);sync();
+      alt.addEventListener('click',function(){renameClass(inp.value)});
+    }});
+  openOv('#ov-sheet');
+}
 function info(title,html,ok){$('#info-title').textContent=title;$('#info-body').innerHTML=html;
   if(ok){$('#info-ok').style.display='block';$('#info-ok').textContent=ok}else{$('#info-ok').style.display='none'}
   openOv('#ov-info')}
@@ -478,9 +622,9 @@ function renderHome(){
   $('#h-subject').textContent=(t.subject?t.subject+' Teacher':'English Teacher');
   $('#h-opens').textContent=S.opens;
   $('#h-chip').textContent=t.school||'بيانات المعلم';
-  $('#v-stage').textContent=S.sel.stage||'ابتدائي';
-  $('#v-grade').textContent=S.sel.grade||'اختر الصف';$('#v-grade').classList.toggle('empty',!S.sel.grade);
-  $('#v-klass').textContent=S.sel.klass||'اختر الفصل';$('#v-klass').classList.toggle('empty',!S.sel.klass);
+  $('#v-stage').textContent=nm(S.sel.stage||'ابتدائي');
+  $('#v-grade').textContent=S.sel.grade?nm(S.sel.grade):'اختر الصف';$('#v-grade').classList.toggle('empty',!S.sel.grade);
+  $('#v-klass').textContent=S.sel.klass?nm(S.sel.klass):'اختر الفصل';$('#v-klass').classList.toggle('empty',!S.sel.klass);
   $('#v-count').value=S.sel.count||'';
   $('#v-students').textContent=cnt()?cnt()+' طالب':'القائمة';
   var c=dayCounts(today());
@@ -537,8 +681,15 @@ $('#term-seg').addEventListener('click',function(e){
   S.term=+b.dataset.term;save();renderHome();toast(termName());
 });
 document.querySelectorAll('[data-field]').forEach(function(el){el.addEventListener('click',function(){
-  var f=el.dataset.field;sheet(TITLE[f],OPT[f],S.sel[f],function(v){S.sel[f]=v;save();renderHome()})})});
-$('#v-count').addEventListener('input',function(){S.sel.count=this.value.replace(/[^0-9]/g,'');save()});
+  var f=el.dataset.field;
+  if(f==='klass'){classSheet();return}
+  pickText(TITLE[f],S.sel[f]||'',sugFor(f),function(v){
+    S.sel[f]=v;
+    if(S.classes&&S.classes[S.cur]&&(f==='stage'||f==='grade'))S.classes[S.cur][f]=v;
+    save();renderHome();toast((f==='stage'?'المرحلة: ':'الصف: ')+v);
+  },f==='stage'?'المرحلة زي ما مدرستك بتسميها — ابتدائي، إعدادي، أو أي اسم تاني.':'الصف زي ما مدرستك بتسميه — الأول، السادس، أو KG1 مثلاً.');})});
+$('#v-count').addEventListener('input',function(){S.sel.count=this.value.replace(/[^0-9]/g,'');
+  if(S.classes&&S.classes[S.cur])S.classes[S.cur].count=S.sel.count;save()});
 function renderStudents(){
   $('#st-count').textContent=cnt();
   var box=$('#st-list');box.innerHTML='';
@@ -1012,7 +1163,7 @@ function gradeOf(pct){if(pct===null)return '—';if(pct>=90)return 'ممتاز';
 function metaHTML(){
   var t=S.teacher;
   return '<div class="pmeta"><span>المدرسة: '+esc(t.school||'—')+'</span><span>الإدارة: '+esc(t.admin||'—')+'</span><span>المحافظة: '+esc(t.gov||'—')+'</span>'+
-    '<span>النادي: '+esc(clubNow().shape?clubNow().ar:'—')+'</span><span>الصف: '+esc(S.sel.grade||t.grade||'—')+'</span><span>الفصل: '+esc(S.sel.klass||'—')+'</span><span>'+esc(termName())+'</span><span>السنة: '+esc(t.year||'—')+'</span></div>';
+    '<span>النادي: '+esc(clubNow().shape?clubNow().ar:'—')+'</span><span>الصف: '+nm(esc(S.sel.grade||t.grade||'—'))+'</span><span>الفصل: '+nm(esc(S.sel.klass||'—'))+'</span><span>'+esc(termName())+'</span><span>السنة: '+esc(t.year||'—')+'</span></div>';
 }
 function avgTable(){
   var t=T(),h='<table class="tb"><thead><tr><th>م</th><th>الاسم</th><th>حاضر</th><th>غائب</th><th>تقييم</th><th>واجب</th>';
@@ -1098,9 +1249,12 @@ function printHTML(mode){
     '<div class="psig"><span>توقيع المعلم: ....................</span><span>مدير المدرسة: ....................</span><span>التاريخ: '+fdate(today())+'</span></div>'+
     '<div class="pfoot">Mr Nader Ibrahim · 01221964504</div>';
 }
+function safeName(s){return String(s||'').replace(/[\\/:*?"<>|]+/g,'-').replace(/\s+/g,' ').trim()}
 function doPrint(mode){
   $('#print').innerHTML=printHTML(mode);
-  setTimeout(function(){window.print()},80);
+  var old=document.title,cl=safeName(S.sel.klass);
+  try{document.title='Grades'+(cl?' - '+cl:'')+' - '+termName()}catch(e){}
+  setTimeout(function(){window.print();setTimeout(function(){try{document.title=old}catch(e){}},1500)},80);
 }
 function renderReport(){
   $('#rp-term').textContent=termName();
@@ -1109,7 +1263,7 @@ function renderReport(){
   var box=$('#rep-body');
   if(!S.students.length){box.innerHTML='<div class="hint">ضيف الطلاب الأول من «الطلاب».</div>';return}
   if(repMode==='months'){box.innerHTML=monthTable();return}
-  box.innerHTML=(repMode==='official'?'<div class="hint">'+esc(S.teacher.school||'')+' · '+esc(S.sel.grade||'')+' · '+esc(S.sel.klass||'')+' · '+esc(termName())+'</div>':'')+avgTable();
+  box.innerHTML=(repMode==='official'?'<div class="hint">'+esc(S.teacher.school||'')+' · '+nm(esc(S.sel.grade||''))+' · '+nm(nm(esc(S.sel.klass||'')))+' · '+esc(termName())+'</div>':'')+avgTable();
 }
 $('#rep-seg').addEventListener('click',function(e){var b=e.target.closest('button[data-rep]');if(!b)return;repMode=b.dataset.rep;renderReport()});
 $('#btn-print').addEventListener('click',function(){doPrint(repMode==='official'?'official':(repMode==='months'?'months':'avg'))});
@@ -1239,7 +1393,7 @@ function download(name,blob){
 function exportXlsx(){
   try{
     var d=exportXlsxData();
-    download('grades-term'+S.term+'-'+today()+'.xlsx',new Blob([d],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    download('grades-'+safeName(S.sel.klass||'class')+'-term'+S.term+'-'+today()+'.xlsx',new Blob([d],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
     toast('تم تنزيل ملف Excel');
   }catch(e){info('التصدير مش ناجح','حصلت مشكلة وأنا بجهّز ملف Excel: '+esc(e.message||'خطأ غير معروف'))}
 }
