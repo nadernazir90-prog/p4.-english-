@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ee5b8d">
+<title>Grades — Mr Nader Ibrahim</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#e9f4fd;--bg2:#eef8ff;--card:#fff;--line:#d9e9f7;--ink:#232744;--muted:#7e8ba5;--pink:#ee5b8d;--pink2:#e0558a;--pinksoft:#fde3ec;--navy:#242845;--shadow:0 6px 18px rgba(35,60,100,.08)}
+body.dark{--bg:#141a2b;--bg2:#111627;--card:#1e253a;--line:#2d3652;--ink:#eef1f8;--muted:#9aa6bf;--pinksoft:#3a2130;--navy:#0e1322;--shadow:0 6px 18px rgba(0,0,0,.4)}
+html,body{margin:0;padding:0}
+body{font-family:'Noto Sans Arabic','Noto Kufi Arabic','Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);min-height:100vh}
+.screen{display:none;flex-direction:column;min-height:100vh;padding:14px 14px 0}
+.screen.on{display:flex}
+.brand{background:var(--navy);border-radius:999px;padding:9px 30px;margin:8px auto 14px;box-shadow:0 8px 20px rgba(28,34,64,.28)}
+.brand span{font-size:33px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,#f6a85c,#f4d67f,#86cdf9);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2.title{text-align:center;color:var(--pink);font-size:24px;font-weight:800;margin:4px 0 6px}
+.field label{display:block;font-size:15px;font-weight:800;margin:14px 6px 8px;color:var(--ink)}
+.field input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:15px 16px;font-size:16px;font-family:inherit;color:var(--ink);box-shadow:var(--shadow);outline:none}
+.field input::placeholder{color:#b6c2d4;font-weight:600}
+.field.hl input{border-color:#e9a9c7;box-shadow:0 0 0 3px #f9e3ee}
+.cta{position:sticky;bottom:0;margin-top:auto;padding:14px 0 18px;background:linear-gradient(180deg,rgba(233,244,253,0),var(--bg) 45%)}
+body.dark .cta{background:linear-gradient(180deg,rgba(20,26,43,0),var(--bg) 45%)}
+.cta button{width:100%;border:0;border-radius:18px;padding:17px;font-family:inherit;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f280ab,#e0558a);box-shadow:0 8px 20px rgba(224,85,138,.35)}
+.topbar{background:linear-gradient(135deg,#2c3157,#1d2140);border-radius:24px;padding:13px;display:flex;align-items:center;gap:11px;box-shadow:0 10px 24px rgba(28,34,64,.25)}
+.mono{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #f0b6cd;display:grid;place-items:center;text-align:center;font-size:9.5px;line-height:1.1;font-weight:700;color:#232744;flex:0 0 auto}
+.mono b{font-size:12px;display:block}
+.who{flex:1 1 auto;min-width:0}
+.who .nm{color:#fff;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .sb{color:#c9cfe6;font-size:12.5px;font-weight:700;margin-top:3px;display:flex;align-items:center;gap:6px}
+.fb{width:22px;height:22px;border-radius:50%;background:#3b6bd6;display:grid;place-items:center;border:0;padding:0}
+.fb svg{width:12px;height:12px;fill:#fff}
+.burger{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;display:grid;place-items:center;flex:0 0 auto}
+.burger svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.opens{text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;margin:14px 0 10px}
+.opens b{color:var(--pink)}
+.chipwrap{text-align:center;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--pink);box-shadow:var(--shadow);max-width:100%}
+.chip span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.chip svg{width:15px;height:15px;stroke:var(--pink);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cards{display:flex;flex-direction:column;gap:10px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;align-items:center;gap:10px;box-shadow:var(--shadow);text-align:right;font-family:inherit;width:100%;cursor:pointer;transition:transform .08s}
+.card:active{transform:scale(.985)}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--pinksoft);display:grid;place-items:center;flex:0 0 auto}
+.ic svg{width:22px;height:22px;stroke:var(--pink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.txt{flex:1 1 auto;min-width:0}
+.t{font-size:13px;color:var(--muted);font-weight:700}
+.v{font-size:16px;font-weight:800;color:var(--ink);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v.empty{color:var(--pink);font-size:15px}
+.card input.cnt{width:100%;border:1px solid var(--line);border-radius:12px;background:transparent;padding:6px 10px;font-family:inherit;font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;outline:none;text-align:center}
+.tag{font-size:10.5px;font-weight:800;color:#fff;background:var(--pink);border-radius:999px;padding:3px 8px;flex:0 0 auto}
+.foot{text-align:center;color:var(--muted);font-size:12px;line-height:2;padding:18px 6px 24px;margin-top:auto}
+.foot b{color:var(--ink);font-size:13px}
+.ov{position:fixed;inset:0;background:rgba(22,28,48,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+.ov.on{display:flex}
+.modal{background:var(--card);border-radius:24px;padding:16px;width:100%;max-width:360px;box-shadow:0 20px 40px rgba(0,0,0,.25);max-height:82vh;overflow:auto}
+.modal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.modal .mh h3{margin:0;font-size:19px;font-weight:800;color:var(--ink)}
+.xbtn{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:transparent;display:grid;place-items:center}
+.xbtn svg{width:15px;height:15px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round}
+.mrow{display:flex;align-items:center;gap:10px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px;font-family:inherit;font-size:15.5px;font-weight:800;color:var(--ink);text-align:right}
+.mrow .ic{width:34px;height:34px;border-radius:11px;background:transparent}
+.mrow .ic svg{width:20px;height:20px;stroke:var(--pink);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mrow .sp{flex:1}
+.sw{width:48px;height:27px;border-radius:999px;background:#c9d6e6;position:relative;transition:.2s;flex:0 0 auto}
+.sw::after{content:'';position:absolute;top:3px;right:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}
+body.dark .sw{background:var(--pink)}
+body.dark .sw::after{right:24px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);text-align:right}
+.opt svg{width:16px;height:16px;stroke:var(--pink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.opt.sel{border-color:#efb6cd;background:var(--pinksoft)}
+.opt.sel svg{opacity:1}
+.note{font-size:14.5px;line-height:2;color:var(--ink);font-weight:600;margin:0}
+.note b{color:var(--pink)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--navy);color:#fff;font-size:14px;font-weight:700;padding:11px 18px;border-radius:999px;opacity:0;transition:.22s;z-index:60;pointer-events:none;max-width:86vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M3 9l9-4 9 4-9 4-9-4Z"/><path d="M7 11v5c0 1.6 10 1.6 10 0v-5"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4z"/><path d="M13 4h7v7h-7z"/><path d="M4 13h7v7H4z"/><path d="M13 13h7v7h-7z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4z"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><path d="M9 4h6v3H9z"/><path d="M7 5H5v15h14V5h-2"/><path d="M9 11h6M9 15h4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20c0-3.2 2.9-5 6.5-5s6.5 1.8 6.5 5"/><path d="M17 8.2a3 3 0 1 1 0 5.6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14a8 8 0 0 1-10-10 8 8 0 1 0 10 10Z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .9-1 1.6"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 9-9-3-3-9 9-1 4Z"/><path d="M14 6l3 3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4 10-10"/></symbol>
+</defs></svg>
+
+<!-- ===== 1. شاشة بيانات المعلم ===== -->
+<section id="setup" class="screen">
+  <div class="brand"><span>Grades</span></div>
+  <h2 class="title">بيانات المعلم</h2>
+  <div class="field hl"><label>اسم المعلم</label><input id="f-name" placeholder="مثال: نادر إبراهيم"></div>
+  <div class="field"><label>المادة</label><input id="f-subject" placeholder="مثال: English"></div>
+  <div class="field"><label>اسم المدرسة</label><input id="f-school" placeholder="مثال: مدرسة النور الابتدائية"></div>
+  <div class="field"><label>المحافظة</label><input id="f-gov" placeholder="مثال: القاهرة"></div>
+  <div class="field"><label>الإدارة</label><input id="f-admin" placeholder="مثال: إدارة شرق القاهرة"></div>
+  <div class="field"><label>الصف الدراسي</label><input id="f-grade" placeholder="مثال: الأول أو الثاني"></div>
+  <div class="field"><label>السنة الدراسية</label><input id="f-year" dir="ltr" style="text-align:right" placeholder="2026 / 2027"></div>
+  <div class="cta"><button id="btn-save">حفظ وابدأ</button></div>
+</section>
+
+<!-- ===== 2. الشاشة الرئيسية ===== -->
+<section id="home" class="screen">
+  <div class="topbar">
+    <div class="mono">Mr<b>Nader</b></div>
+    <div class="who">
+      <div class="nm" id="h-name">Mr Nader Ibrahim</div>
+      <div class="sb"><span id="h-subject">English Teacher</span><button class="fb" id="btn-fb" aria-label="فيسبوك"><svg viewBox="0 0 24 24"><path d="M14.5 8.5h2.2V5.6h-2.4c-2.6 0-4 1.6-4 4v1.6H8v3h2.3V21h3.2v-6.8h2.4l.4-3h-2.8V9.6c0-.7.3-1.1 1-1.1Z"/></svg></button></div>
+    </div>
+    <button class="burger" id="btn-menu" aria-label="القائمة"><svg><use href="#i-menu"/></svg></button>
+  </div>
+  <div class="brand"><span>Grades</span></div>
+  <div class="opens">عدد مرات فتح التطبيق: <b id="h-opens">0</b></div>
+  <div class="chipwrap"><button class="chip" id="btn-edit"><svg><use href="#i-pen"/></svg><span id="h-chip">بيانات المعلم</span></button></div>
+  <div class="cards">
+    <button class="card" data-field="stage"><div class="ic"><svg><use href="#i-layers"/></svg></div><div class="txt"><div class="t">اختر المرحلة</div><div class="v" id="v-stage">ابتدائي</div></div></button>
+    <div class="row2">
+      <button class="card" data-field="klass"><div class="ic"><svg><use href="#i-grid"/></svg></div><div class="txt"><div class="t">الفصل</div><div class="v empty" id="v-klass">اختر الفصل</div></div></button>
+      <button class="card" data-field="grade"><div class="ic"><svg><use href="#i-cap"/></svg></div><div class="txt"><div class="t">الصف</div><div class="v empty" id="v-grade">اختر الصف</div></div></button>
+    </div>
+    <div class="row2">
+      <div class="card" style="cursor:default"><div class="ic"><svg><use href="#i-users"/></svg></div><div class="txt"><div class="t">عدد الطلاب</div><input class="cnt" id="v-count" inputmode="numeric" placeholder="—"></div></div>
+      <button class="card" data-field="week"><div class="ic"><svg><use href="#i-cal"/></svg></div><div class="txt"><div class="t">الأسبوع</div><div class="v empty" id="v-week">اختر الأسبوع</div></div></button>
+    </div>
+    <div class="row2">
+      <button class="card" data-soon="1"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="txt"><div class="t">اختبارات الشهر</div><div class="v">الأول والثاني</div></div></button>
+      <button class="card" data-soon="1"><div class="ic"><svg><use href="#i-doc"/></svg></div><div class="txt"><div class="t">كشف المتوسط</div><div class="v">الورقة الرسمية</div></div></button>
+    </div>
+    <button class="card" data-soon="1"><div class="ic"><svg><use href="#i-check"/></svg></div><div class="txt"><div class="t">الغياب والدرجات</div><div class="v">تصدير PDF و Excel</div></div><div class="tag">الخطوة الثانية</div></button>
+  </div>
+  <div class="foot"><b>Mr Nader Ibrahim</b><br>مدرس اللغة الإنجليزية · 01221964504<br>البيانات محفوظة على الموبايل — يعمل بدون إنترنت</div>
+</section>
+
+<!-- ===== القائمة ===== -->
+<div class="ov" id="ov-menu">
+  <div class="modal">
+    <div class="mh"><h3>القائمة</h3><button class="xbtn" data-close><svg><use href="#i-x"/></svg></button></div>
+    <button class="mrow" id="btn-dark"><div class="ic"><svg><use href="#i-moon"/></svg></div><div class="sp">الوضع الليلي</div><div class="sw"></div></button>
+    <button class="mrow" id="btn-help"><div class="ic"><svg><use href="#i-help"/></svg></div><div class="sp">كيفية الاستخدام</div></button>
+    <button class="mrow" id="btn-backup"><div class="ic"><svg><use href="#i-down"/></svg></div><div class="sp">نسخة احتياطية</div></button>
+    <button class="mrow" id="btn-share"><div class="ic"><svg><use href="#i-share"/></svg></div><div class="sp">شارك التطبيق</div></button>
+  </div>
+</div>
+
+<!-- ===== شبكة الاختيارات ===== -->
+<div class="ov" id="ov-sheet">
+  <div class="modal">
+    <div class="mh"><h3 id="sheet-title">اختر</h3><button class="xbtn" data-close><svg><use href="#i-x"/></svg></button></div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<!-- ===== نوافذ المعلومات ===== -->
+<div class="ov" id="ov-info">
+  <div class="modal">
+    <div class="mh"><h3 id="info-title">معلومات</h3><button class="xbtn" data-close><svg><use href="#i-x"/></svg></button></div>
+    <p class="note" id="info-body"></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var KEY='nader_grades_v1';
+var DEF={teacher:{name:'',subject:'English',school:'',gov:'',admin:'',grade:'',year:'2026 / 2027'},sel:{stage:'ابتدائي',klass:'',grade:'',count:'',week:''},opens:0,dark:false};
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(!r)return clone(DEF);var d=clone(DEF);d.teacher=Object.assign(d.teacher,r.teacher||{});d.sel=Object.assign(d.sel,r.sel||{});d.opens=r.opens||0;d.dark=!!r.dark;return d}catch(e){return clone(DEF)}}
+var S=load();
+var DEMO=new URLSearchParams(location.search).get('demo');
+if(new URLSearchParams(location.search).get('dark'))S.dark=true;
+if(DEMO){S.teacher={name:'Mr Nader Ibrahim',subject:'English',school:'مدرسة النور الابتدائية',gov:'القاهرة',admin:'إدارة شرق القاهرة',grade:'الثالث',year:'2026 / 2027'};S.sel={stage:'ابتدائي',klass:'فصل أ',grade:'الثالث',count:'32',week:'الأسبوع الثالث'};S.opens=27}
+function save(){if(DEMO)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var WEEKS=['الأسبوع الأول','الأسبوع الثاني','الأسبوع الثالث','الأسبوع الرابع','الأسبوع الخامس','الأسبوع السادس','الأسبوع السابع','الأسبوع الثامن','الأسبوع التاسع','الأسبوع العاشر','الأسبوع الحادي عشر','الأسبوع الثاني عشر'];
+var OPT={stage:['ابتدائي','إعدادي','ثانوي'],grade:['الأول','الثاني','الثالث','الرابع','الخامس','السادس'],klass:['فصل أ','فصل ب','فصل ج','فصل د'],week:WEEKS};
+var TITLE={stage:'اختر المرحلة',grade:'اختر الصف',klass:'اختر الفصل',week:'اختر الأسبوع'};
+function $(s){return document.querySelector(s)}
+function show(id){var all=document.querySelectorAll('.screen');for(var i=0;i<all.length;i++)all[i].classList.toggle('on',all[i].id===id);window.scrollTo(0,0)}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function openOv(id){$(id).classList.add('on')}
+function closeOv(){var o=document.querySelectorAll('.ov');for(var i=0;i<o.length;i++)o[i].classList.remove('on')}
+document.addEventListener('click',function(e){if(e.target.closest('[data-close]'))closeOv();if(e.target.classList.contains('ov'))closeOv()});
+function fillSetup(){var t=S.teacher;$('#f-name').value=t.name||'';$('#f-subject').value=t.subject||'';$('#f-school').value=t.school||'';$('#f-gov').value=t.gov||'';$('#f-admin').value=t.admin||'';$('#f-grade').value=t.grade||'';$('#f-year').value=t.year||''}
+function renderHome(){var t=S.teacher;
+  $('#h-name').textContent=t.name||'Mr Nader Ibrahim';
+  $('#h-subject').textContent=(t.subject?t.subject+' Teacher':'English Teacher');
+  $('#h-opens').textContent=S.opens;
+  $('#h-chip').textContent=t.school||'بيانات المعلم';
+  var s=S.sel;
+  $('#v-stage').textContent=s.stage||'ابتدائي';
+  $('#v-grade').textContent=s.grade||'اختر الصف';$('#v-grade').classList.toggle('empty',!s.grade);
+  $('#v-klass').textContent=s.klass||'اختر الفصل';$('#v-klass').classList.toggle('empty',!s.klass);
+  $('#v-week').textContent=s.week||'اختر الأسبوع';$('#v-week').classList.toggle('empty',!s.week);
+  $('#v-count').value=s.count||'';
+  document.body.classList.toggle('dark',!!S.dark);
+}
+function boot(){fillSetup();renderHome();
+  if(!S.teacher.name){show('setup')}
+  else{S.opens++;save();show('home')}
+  if(DEMO==='home')show('home');
+  if(DEMO==='menu'){show('home');openOv('#ov-menu')}
+}
+$('#btn-save').addEventListener('click',function(){
+  var name=$('#f-name').value.trim();
+  if(!name){toast('اكتب اسم المعلم الأول');$('#f-name').focus();return}
+  S.teacher={name:name,subject:$('#f-subject').value.trim(),school:$('#f-school').value.trim(),gov:$('#f-gov').value.trim(),admin:$('#f-admin').value.trim(),grade:$('#f-grade').value.trim(),year:$('#f-year').value.trim()};
+  S.opens++;save();renderHome();show('home');toast('تم الحفظ — أهلاً ' + name);
+});
+$('#btn-edit').addEventListener('click',function(){fillSetup();show('setup')});
+$('#btn-menu').addEventListener('click',function(){openOv('#ov-menu')});
+$('#btn-dark').addEventListener('click',function(){S.dark=!S.dark;save();document.body.classList.toggle('dark',S.dark)});
+$('#btn-help').addEventListener('click',function(){closeOv();info('كيفية الاستخدام','<b>1)</b> اكتب بيانات المعلم واضغط «حفظ وابدأ».<br><b>2)</b> من الشاشة الرئيسية اختار الصف والفصل وعدد الطلاب والأسبوع.<br><b>3)</b> كل حاجة بتتحفظ على الموبايل لوحدها، وتقدر تعمل نسخة احتياطية من القائمة.<br><br>الغياب والدرجات وتصدير PDF و Excel هيتضافوا في الخطوة الجاية بعد ما توافق على الشكل.')});
+$('#btn-fb').addEventListener('click',function(){info('فيسبوك','لينك صفحة الفيسبوك لسه مش متحدد.<br>ابعتلي لينك الصفحة وأنا أحطه هنا على طول.')});
+$('#btn-backup').addEventListener('click',function(){try{var b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='grades-backup.json';document.body.appendChild(a);a.click();a.remove();toast('تم تنزيل النسخة الاحتياطية')}catch(e){toast('مش عارف أنزّل الملف هنا')}});
+$('#btn-share').addEventListener('click',function(){var txt='Grades — Mr Nader Ibrahim · مدرس اللغة الإنجليزية';if(navigator.share){navigator.share({title:'Grades',text:txt}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(txt).then(function(){toast('تم نسخ اسم التطبيق')},function(){toast(txt)})}else{toast(txt)}});
+document.querySelectorAll('[data-field]').forEach(function(el){el.addEventListener('click',function(){var f=el.dataset.field;sheet(TITLE[f],OPT[f],S.sel[f],function(v){S.sel[f]=v;save();renderHome()})})});
+document.querySelectorAll('[data-soon]').forEach(function(el){el.addEventListener('click',function(){info('الخطوة الثانية','الشكل ده جاهز تشوفه وتوافق عليه.<br><br>الغياب والدرجات وتصدير PDF و Excel هيتعملوا بعد كده على نفس الشكل ده.')})});
+$('#v-count').addEventListener('input',function(){S.sel.count=this.value.replace(/[^0-9]/g,'');save()});
+function sheet(title,items,cur,cb){$('#sheet-title').textContent=title;var b=$('#sheet-body');b.innerHTML='';items.forEach(function(v){var btn=document.createElement('button');btn.className='opt'+(v===cur?' sel':'');btn.innerHTML='<span>'+v+'</span><svg><use href="#i-check"/></svg>';btn.addEventListener('click',function(){cb(v);closeOv()});b.appendChild(btn)});openOv('#ov-sheet')}
+function info(title,html){$('#info-title').textContent=title;$('#info-body').innerHTML=html;openOv('#ov-info')}
+boot();
+</script>
+</body>
+</html>
