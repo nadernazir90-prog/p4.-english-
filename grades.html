@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src https://generativelanguage.googleapis.com; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ee5b8d">
 <title>مساعد المعلم الذكي — Mr Nader Ibrahim</title>
@@ -296,6 +296,7 @@ body.contrast .hint,body.contrast .note,body.contrast .pcnt,body.contrast .opens
   <div class="opens">عدد مرات فتح التطبيق: <b id="h-opens">0</b></div>
   <div class="chipwrap"><button class="chip" id="btn-edit"><svg><use href="#i-pen"/></svg><span id="h-chip">بيانات المعلم</span></button></div>
   <div class="chipwrap" id="club-wrap" style="margin-bottom:8px"></div>
+  <div class="chipwrap" style="margin-bottom:8px"><button class="chip" id="ai-chip" data-go="ai" style="background:var(--pinksoft);color:var(--pink)">أوفلاين — مفيش نت</button></div>
   <div class="seg" id="term-seg"><button data-term="1">الترم الأول</button><button data-term="2">الترم الثاني</button></div>
   <div class="datecard"><div class="ic"><svg><use href="#i-cal"/></svg></div><div><div class="d1" id="h-today">—</div><div class="d2" id="h-week">—</div></div></div>
   <div id="h-rem"></div>
@@ -647,6 +648,34 @@ body.contrast .hint,body.contrast .note,body.contrast .pcnt,body.contrast .opens
     <button class="wbbtn" id="as-share">شارك</button>
   </div>
 </section>
+
+<section id="ai" class="screen">
+  <div id="ai-tool" data-tool="prep" style="display:none"></div>
+  <div class="subhead"><button class="back" data-go="home"><svg><use href="#i-back"/></svg></button><h2>الوضع والذكاء الاصطناعي</h2><span class="tag" id="ai-tag">اختياري</span></div>
+  <div class="seg" id="ai-mode" style="margin:8px 0"><button data-m="off" class="on">أوفلاين</button><button data-m="online">أونلاين</button></div>
+  <div id="ai-offline">
+    <div class="hint">الوضع الأوفلاين هو الأساسي: التطبيق بيعمل كل حاجة على الموبايل، ومش بيبعت أي طلب نت خالص — حتى لو فيه مفتاح محفوظ.</div>
+    <div class="hint">في الوضع ده كل حاجة شغالة: الطلاب، الغياب، الدرجات، المنهج، الكروت، الامتحانات، الشهادات، الألعاب، الطباعة — كله من غير نت.</div>
+  </div>
+  <div id="ai-online" style="display:none">
+    <div class="hint">في الوضع الأونلاين التطبيق بيبعت كلمات الوحدة والجمل لخدمة Google Gemini ويرجّع التحضير أو ورقة العمل. المفتاح بتاعك، وبيتبعتش لأي مكان تاني.</div>
+    <div class="ts-lbl" style="font-weight:700">مفتاح Gemini</div>
+    <input class="ts-in" id="ai-key" type="password" dir="ltr" style="text-align:left" placeholder="AIza..." autocomplete="off">
+    <div class="hint" id="ai-keystate">مفيش مفتاح محفوظ</div>
+    <div style="display:flex;gap:8px;margin:4px 0 10px"><button class="wbbtn" id="ai-clearkey">امسح المفتاح</button></div>
+    <div class="hint">هات المفتاح من Google AI Studio (aistudio.google.com) ← Sign in بجوجل ← «Get API key» ← «Create API key» ← انسخه والصقه هنا. بيتحفظ على الموبايل بس، ومش بيتبعت لحد.</div>
+    <div class="ts-lbl" style="font-weight:700">توليد إيه؟</div>
+    <div class="seg" id="ai-tools" style="margin-bottom:8px"><button data-t="prep" class="on">تحضير</button><button data-t="work">ورقة عمل</button><button data-t="explain">شرح</button><button data-t="deck">عرض</button></div>
+    <select class="ts-in" id="ai-unit" style="margin-bottom:8px"></select>
+    <div style="display:flex;gap:8px;margin-bottom:10px">
+      <button class="wbbtn go" id="ai-go" data-tool="prep">ولّد</button>
+      <button class="wbbtn" id="ai-print">اطبع</button>
+      <button class="wbbtn" id="ai-copy">انسخ</button>
+    </div>
+    <div class="hint" id="ai-status" style="display:none;font-weight:700"></div>
+    <textarea class="ts-in" id="ai-out" style="min-height:190px" placeholder="النتيجة هتظهر هنا — وتقدر تعدّلها قبل الطباعة"></textarea>
+  </div>
+</section>
 <section id="export" class="screen">
   <div class="subhead"><button class="back" data-home><svg><use href="#i-back"/></svg></button><h2>تصدير</h2><span class="tag" id="ex-term">الترم الأول</span></div>
   <div class="hint">الـ PDF بيتعمل من طباعة الموبايل (حفظ كـ PDF)، وملف Excel بيتنزّل على الموبايل ويشتغل بدون إنترنت. التاريخ في الملفين ميلادي يوم/شهر/سنة.</div>
@@ -701,6 +730,7 @@ body.contrast .hint,body.contrast .note,body.contrast .pcnt,body.contrast .opens
     <button class="mrow" id="btn-game"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="sp">ألعاب الوحدة</div></button>
     <button class="mrow" id="btn-book"><div class="ic"><svg><use href="#i-doc"/></svg></div><div class="sp">صور صفحات الكتاب ← PDF</div></button>
     <button class="mrow" id="btn-ask"><div class="ic"><svg><use href="#i-msg"/></svg></div><div class="sp">اطلب من المساعد</div><span class="tag" style="background:var(--pinksoft);color:var(--pink)">4 أدوات</span></button>
+    <button class="mrow" id="btn-ai"><div class="ic"><svg><use href="#i-pal"/></svg></div><div class="sp">الوضع والذكاء الاصطناعي</div><span class="tag" style="background:var(--pinksoft);color:var(--pink)">أوفلاين</span></button>
     <button class="mrow" id="btn-help"><div class="ic"><svg><use href="#i-help"/></svg></div><div class="sp">كيفية الاستخدام</div></button>
     <button class="mrow" id="btn-backup"><div class="ic"><svg><use href="#i-down"/></svg></div><div class="sp">نسخة احتياطية</div></button>
     <button class="mrow" id="btn-restore"><div class="ic"><svg><use href="#i-share"/></svg></div><div class="sp">استرجاع نسخة</div></button>
@@ -5034,6 +5064,186 @@ openScreen=function(id){
   on('btn-book',function(){closeOv();openScreen('book')});
   on('btn-ask',function(){closeOv();openScreen('ask')});
 })();
+
+</script>
+<script>
+/* ================= الوضع: أوفلاين / أونلاين + توليد بالذكاء الاصطناعي (مفتاح المستخدم) ================= */
+var AI_EP='https://generativelanguage.googleapis.com';
+function aiInit(){
+  S.ai=S.ai||{};
+  if(!S.ai.mode)S.ai.mode='off';
+  if(S.ai.key==null)S.ai.key='';
+  if(!S.ai.model)S.ai.model='gemini-2.0-flash';
+  return S.ai;
+}
+function aiOn(){aiInit();return S.ai.mode==='online'&&!!S.ai.key}
+function aiMask(k){if(!k)return '';return k.slice(0,4)+'••••••••'+k.slice(-4)}
+var AI_TOOLS={prep:'تحضير حصة',work:'ورقة عمل بالإجابات',explain:'شرح الدرس',deck:'عرض مراجعة'};
+function aiUnitIdx(){var cu=cuLoad();var v=+(document.getElementById('ai-unit')||{}).value||0;return Math.min(Math.max(v,0),Math.max(cu.units.length-1,0))}
+function aiPrompt(tool){
+  var cu=cuLoad(),t=S.teacher||{};
+  var u=cu.units[aiUnitIdx()]||{t:'',words:[],sents:[]};
+  var L=[];
+  L.push('أنت مساعد معلم مصري. اكتب بالعربي الفصيح السهل، وكل الإنجليزي زي ما هو من المنهج.');
+  L.push('المعلم: '+(t.name||'')+' — '+(t.subject||'English')+' — الصف '+(S.sel.grade||'')+' — '+(S.classes[S.cur]||{}).name||'');
+  L.push('الوحدة: '+u.t);
+  if(u.words.length)L.push('كلمات الوحدة (استخدمها هي بس): '+u.words.map(function(w){return w[0]+' = '+w[1]}).join(' · '));
+  if(u.sents.length)L.push('جمل من الوحدة: '+u.sents.map(function(s){return s[0]}).join(' | '));
+  L.push('المطلوب: ');
+  if(tool==='prep')L.push('دفتر تحضير كامل للحصة: الأهداف السلوكية، الوسائل، خطوات الحصة بالدقايق، النشاط، الواجب، التقييم. جاهز للطباعة ومن غير حشو.');
+  else if(tool==='work')L.push('ورقة عمل أو امتحان: اختيار من متعدد، توصيل، إكمال فراغ، ترتيب جمل، إملاء. مع نموذج إجابة في الآخر. استخدم كلمات الوحدة وجملها بس.');
+  else if(tool==='explain')L.push('شرح مبسط للوحدة للطلاب: فكرة كل مجموعة كلمات، قاعدة لغوية لو موجودة، وأمثلة من جمل الوحدة.');
+  else L.push('عرض مراجعة: شرائح قصيرة، كل شريحة عنوان وسطور قليلة، تبدئ بغلاف وتنتهي بأسئلة مراجعة.');
+  L.push('لو حاجة مش موجودة في الكلمات والجمل اللي فوق، متألقهاش — قول إنها مش في المنهج.');
+  return L.join('\n');
+}
+function aiStatus(msg,err){
+  var s=document.getElementById('ai-status');if(!s)return;
+  s.style.display=msg?'block':'none';s.textContent=msg||'';
+  s.style.color=err?'#d64545':'var(--pink)';
+}
+function aiCall(prompt){
+  aiInit();
+  var url=AI_EP+'/v1beta/models/'+encodeURIComponent(S.ai.model)+':generateContent?key='+encodeURIComponent(S.ai.key);
+  var body={contents:[{parts:[{text:prompt}]}],generationConfig:{temperature:0.45,maxOutputTokens:4096}};
+  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){
+    return r.text().then(function(txt){
+      var j=null;try{j=JSON.parse(txt)}catch(e){}
+      if(!r.ok){
+        var m=(j&&j.error&&j.error.message)||('HTTP '+r.status);
+        var err=new Error(m);err.status=r.status;throw err;
+      }
+      if(!j)throw new Error('رد غير مفهوم من الخدمة');
+      var cands=j.candidates||[];
+      if(!cands.length)throw new Error('الخدمة ردت من غير نتيجة');
+      var parts=(cands[0].content&&cands[0].content.parts)||[];
+      return parts.map(function(p){return p.text||''}).join('\n').trim();
+    });
+  });
+}
+function aiErrArabic(e){
+  var s=e&&e.status;
+  if(s===400)return 'المفتاح مش مقبول أو الطلب فيه مشكلة. راجع المفتاح من Google AI Studio.';
+  if(s===401||s===403)return 'المفتاح مرفوض أو مش مفعّل. اعمل مفتاح جديد من Google AI Studio والصقه هنا.';
+  if(s===404)return 'اسم الموديل مش متاح لحسابك. جرّب تاني أو غيّر الموديل.';
+  if(s===429)return 'خلصت حصة الاستخدام المجانية دلوقتي. استنى شوية أو استخدم مفتاح تاني.';
+  if(s>=500)return 'خدمة الذكاء الاصطناعي مش شغالة دلوقتي. جرّب بعد شوية.';
+  if(/Failed to fetch|NetworkError|load failed/i.test(String(e&&e.message||'')))return 'مفيش اتصال بالخدمة. لو النت شغال، ممكن الشبكة أو المتصفح مانع الطلب.';
+  return 'حصلت مشكلة: '+((e&&e.message)||'');
+}
+function aiGenerate(){
+  aiInit();
+  if(!aiOn()){
+    if(S.ai.mode!=='online'){aiStatus('الوضع أوفلاين — مفيش أي طلبات نت. حوّل على «أونلاين» الأول.',true);return}
+    aiStatus('مفيش مفتاح محفوظ. هات مفتاح من Google AI Studio والصقه فوق.',true);return;
+  }
+  var cu=cuLoad();
+  if(!cu.units.length){aiStatus('ارفع المنهج الأول من قسم «المنهج» عشان التوليد يبقى من كلماتك.',true);return}
+  var tool=document.getElementById('ai-tool').dataset.tool||'prep';
+  aiStatus('بطلب من الذكاء الاصطناعي… (ممكن ياخد ١٠–٣٠ ثانية)');
+  var btn=document.getElementById('ai-go');if(btn)btn.disabled=true;
+  aiCall(aiPrompt(tool)).then(function(text){
+    S.ai.last={tool:tool,unit:(cu.units[aiUnitIdx()]||{}).t||'',text:text,at:today()};
+    save();
+    var out=document.getElementById('ai-out');if(out)out.value=text;
+    aiStatus('تم ✓ — راجع النص وعدّله لو عايز، وبعدها اطبعه.');
+  }).catch(function(e){
+    aiStatus(aiErrArabic(e),true);
+    try{console.log('AI error',String(e&&e.message||e))}catch(x){}
+  }).then(function(){if(btn)btn.disabled=false});
+}
+function aiPrint(){
+  var out=document.getElementById('ai-out');
+  var text=(out&&out.value)||((S.ai||{}).last||{}).text||'';
+  if(!text.trim()){toast('مفيش نتيجة تطبعها');return}
+  var tool=((S.ai||{}).last||{}).tool||'prep';
+  var h=exHead((AI_TOOLS[tool]||'توليد')+' — '+(S.classes[S.cur]||{}).name);
+  h+='<div style="font-size:11.5pt;line-height:1.95;white-space:pre-wrap">'+esc(text)+'</div>'+exFoot();
+  doPrintStudentHTML(h,'توليد');
+}
+function renderAi(){
+  aiInit();
+  var seg=document.getElementById('ai-mode');
+  if(seg){var cs=seg.children;for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i].dataset.m===S.ai.mode)}
+  var k=document.getElementById('ai-key');
+  if(k&&!k.dataset.touched)k.value=S.ai.key?aiMask(S.ai.key):'';
+  var st=document.getElementById('ai-keystate');
+  if(st)st.textContent=S.ai.key?('محفوظ على الجهاز: '+aiMask(S.ai.key)):'مفيش مفتاح محفوظ';
+  var sel=document.getElementById('ai-unit');
+  if(sel){
+    var cu=cuLoad();sel.innerHTML='';
+    if(!cu.units.length){var o=document.createElement('option');o.textContent='مفيش منهج محمّل';sel.appendChild(o)}
+    cu.units.forEach(function(u,i){var o2=document.createElement('option');o2.value=i;o2.textContent=u.t;sel.appendChild(o2)});
+  }
+  var out=document.getElementById('ai-out');
+  if(out&&!out.dataset.touched&&S.ai.last&&S.ai.last.text)out.value=S.ai.last.text;
+  var box=document.getElementById('ai-online');
+  if(box)box.style.display=S.ai.mode==='online'?'block':'none';
+  var off=document.getElementById('ai-offline');
+  if(off)off.style.display=S.ai.mode==='online'?'none':'block';
+}
+/* ---------- مؤشر الوضع ---------- */
+function applyAiChip(){
+  aiInit();
+  var c=document.getElementById('ai-chip');
+  if(c){
+    var on=S.ai.mode==='online';
+    c.textContent=on?'أونلاين — ذكاء اصطناعي':'أوفلاين — مفيش نت';
+    c.style.background=on?'#e8f0ff':'var(--pinksoft)';
+    c.style.color=on?'#1a4fa0':'var(--pink)';
+  }
+}
+/* ---------- ربط ---------- */
+(function(){
+  function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn)}
+  var seg=document.getElementById('ai-mode');
+  if(seg)seg.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-m]');if(!b)return;
+    aiInit();S.ai.mode=b.dataset.m;save();renderAi();applyAiChip();
+    toast(b.dataset.m==='online'?'الوضع أونلاين — التوليد بيستخدم النت':'الوضع أوفلاين — مفيش أي نت');
+  });
+  var k=document.getElementById('ai-key');
+  if(k){
+    k.addEventListener('focus',function(){if(this.value.indexOf('\u2022')>=0){this.value='';this.dataset.touched='1'}});
+    k.addEventListener('input',function(){this.dataset.touched='1'});
+    k.addEventListener('blur',function(){
+      var v=this.value.trim();
+      if(!v||v.indexOf('•')>=0){this.dataset.touched='';return}
+      aiInit();S.ai.key=v;save();
+      this.value=aiMask(v);this.dataset.touched='';
+      var st=document.getElementById('ai-keystate');if(st)st.textContent='محفوظ على الجهاز: '+aiMask(v);
+      toast('اتحفظ المفتاح على الجهاز بس');
+    });
+  }
+  on('ai-clearkey',function(){
+    aiInit();S.ai.key='';save();
+    var kk=document.getElementById('ai-key');if(kk){kk.value='';kk.dataset.touched=''}
+    var st=document.getElementById('ai-keystate');if(st)st.textContent='مفيش مفتاح محفوظ';
+    toast('اتمسح المفتاح');
+  });
+  var ts=document.getElementById('ai-tools');
+  if(ts)ts.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-t]');if(!b)return;
+    var cur=document.getElementById('ai-tool');
+    if(cur)cur.dataset.tool=b.dataset.t;
+    var cs=ts.children;for(var i=0;i<cs.length;i++)cs[i].classList.toggle('on',cs[i]===b);
+  });
+  on('ai-go',function(){aiGenerate()});
+  on('ai-print',function(){aiPrint()});
+  on('ai-copy',function(){
+    var out=document.getElementById('ai-out');var t=out?out.value:'';
+    if(!t.trim()){toast('مفيش نص');return}
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){toast('اتنسخ')},function(){toast('مقدرتش أنسخ')})}
+    else toast('اختار النص وانسخه');
+  });
+  var au=document.getElementById('ai-unit');if(au)au.addEventListener('change',function(){renderAi()});
+  var ao=document.getElementById('ai-out');if(ao)ao.addEventListener('input',function(){this.dataset.touched='1'});
+  on('btn-ai',function(){closeOv();openScreen('ai')});
+})();
+var _openAI=openScreen;
+openScreen=function(id){_openAI(id);try{if(id==='ai')renderAi();applyAiChip()}catch(e){}};
+var _rhAI=renderHome;
+renderHome=function(){_rhAI.apply(null,arguments);try{applyAiChip()}catch(e){}};
 
 </script>
 </body>
