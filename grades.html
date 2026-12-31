@@ -154,6 +154,15 @@ table.tb th{background:var(--pinksoft);color:var(--pink);font-weight:800;font-si
 .pcard .pgd{font-size:11px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 8px;flex:0 0 auto}
 #ov-lock .modal{border:2px solid var(--pink)}
 body.locked .screen{filter:blur(9px) saturate(.7)}
+.pickbox{display:flex;align-items:center;justify-content:center;min-height:190px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.pickname{font-size:34px;font-weight:800;color:var(--ink);text-align:center;line-height:1.35}
+.timerbox{display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 10px;box-shadow:var(--shadow)}
+.timerval{font-size:52px;font-weight:800;color:var(--pink);letter-spacing:2px;font-variant-numeric:tabular-nums}
+.cngrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cncell{font-family:inherit;font-size:13px;font-weight:800;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 8px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cncell.p{background:rgba(46,160,92,.16);border-color:#2ea05c;color:#1c7a43}
+.cncell.a{background:rgba(220,60,60,.15);border-color:#dc3c3c;color:#b02525}
+.cncell.l{background:rgba(230,160,20,.18);border-color:#e0a014;color:#8a6100}
 @media print{
  body{background:#fff}
  #bgcrest{display:none!important}
@@ -258,6 +267,8 @@ body.locked .screen{filter:blur(9px) saturate(.7)}
       <button class="card" data-go="marks"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="txt"><div class="t">الدرجات</div><div class="v" id="v-marks">الاختبارات</div></div></button>
       <button class="card" data-go="plan"><div class="ic"><svg><use href="#i-cal"/></svg></div><div class="txt"><div class="t">توزيع المنهج</div><div class="v" id="v-plan">الأسابيع</div></div></button>
     </div>
+    <button class="card" data-go="weak"><div class="ic"><svg><use href="#i-chart"/></svg></div><div class="txt"><div class="t">نقاط الضعف</div><div class="v">تحليل المهارات</div></div></button>
+    <button class="card" data-go="contact"><div class="ic"><svg><use href="#i-msg"/></svg></div><div class="txt"><div class="t">سجل التواصل</div><div class="v">مكالمات ورسايل</div></div></button>
     <button class="card" data-go="rank"><div class="ic"><svg><use href="#i-crown"/></svg></div><div class="txt"><div class="t">الترتيب</div><div class="v">لوحة شرف أعلى ٥</div></div></button>
     <button class="card" data-go="report"><div class="ic"><svg><use href="#i-doc"/></svg></div><div class="txt"><div class="t">كشف المتوسط</div><div class="v">الورقة الرسمية</div></div></button>
     <button class="card" data-go="export"><div class="ic"><svg><use href="#i-down"/></svg></div><div class="txt"><div class="t">تصدير</div><div class="v">PDF و Excel</div></div></button>
@@ -396,6 +407,55 @@ body.locked .screen{filter:blur(9px) saturate(.7)}
   <div class="foot"><b>Mr Nader Ibrahim</b> · 01221964504</div>
 </section>
 
+<section id="weak" class="screen">
+  <div class="subhead"><button class="back" data-home><svg><use href="#i-back"/></svg></button><h2>نقاط الضعف</h2><span class="tag" id="wk2-term">الترم الأول</span></div>
+  <div class="hint">بيحسب مهارة كل اختبار من اللي سجلته، ويطلّع متوسط الفصل في كل مهارة وأضعف الطلاب فيها.</div>
+  <div id="wk2-body"></div>
+  <div class="row2" style="margin-top:8px">
+    <button class="btn ghost sm" id="btn-skill-tests" style="margin:0">تصنيف الاختبارات</button>
+    <button class="btn sm" id="btn-remedial" style="margin:0">الخطة العلاجية</button>
+  </div>
+  <div class="foot"><b>Mr Nader Ibrahim</b> · 01221964504</div>
+</section>
+
+<section id="contact" class="screen">
+  <div class="subhead"><button class="back" data-home><svg><use href="#i-back"/></svg></button><h2>سجل التواصل</h2><span class="tag" id="ct-count">0</span></div>
+  <div class="hint">كل مكالمة أو رسالة أو مقابلة مع ولي أمر — بتتسجل بتاريخها وبتظهر في تقرير الطالب.</div>
+  <button class="btn" id="btn-add-contact" style="margin-bottom:9px">إضافة تواصل جديد</button>
+  <div id="ct-list"></div>
+  <div class="foot"><b>Mr Nader Ibrahim</b> · 01221964504</div>
+</section>
+
+<section id="pick" class="screen">
+  <div class="subhead"><button class="back" data-home><svg><use href="#i-back"/></svg></button><h2>اختار طالب</h2></div>
+  <div class="pickbox"><div class="pickname" id="pick-name">—</div></div>
+  <button class="btn" id="btn-pick" style="margin-top:10px">اسم تاني</button>
+  <div class="chk" id="pick-norep" style="justify-content:center;margin:10px 0">بلا تكرار لحد ما أصفّر</div>
+  <button class="btn ghost" id="btn-pick-reset">تصفير القائمة</button>
+  <div class="hint" id="pick-hint" style="text-align:center"></div>
+  <div class="foot"><b>Mr Nader Ibrahim</b> · 01221964504</div>
+</section>
+
+<section id="timer" class="screen">
+  <div class="subhead"><button class="back" data-home><svg><use href="#i-back"/></svg></button><h2>مؤقت الأنشطة</h2></div>
+  <div class="timerbox"><div class="timerval" id="tm-val">05:00</div></div>
+  <div class="row2" style="margin:10px 0">
+    <button class="btn sm" id="tm-start">ابدأ</button>
+    <button class="btn ghost sm" id="tm-reset">تصفير</button>
+  </div>
+  <div class="chips" id="tm-presets"></div>
+  <div class="foot"><b>Mr Nader Ibrahim</b> · 01221964504</div>
+</section>
+
+<section id="count" class="screen">
+  <div class="subhead"><button class="back" data-home><svg><use href="#i-back"/></svg></button><h2>عدّاد الحصة</h2></div>
+  <div class="hint">دوس على اسم الطالب مرة: حاضر، تاني: غايب، تالت: متأخر، ورابع: يرجع فاضي. وبعدها احفظ في غياب النهارده.</div>
+  <div class="sum" id="cn-sum"></div>
+  <div id="cn-grid" class="cngrid"></div>
+  <button class="btn" id="btn-cn-save" style="margin-top:10px">احفظ في غياب النهارده</button>
+  <div class="foot"><b>Mr Nader Ibrahim</b> · 01221964504</div>
+</section>
+
 <section id="export" class="screen">
   <div class="subhead"><button class="back" data-home><svg><use href="#i-back"/></svg></button><h2>تصدير</h2><span class="tag" id="ex-term">الترم الأول</span></div>
   <div class="hint">الـ PDF بيتعمل من طباعة الموبايل (حفظ كـ PDF)، وملف Excel بيتنزّل على الموبايل ويشتغل بدون إنترنت. التاريخ في الملفين ميلادي يوم/شهر/سنة.</div>
@@ -434,6 +494,7 @@ body.locked .screen{filter:blur(9px) saturate(.7)}
     <button class="mrow" id="btn-dark"><div class="ic"><svg><use href="#i-moon"/></svg></div><div class="sp">الوضع الليلي</div><div class="sw"></div></button>
     <button class="mrow" id="btn-club"><div class="ic"><svg><use href="#i-cap"/></svg></div><div class="sp">نادي التطبيق</div><span class="tag" id="club-name" style="background:var(--pinksoft);color:var(--pink)">بدون</span></button>
     <button class="mrow" id="btn-themes"><div class="ic"><svg><use href="#i-pal"/></svg></div><div class="sp">ثيمات الألوان</div><span class="tag" id="theme-name" style="background:var(--pinksoft);color:var(--pink2)">ألوان النادي</span></button>
+    <button class="mrow" id="btn-tools"><div class="ic"><svg><use href="#i-board"/></svg></div><div class="sp">أدوات الحصة</div><span class="tag" style="background:var(--pinksoft);color:var(--pink)">٤</span></button>
     <button class="mrow" id="btn-profiles"><div class="ic"><svg><use href="#i-users"/></svg></div><div class="sp">ملفات المعلمين</div><span class="tag" id="prof-name" style="background:var(--pinksoft);color:var(--pink)">ملفي</span></button>
     <button class="mrow" id="btn-cuts"><div class="ic"><svg><use href="#i-chart"/></svg></div><div class="sp">حدود التقديرات</div></button>
     <button class="mrow" id="btn-lock"><div class="ic"><svg><use href="#i-lock"/></svg></div><div class="sp">قفل التطبيق</div><span class="tag" id="lock-name" style="background:var(--pinksoft);color:var(--pink)">مفتوح</span></button>
@@ -672,7 +733,12 @@ function openScreen(id){show(id);
   if(id==='plan')renderPlan();
   if(id==='report')renderReport();
   if(id==='export')renderExport();
-  if(id==='rank')renderRank();}
+  if(id==='rank')renderRank();
+  if(id==='weak')renderWeak();
+  if(id==='contact')renderContacts();
+  if(id==='pick')renderPick();
+  if(id==='timer'){tmRender();tmPresets()}
+  if(id==='count')renderCount();}
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-close]')||e.target.classList.contains('ov')){if(e.target.id==='ov-lock')return;closeOv();return}
   var h=e.target.closest('[data-home]');if(h){renderHome();show('home');return}
@@ -938,11 +1004,12 @@ function openTest(id){
 $('#btn-add-test').addEventListener('click',function(){
   info('إضافة اختبار','<label class="t">اسم الاختبار</label><input class="inp" id="nt-name" style="width:100%;margin:4px 0 8px" placeholder="اختبار الشهر الأول">'+
     '<label class="t">التاريخ</label><input class="inp" id="nt-date" type="date" style="width:100%;margin:4px 0 8px" value="'+today()+'">'+
-    '<label class="t">الدرجة العظمى</label><input class="inp" id="nt-max" type="number" min="1" style="width:100%;margin:4px 0 0" value="10">','حفظ');
+    '<label class="t">الدرجة العظمى</label><input class="inp" id="nt-max" type="number" min="1" style="width:100%;margin:4px 0 8px" value="10">'+
+    '<label class="t">المهارة</label><select class="inp" id="nt-skill" style="width:100%;margin:4px 0 0">'+SKILLS.map(function(sk){return '<option value="'+sk.id+'">'+sk.ar+'</option>'}).join('')+'</select>','حفظ');
   $('#info-ok').onclick=function(){
     var nm=$('#nt-name').value.trim(),d=$('#nt-date').value||today(),mx=Math.max(1,parseInt($('#nt-max').value||'10',10));
     if(!nm){toast('اكتب اسم الاختبار');return}
-    T().tests.push({id:'t'+Math.random().toString(36).slice(2,8),name:nm,date:d,max:mx,marks:{}});
+    T().tests.push({id:'t'+Math.random().toString(36).slice(2,8),name:nm,date:d,max:mx,marks:{},skill:($('#nt-skill')?$('#nt-skill').value:'general')});
     save();closeOv();renderTests();renderHome();toast('تمت إضافة الاختبار');
   };
 });
@@ -1329,6 +1396,7 @@ function printHTML(mode){
   else if(mode==='rank'){title='لوحة الشرف والترتيب — '+termName();body=rankTable()}
   else if(mode==='control'){title='كشف درجات الكنترول — '+termName();body=controlTable()}
   else if(mode==='attmonths'){title='سجل الغياب الشهري — '+termName();body=attMonthsTable()}
+  else if(mode==='remedial'){title='الخطة العلاجية — '+termName();body=remedialHTML()}
   else {title='كشف المتوسط — '+termName();body=avgTable()}
   return '<h1>'+esc(title)+'</h1><h2>'+esc(t.name||'Mr Nader Ibrahim')+' — '+(t.subject?esc(t.subject):'English')+'</h2>'+metaHTML()+body+
     (mode==='control'?'':'<div class="psig"><span>توقيع المعلم: ....................</span><span>مدير المدرسة: ....................</span><span>التاريخ: '+fdate(today())+'</span></div>')+
@@ -2509,6 +2577,13 @@ function studentReportHTML(st,idx){
   h+='<h1 style="font-size:11pt;margin:10px 0 4px">تقييم وواجب الأسابيع</h1><table class="tb"><thead><tr><th>الأسبوع</th><th>تقييم</th><th>واجب</th></tr></thead><tbody>';
   h+=any?wks.join(''):'<tr><td colspan="3">مفيش درجات أسابيع</td></tr>';
   h+='</tbody></table>';
+  var cs=(typeof contacts==='function')?contacts().filter(function(c){return c.sid===st.id}):[];
+  h+='<h1 style="font-size:11pt;margin:10px 0 4px">سجل التواصل مع ولي الأمر</h1><table class="tb"><thead><tr><th>التاريخ</th><th>النوع</th><th>ملخص</th></tr></thead><tbody>';
+  if(!cs.length)h+='<tr><td colspan="3">مفيش تواصل مسجل</td></tr>';
+  cs.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')}).forEach(function(c){
+    h+='<tr><td>'+fdate(c.date)+'</td><td>'+esc((contactKinds()[c.kind]||'تواصل'))+'</td><td style="text-align:right">'+esc(c.note||'—')+'</td></tr>';
+  });
+  h+='</tbody></table>';
   h+='<div style="font-size:9pt;margin-top:6px">'+cutsLine()+'</div>';
   h+='<div class="psig"><span>توقيع المعلم: ....................</span><span>ولي الأمر: ....................</span><span>التاريخ: '+fdate(today())+'</span></div>';
   h+='<div class="pfoot">Mr Nader Ibrahim · 01221964504</div>';
@@ -3121,6 +3196,284 @@ try{profInit()}catch(e){}
 try{profTag()}catch(e){}
 try{renderReminders()}catch(e){}
 try{pushReminders()}catch(e){}
+</script>
+
+<script>
+/* ===== Wave A ===== */
+var SKILLS=[{id:'gram',ar:'قواعد'},{id:'vocab',ar:'مفردات'},{id:'listen',ar:'استماع'},{id:'write',ar:'كتابة'},{id:'general',ar:'عام'}];
+function skillAr(id){for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].id===id)return SKILLS[i].ar;return 'عام'}
+function skillOf(t){return t.skill||'general'}
+function skillStats(){
+  var out={};
+  SKILLS.forEach(function(sk){
+    var tests=T().tests.filter(function(x){return skillOf(x)===sk.id});
+    var per=[];
+    S.students.forEach(function(st,i){
+      var tot=0,mx=0;
+      tests.forEach(function(x){var v=x.marks?x.marks[st.id]:undefined;
+        if(v!==undefined&&v!==''){tot+=+v;mx+=(x.max||10)}});
+      if(mx>0)per.push({i:i,st:st,pct:Math.round(tot*100/mx)});
+    });
+    var sum=0;per.forEach(function(p){sum+=p.pct});
+    out[sk.id]={id:sk.id,ar:sk.ar,tests:tests.length,n:per.length,
+      avg:per.length?Math.round(sum/per.length):null,
+      pupils:per.slice().sort(function(a,b){return a.pct-b.pct})};
+  });
+  return out;
+}
+function renderWeak(){
+  var el=document.getElementById('wk2-term');if(el)el.textContent=termName();
+  var box=document.getElementById('wk2-body');if(!box)return;
+  box.innerHTML='';
+  if(!S.students.length){box.innerHTML='<div class="hint">ضيف الطلاب الأول من «الطلاب».</div>';return}
+  var st=skillStats(),any=false;
+  SKILLS.forEach(function(sk){
+    var d=st[sk.id];if(!d.tests||!d.n)return;any=true;
+    var card=document.createElement('div');card.style.cssText='background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:9px';
+    var head=document.createElement('div');head.style.cssText='display:flex;align-items:center;justify-content:space-between;gap:8px';
+    var nm=document.createElement('div');nm.style.cssText='font-weight:800;font-size:15px;color:var(--ink)';nm.textContent=d.ar;
+    var pc=document.createElement('div');pc.style.cssText='font-weight:800;font-size:16px;color:var(--pink)';pc.textContent=d.avg+'%';
+    head.appendChild(nm);head.appendChild(pc);card.appendChild(head);
+    var bar=document.createElement('div');bar.style.cssText='height:9px;border-radius:9px;background:var(--line);margin:8px 0 7px;overflow:hidden';
+    var fill=document.createElement('div');fill.style.cssText='height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pink),var(--pink2));width:'+Math.max(2,Math.min(100,d.avg))+'%';
+    bar.appendChild(fill);card.appendChild(bar);
+    var line=document.createElement('div');line.className='ts-lbl';line.style.margin='0';line.style.fontWeight='700';
+    line.textContent=ltr(d.tests)+' اختبار · '+ltr(d.n)+' طالب عندهم درجات';
+    card.appendChild(line);
+    var weak=d.pupils.filter(function(p){return p.pct<cuts().e4});
+    var showWeak=weak.length?weak:d.pupils.slice(0,3);
+    var wl=document.createElement('div');wl.className='ts-lbl';wl.style.margin='6px 0 0';wl.style.fontWeight='700';
+    wl.textContent=(weak.length?'أضعف الطلاب: ':'الأقل في المهارة دي: ')+showWeak.slice(0,5).map(function(p){return (p.st.name||'طالب')+' '+ltr(p.pct+'%')}).join(' · ');
+    card.appendChild(wl);
+    box.appendChild(card);
+  });
+  if(!any)box.innerHTML='<div class="hint">لسه مفيش اختبارات مسجلة في '+termName()+' — سجّل درجات الأول، وحدد مهارة كل اختبار من «تصنيف الاختبارات».</div>';
+}
+function skillTestsSheet(){
+  $('#sheet-title').textContent='تصنيف مهارات الاختبارات';
+  var b=$('#sheet-body');b.innerHTML='';
+  var h=document.createElement('div');h.className='ts-lbl';h.style.fontWeight='600';
+  h.textContent='اختار مهارة كل اختبار عشان «نقاط الضعف» تحسب صح.';b.appendChild(h);
+  var tx=T();
+  if(!tx.tests.length){var e=document.createElement('div');e.className='ts-lbl';e.textContent='مفيش اختبارات في الترم ده.';b.appendChild(e);openOv('#ov-sheet');return}
+  tx.tests.forEach(function(t){
+    var row=document.createElement('div');row.style.cssText='margin-bottom:9px';
+    var lab=document.createElement('div');lab.className='ts-lbl';lab.style.margin='0 0 4px';lab.textContent=t.name;
+    var sel=document.createElement('select');sel.className='inp';sel.style.width='100%';
+    SKILLS.forEach(function(sk){
+      var o=document.createElement('option');o.value=sk.id;o.textContent=sk.ar;if(skillOf(t)===sk.id)o.selected=true;sel.appendChild(o);
+    });
+    sel.addEventListener('change',function(){t.skill=this.value;save();renderWeak();toast('المهارة: '+skillAr(this.value))});
+    row.appendChild(lab);row.appendChild(sel);b.appendChild(row);
+  });
+  openOv('#ov-sheet');
+}
+function remedialGroups(){
+  var st=skillStats(),c=cuts(),out=[];
+  SKILLS.forEach(function(sk){
+    var d=st[sk.id];if(!d.tests||!d.n)return;
+    var weak=d.pupils.filter(function(p){return p.pct<c.e3});
+    if(!weak.length)return;
+    var groups=[];
+    for(var i=0;i<weak.length;i+=5)groups.push(weak.slice(i,i+5));
+    out.push({skill:d.ar,avg:d.avg,groups:groups});
+  });
+  return out;
+}
+var REMEDY={gram:'مراجعة القاعدة في ٥ دقايق بأمثلة قصيرة، وبعدها ٥ تدريبات متدرجة. تصحيح فوري مع تصحيح جماعي للأخطاء المتكررة.',
+  vocab:'بطاقات كلمات مصورة، تدريب مطابقة كلمة/معنى، واستخدام كل كلمة في جملة من كلامه.',
+  listen:'مقطع قصير مرتين مع أسئلة محددة قبل السماع، وبعدها مناقشة الإجابات.',
+  write:'جملة نموذجية على السبورة، نسخ موجه، ثم كتابة جملتين بنفسه مع تصحيح فردي.',
+  general:'تدريب مركز على أسئلة قصيرة مع متابعة فردية كل حصة.'};
+function remedialHTML(){
+  var gs=remedialGroups();
+  if(!gs.length)return '<div style="font-size:10pt">مفيش طلاب محتاجين خطة في '+esc(termName())+' حسب حدود التقديرات الحالية.</div>';
+  var h='';
+  gs.forEach(function(g){
+    h+='<h1 style="font-size:12pt;margin:10px 0 4px">'+esc(g.skill)+' — متوسط الفصل '+ltr(g.avg+'%')+'</h1>';
+    g.groups.forEach(function(gr,gi){
+      h+='<table class="tb"><thead><tr><th colspan="4">مجموعة '+ltr(gi+1)+' — '+ltr(gr.length)+' طالب</th></tr><tr><th>م</th><th>الاسم</th><th>النسبة في المهارة</th><th>ملاحظات</th></tr></thead><tbody>';
+      gr.forEach(function(p,pi){h+='<tr><td>'+(pi+1)+'</td><td style="text-align:right">'+esc(p.st.name||'طالب')+'</td><td>'+ltr(p.pct+'%')+'</td><td></td></tr>'});
+      h+='</tbody></table>';
+    });
+    h+='<div style="font-size:9pt;margin:4px 0 10px">خطة العلاج: '+esc(REMEDY[skillIdOf(g.skill)]||REMEDY.general)+'</div>';
+  });
+  return h;
+}
+function skillIdOf(ar){for(var i=0;i<SKILLS.length;i++)if(SKILLS[i].ar===ar)return SKILLS[i].id;return 'general'}
+function printRemedial(){
+  if(!S.students.length){toast('ضيف الطلاب الأول');return}
+  doPrintStudentHTML(remedialHTML(),'الخطة العلاجية');
+}
+
+/* سجل التواصل */
+function contacts(){S.contacts=S.contacts||[];return S.contacts}
+function contactKinds(){return {call:'مكالمة',wa:'واتساب',meet:'مقابلة',msg:'رسالة مكتوبة',other:'حاجة تانية'}}
+function renderContacts(){
+  var list=contacts().slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+  var el=document.getElementById('ct-count');if(el)el.textContent=list.length;
+  var box=document.getElementById('ct-list');if(!box)return;
+  box.innerHTML='';
+  if(!list.length){box.innerHTML='<div class="hint">مفيش تواصل مسجل لسه.</div>';return}
+  list.forEach(function(c){
+    var st=S.students.filter(function(s){return s.id===c.sid})[0];
+    var row=document.createElement('div');row.className='row';row.style.alignItems='flex-start';
+    var tx=document.createElement('div');tx.className='txt';tx.style.flex='1';
+    var l1=document.createElement('div');l1.className='t';l1.textContent=fdate(c.date)+' · '+((contactKinds())[c.kind]||'تواصل');
+    var l2=document.createElement('div');l2.className='v';l2.style.whiteSpace='normal';l2.textContent=(st?st.name:'طالب محذوف')+(c.note?' — '+c.note:'');
+    tx.appendChild(l1);tx.appendChild(l2);row.appendChild(tx);
+    var del=document.createElement('button');del.className='st';
+    del.innerHTML='<svg style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2"><use href="#i-trash"/></svg>';
+    del.addEventListener('click',function(){
+      S.contacts=contacts().filter(function(x){return x.id!==c.id});save();renderContacts();toast('اتشال من السجل');
+    });
+    row.appendChild(del);box.appendChild(row);
+  });
+}
+function contactSheet(){
+  if(!S.students.length){toast('ضيف الطلاب الأول');return}
+  $('#sheet-title').textContent='تواصل جديد';
+  var b=$('#sheet-body');b.innerHTML='';
+  var l1=document.createElement('div');l1.className='ts-lbl';l1.style.fontWeight='600';l1.textContent='الطالب';b.appendChild(l1);
+  var sel=document.createElement('select');sel.className='inp';sel.style.width='100%';
+  S.students.forEach(function(st){var o=document.createElement('option');o.value=st.id;o.textContent=st.name||'طالب';sel.appendChild(o)});
+  b.appendChild(sel);
+  var l2=document.createElement('div');l2.className='ts-lbl';l2.style.fontWeight='600';l2.textContent='نوع التواصل';b.appendChild(l2);
+  var chips=document.createElement('div');chips.className='chips';
+  var kind='call';
+  Object.keys(contactKinds()).forEach(function(k){
+    var c=document.createElement('button');c.className='chip'+(k===kind?' on':'');c.textContent=contactKinds()[k];
+    c.addEventListener('click',function(){kind=k;for(var i=0;i<chips.children.length;i++)chips.children[i].classList.remove('on');c.classList.add('on')});
+    chips.appendChild(c);
+  });
+  b.appendChild(chips);
+  var l3=document.createElement('div');l3.className='ts-lbl';l3.style.fontWeight='600';l3.textContent='اتقال إيه؟';b.appendChild(l3);
+  var note=document.createElement('textarea');note.className='ts-in';note.style.minHeight='80px';note.placeholder='مثال: اتكلمت مع والده عن الغياب، ووعد يتابع الواجب.';b.appendChild(note);
+  var go=document.createElement('button');go.className='ts-go';go.textContent='حفظ';
+  go.addEventListener('click',function(){
+    contacts().push({id:'c'+Math.random().toString(36).slice(2,8),sid:sel.value,date:today(),kind:kind,note:note.value.trim()});
+    save();closeOv();renderContacts();toast('اتسجل التواصل');
+  });
+  b.appendChild(go);
+  openOv('#ov-sheet');
+}
+
+/* مولّد أسماء */
+var pickUsed={};
+function renderPick(){
+  var el=document.getElementById('pick-hint');
+  if(el)el.textContent=Object.keys(pickUsed).length?('اتشالوا من القائمة: '+Object.keys(pickUsed).length):'';
+}
+function pickRandom(){
+  if(!S.students.length){toast('ضيف الطلاب الأول');return}
+  var pool=S.students.filter(function(s){return !pickUsed[s.id]});
+  if(!pool.length){pickUsed={};pool=S.students.slice();toast('القائمة خلصت — بدأت من الأول')}
+  var st=pool[Math.floor(Math.random()*pool.length)];
+  pickUsed[st.id]=1;
+  var el=document.getElementById('pick-name');if(el)el.textContent=st.name||'طالب';
+  renderPick();
+}
+
+/* مؤقت */
+var tmLeft=300,tmTimer=null,tmTotal=300;
+function tmFmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function tmRender(){var el=document.getElementById('tm-val');if(el)el.textContent=tmFmt(tmLeft);
+  var b=document.getElementById('tm-start');if(b)b.textContent=tmTimer?'وقف مؤقت':'ابدأ'}
+function tmBeep(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    var ac=new AC(),o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';o.frequency.value=880;g.gain.value=0.25;o.connect(g);g.connect(ac.destination);
+    o.start();setTimeout(function(){try{o.stop();ac.close()}catch(e){}},700);
+  }catch(e){}
+}
+function tmToggle(){
+  if(tmTimer){clearInterval(tmTimer);tmTimer=null;tmRender();return}
+  if(tmLeft<=0)tmLeft=tmTotal;
+  tmTimer=setInterval(function(){
+    tmLeft--;if(tmLeft<0)tmLeft=0;
+    tmRender();
+    if(tmLeft===0){clearInterval(tmTimer);tmTimer=null;tmRender();tmBeep();toast('خلص الوقت')}
+  },1000);
+  tmRender();
+}
+function tmReset(){if(tmTimer){clearInterval(tmTimer);tmTimer=null}tmLeft=tmTotal;tmRender()}
+function tmPresets(){
+  var box=document.getElementById('tm-presets');if(!box)return;
+  box.innerHTML='';
+  [1,2,5,10,15].forEach(function(m){
+    var c=document.createElement('button');c.className='chip';c.textContent=m+' دقيقة';
+    c.addEventListener('click',function(){tmTotal=m*60;tmLeft=tmTotal;if(tmTimer){clearInterval(tmTimer);tmTimer=null}tmRender();toast(m+' دقيقة')});
+    box.appendChild(c);
+  });
+}
+
+/* عدّاد الحصة */
+var cnState={};
+function cnCycle(id){
+  var v=cnState[id];
+  if(!v)cnState[id]='p';else if(v==='p')cnState[id]='a';else if(v==='a')cnState[id]='l';else delete cnState[id];
+  renderCount();
+}
+function renderCount(){
+  var grid=document.getElementById('cn-grid');if(!grid)return;
+  grid.innerHTML='';
+  var p=0,a=0,l=0;
+  S.students.forEach(function(st){
+    var v=cnState[st.id];if(v==='p')p++;else if(v==='a')a++;else if(v==='l')l++;
+    var b=document.createElement('button');b.className='cncell'+(v?' '+v:'');
+    b.textContent=st.name||'طالب';
+    b.addEventListener('click',function(){cnCycle(st.id)});
+    grid.appendChild(b);
+  });
+  var sum=document.getElementById('cn-sum');if(sum){
+    sum.innerHTML='';
+    [['حاضر',p],['غائب',a],['متأخر',l],['لسه',S.students.length-p-a-l]].forEach(function(x){
+      var d=document.createElement('div');var bb=document.createElement('b');bb.textContent=x[1];
+      var sp=document.createElement('span');sp.textContent=x[0];d.appendChild(bb);d.appendChild(sp);sum.appendChild(d);
+    });
+  }
+}
+function cnSave(){
+  if(!S.students.length){toast('ضيف الطلاب الأول');return}
+  var d=today(),a=T().att[d]||(T().att[d]={});
+  S.students.forEach(function(st){if(cnState[st.id])a[st.id]=cnState[st.id]});
+  save();renderHome();toast('اتحفظ في غياب النهارده');
+}
+
+/* ربط */
+(function(){
+  var a=document.getElementById('btn-skill-tests');if(a)a.addEventListener('click',skillTestsSheet);
+  var b=document.getElementById('btn-remedial');if(b)b.addEventListener('click',printRemedial);
+  var c=document.getElementById('btn-add-contact');if(c)c.addEventListener('click',contactSheet);
+  var p=document.getElementById('btn-pick');if(p)p.addEventListener('click',pickRandom);
+  var pr=document.getElementById('btn-pick-reset');if(pr)pr.addEventListener('click',function(){pickUsed={};renderPick();toast('اتصفّرت القائمة')});
+  var nr=document.getElementById('pick-norep');if(nr)nr.addEventListener('click',function(){var on=this.classList.toggle('on');if(!on){pickUsed={};renderPick()}toast(on?'بلا تكرار':'مع التكرار')});
+  var ts=document.getElementById('tm-start');if(ts)ts.addEventListener('click',tmToggle);
+  var tr=document.getElementById('tm-reset');if(tr)tr.addEventListener('click',tmReset);
+  var cs=document.getElementById('btn-cn-save');if(cs)cs.addEventListener('click',cnSave);
+  var tools=document.getElementById('btn-tools');
+  if(tools)tools.addEventListener('click',function(){closeOv();toolsSheet()});
+})();
+function toolsSheet(){
+  $('#sheet-title').textContent='أدوات الحصة';
+  var b=$('#sheet-body');b.innerHTML='';
+  [['#i-users','مولّد أسماء عشوائي','اختار طالب للسؤال بشكل عشوائي','pick'],
+   ['#i-cal','مؤقت الأنشطة','عدّاد تنازلي لنشاط في الحصة','timer'],
+   ['#i-check','عدّاد الحصة','حاضر/غائب/متأخر بضغطة واحدة','count']].forEach(function(r){
+    var btn=document.createElement('button');btn.className='bopt';
+    btn.innerHTML='<span class="ic"><svg><use href="'+r[0]+'"/></svg></span><span class="sp"><b>'+r[1]+'</b><small>'+r[2]+'</small></span>';
+    btn.addEventListener('click',function(){closeOv();openScreen(r[3])});
+    b.appendChild(btn);
+  });
+  openOv('#ov-sheet');
+}
+(function(){
+  var w=document.getElementById('weak');if(w){}
+})();
+try{if(document.getElementById('cn-grid'))renderCount()}catch(e){}
+try{tmRender();tmPresets()}catch(e){}
+try{renderPick()}catch(e){}
 </script>
 
 </body>
