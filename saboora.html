@@ -483,7 +483,7 @@ function syncTop(){
 }
 
 /* ================= storage ================= */
-var DB='saboora-db', ST='kv', KEY='doc1', idb=null, saveTimer=null;
+var DB='saboora-db', ST='kv', KEY='doc1', idb=null, saveTimer=null, booted=false, mergedEarly=false;
 function idbOpen(){
   return new Promise(function(res){
     try{
@@ -512,6 +512,7 @@ function idbGet(db){
 function scheduleSave(){ clearTimeout(saveTimer); saveTimer=setTimeout(doSave,700) }
 function docData(){ return {v:1,cur:S.cur,pages:S.pages,images:S.images} }
 function doSave(){
+  if(!booted) return;
   var data=docData();
   if(idb){ idbPut(idb,data).then(function(ok){ if(!ok) lsSave(data); }); }
   else lsSave(data);
@@ -520,7 +521,26 @@ function lsSave(data){
   try{ localStorage.setItem('saboora.doc.v1',JSON.stringify(data)); }
   catch(e){ toast('مساحة التخزين على الجهاز قربت تخلص'); }
 }
+function freshPage(){
+  var r=stage.getBoundingClientRect();
+  var w=Math.max(560,Math.round((r.width||360)*2)), h=Math.max(760,Math.round((r.height||620)*2));
+  return mkPage(w,h,'blank');
+}
+function scaleItems(items,sx,sy){
+  return items.map(function(it){
+    var o=JSON.parse(JSON.stringify(it));
+    if(o.pts) o.pts=o.pts.map(function(q){ return [q[0]*sx,q[1]*sy]; });
+    if(typeof o.x==='number') o.x*=sx;
+    if(typeof o.y==='number') o.y*=sy;
+    if(typeof o.w==='number') o.w*=sx;
+    if(typeof o.h==='number') o.h*=sy;
+    if(typeof o.s==='number') o.s*=Math.min(sx,sy);
+    return o;
+  });
+}
 function load(){
+  if(!S.pages.length){ S.pages=[freshPage()]; S.cur=0; }
+  var early=S.pages[0], earlyItems=(early&&early.items)?early.items.slice():[];
   return idbOpen().then(function(db){
     idb=db;
     var p=db?idbGet(db):Promise.resolve(null);
@@ -532,11 +552,14 @@ function load(){
     });
   }).catch(function(){}).then(function(){
     if(!S.pages.length){
-      var r=stage.getBoundingClientRect();
-      var w=Math.max(560,Math.round((r.width||360)*2)), h=Math.max(760,Math.round((r.height||620)*2));
-      S.pages=[mkPage(w,h,'blank')]; S.cur=0;
+      S.pages=[freshPage()]; S.cur=0;
     }
     S.pages.forEach(function(p){ if(!p.items) p.items=[]; });
+    var tgt=page();
+    if(earlyItems.length&&tgt&&tgt!==early){
+      tgt.items=tgt.items.concat(scaleItems(earlyItems,tgt.w/early.w,tgt.h/early.h));
+      H.undo.length=0; H.redo.length=0; mergedEarly=true;
+    }
   });
 }
 
@@ -722,11 +745,13 @@ function goPage(i){
   S.cur=i; sel=null; hideSelBar(); renderPages(); resize(); scheduleSave();
 }
 function addPage(){
+  if(!booted){ toast('بيحمّل الرسمة…'); return; }
   push();
   var p=page(); S.pages.push(mkPage(p.w,p.h,p.bg)); S.cur=S.pages.length-1;
   sel=null; hideSelBar(); renderPages(); resize(); scheduleSave();
 }
 function delPage(){
+  if(!booted){ toast('بيحمّل الرسمة…'); return; }
   if(S.pages.length<2){ toast('لازم صفحة واحدة على الأقل'); return; }
   showDlg({title:'حذف الصفحة',msg:'هتحذف الصفحة '+(S.cur+1)+' بكل اللي عليها. ينفع ترجعها بـ«تراجع».',ok:'احذف',danger:true,cb:function(){
     push(); S.pages.splice(S.cur,1); S.cur=Math.min(S.cur,S.pages.length-1);
@@ -1081,11 +1106,15 @@ document.addEventListener('visibilitychange',function(){ if(document.hidden) doS
 window.addEventListener('pagehide',doSave);
 
 /* ================= boot ================= */
+if(!S.pages.length){ S.pages=[freshPage()]; S.cur=0; }
+resize(); renderPages();
 load().then(function(){
+  booted=true;
   if(page().bg==='board') S.color='#ffffff';
   renderPages(); resize(); setTool('pen'); syncTop(); syncBgOpts();
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(resize,50) });
   setTimeout(resize,120);
+  if(mergedEarly) scheduleSave();
   window.Saboora={S:S,H:H,undo:undo,redo:redo,addPage:addPage,savePage:savePage,saveAll:saveAll,
     page:page,renderAll:renderAll,resize:resize,setBg:setBg,setTool:setTool,doSave:doSave,
     load:function(){return load()},handleFile:handleFile,view:VIEW};
