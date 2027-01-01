@@ -209,6 +209,31 @@ body.bare #wrap,body.bare #wrap canvas{border-radius:0}
 .qEmpty{font-size:12.5px;color:var(--muted);padding:2px 2px 6px}
 #qIn{flex:1 1 auto;min-width:0;height:42px;border-radius:11px;background:#16213a;border:1px solid var(--line);
   color:#dbe5f7;padding:0 12px;font-size:14px;font-family:inherit}
+/* ---------- gate ---------- */
+body.locked #app,body.locked #restore{visibility:hidden}
+#gate{position:fixed;inset:0;z-index:999;display:none;place-items:center;padding:24px;
+  background:radial-gradient(120% 90% at 50% 0%,#132239 0%,#080e18 62%)}
+#gate.on{display:grid}
+.gcard2{width:100%;max-width:330px;display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:#101a2c;border:1px solid var(--line2);border-radius:20px;padding:26px 20px 22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.gmark{width:46px;height:46px;border-radius:14px;background:linear-gradient(140deg,#2dd4bf,#2563eb);display:grid;place-items:center;
+  box-shadow:0 6px 18px rgba(45,212,191,.3)}
+.gmark svg{width:26px;height:26px;stroke:#04141c;stroke-width:2.1;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.gname{font-size:20px;font-weight:800;letter-spacing:.2px;margin-top:4px}
+.gsub{font-size:11.5px;color:var(--muted)}
+.glabel{font-size:12.5px;color:#93a2c0;margin-top:10px}
+.gboxes{display:flex;gap:10px;direction:ltr;margin-top:2px}
+.gboxes input{width:52px;height:58px;border-radius:13px;background:#16213a;border:1.5px solid var(--line2);
+  color:#eaf2ff;font-size:24px;font-weight:800;text-align:center;font-family:inherit;padding:0}
+.gboxes input:focus{outline:none;border-color:#2dd4bf;box-shadow:0 0 0 3px rgba(45,212,191,.2)}
+.gerr{min-height:18px;font-size:12.5px;color:#ffb4b4}
+.ggo{width:100%;height:48px;border-radius:13px;background:linear-gradient(180deg,#14b8a6,#0d9488);color:#03181c;
+  font-size:16px;font-weight:800;margin-top:2px}
+.ggo:active{filter:brightness(.95)}
+@keyframes gshake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}
+  30%,50%,70%{transform:translateX(-7px)}40%,60%{transform:translateX(7px)}}
+.gcard2.shake{animation:gshake .5s}
 /* ---------- stage extras ---------- */
 #stage{overflow:hidden}
 #wrap.hideink #ink,#wrap.hideink #live{opacity:0}
@@ -268,7 +293,23 @@ body.bare #wrap,body.bare #wrap canvas{border-radius:0}
 
 </style>
 </head>
-<body>
+<body class="locked">
+<div id="gate" class="on">
+  <div class="gcard2">
+    <div class="gmark"><svg viewBox="0 0 24 24"><path d="M12 6.6C10.4 5.1 8.4 4.6 6 4.6H3.4v12.6H6c2.1 0 4.2.5 6 1.8"/><path d="M12 6.6c1.6-1.5 3.6-2 6-2h2.6v12.6H18c-2.1 0-4.2.5-6 1.8"/><path d="M12 6.6v12.4"/></svg></div>
+    <div class="gname">السبورة</div>
+    <div class="gsub lat">Mr Nader Ibrahim</div>
+    <div class="glabel">اكتب كود الفتح</div>
+    <div class="gboxes">
+      <input id="k1" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم الأول">
+      <input id="k2" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم الثاني">
+      <input id="k3" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم الثالث">
+      <input id="k4" type="tel" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="الرقم الرابع">
+    </div>
+    <div id="gateErr" class="gerr"></div>
+    <button id="gateGo" class="ggo">دخول</button>
+  </div>
+</div>
 <div id="app">
   <header id="top">
     <div id="topRow">
@@ -407,6 +448,10 @@ body.bare #wrap,body.bare #wrap canvas{border-radius:0}
     <button class="big" id="mBgImg"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M4 17l5-5 4 4 3-3 4 4"/></svg>صورة كخلفية</button>
     <button class="big" id="mBgPdf"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M10 13h5"/><path d="M10 17h5"/></svg>صفحة PDF</button>
     <button class="big" id="mBgClear"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M5 5l14 14"/></svg>شيل الخلفية</button>
+  </div>
+  <div class="sheetTitle">الأمان</div>
+  <div class="row">
+    <button class="big warn" id="mLock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>قفل السبورة</button>
   </div>
   <div class="sheetTitle">تكبير الصفحة</div>
   <div class="row">
@@ -2005,6 +2050,7 @@ $('#camIn').onchange=function(){ var f=this.files&&this.files[0]; this.value='';
 $('#mPdf').onclick=function(){ openSheet(false); setTimeout(exportPdf,140); };
 $('#mPngClear').onclick=function(){ openSheet(false); setTimeout(function(){ savePagePng(true); },140); };
 $('#mWa').onclick=function(){ openSheet(false); setTimeout(shareWhatsapp,140); };
+$('#mLock').onclick=function(){ openSheet(false); setTimeout(lockDevice,160); };
 $('#mLesNew').onclick=function(){ openSheet(false); setTimeout(function(){ newLesson(); },140); };
 $('#mLesDup').onclick=function(){ openSheet(false); setTimeout(dupLesson,140); };
 $('#mLesRen').onclick=function(){ openSheet(false); setTimeout(renameLesson,160); };
@@ -2072,7 +2118,116 @@ document.addEventListener('webkitfullscreenchange',function(){ setTimeout(resize
 document.addEventListener('visibilitychange',function(){ if(document.hidden) doSave(); });
 window.addEventListener('pagehide',doSave);
 
+/* ================= gate ================= */
+var UNLOCK_KEY='sbx-unlock-1';
+function gateUnlocked(){
+  try{ return localStorage.getItem(UNLOCK_KEY)==='1'; }catch(e){ return false; }
+}
+function sha256hex(str){
+  function rl(x,n){ return (x>>>n)|(x<<(32-n)) }
+  var K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var i,j;
+  var bytes=[];
+  for(i=0;i<str.length;i++){
+    var c=str.charCodeAt(i);
+    if(c<128) bytes.push(c);
+    else if(c<2048){ bytes.push(192|(c>>6),128|(c&63)); }
+    else if(c<65536){ bytes.push(224|(c>>12),128|((c>>6)&63),128|(c&63)); }
+    else { bytes.push(240|(c>>18),128|((c>>12)&63),128|((c>>6)&63),128|(c&63)); }
+  }
+  var l=bytes.length*8;
+  bytes.push(0x80);
+  while(bytes.length%64!==56) bytes.push(0);
+  var hi=Math.floor(l/4294967296), lo=l>>>0;
+  bytes.push((hi>>>24)&255,(hi>>>16)&255,(hi>>>8)&255,hi&255,(lo>>>24)&255,(lo>>>16)&255,(lo>>>8)&255,lo&255);
+  var w=new Array(64);
+  for(i=0;i<bytes.length;i+=64){
+    for(j=0;j<16;j++) w[j]=(bytes[i+j*4]<<24)|(bytes[i+j*4+1]<<16)|(bytes[i+j*4+2]<<8)|bytes[i+j*4+3];
+    for(j=16;j<64;j++){
+      var s0=rl(w[j-15],7)^rl(w[j-15],18)^(w[j-15]>>>3);
+      var s1=rl(w[j-2],17)^rl(w[j-2],19)^(w[j-2]>>>10);
+      w[j]=(w[j-16]+s0+w[j-7]+s1)|0;
+    }
+    var a=H[0],b=H[1],c2=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(j=0;j<64;j++){
+      var S1=rl(e,6)^rl(e,11)^rl(e,25);
+      var ch=(e&f)^((~e)&g);
+      var t1=(h+S1+ch+K[j]+w[j])|0;
+      var S0=rl(a,2)^rl(a,13)^rl(a,22);
+      var mj=(a&b)^(a&c2)^(b&c2);
+      var t2=(S0+mj)|0;
+      h=g; g=f; f=e; e=(d+t1)|0; d=c2; c2=b; b=a; a=(t1+t2)|0;
+    }
+    H[0]=(H[0]+a)|0; H[1]=(H[1]+b)|0; H[2]=(H[2]+c2)|0; H[3]=(H[3]+d)|0;
+    H[4]=(H[4]+e)|0; H[5]=(H[5]+f)|0; H[6]=(H[6]+g)|0; H[7]=(H[7]+h)|0;
+  }
+  var out='';
+  for(i=0;i<8;i++) out+=('00000000'+(H[i]>>>0).toString(16)).slice(-8);
+  return out;
+}
+var GATE_HASH='7bcb5dc1f681a719510b81bea02182709739a471b21c3286a8cf470374a92363';
+function gateOk(v){ return sha256hex('sbx1|'+v)===GATE_HASH; }
+function gateBoxes(){ return [$('#k1'),$('#k2'),$('#k3'),$('#k4')]; }
+function gateErr(msg){
+  var c=$('.gcard2');
+  if(c){ c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake'); }
+  var e=$('#gateErr'); if(e) e.textContent=msg;
+  gateBoxes().forEach(function(b){ if(b) b.value=''; });
+  try{ $('#k1').focus(); }catch(e2){}
+}
+function gateSubmit(){
+  var v='',b=gateBoxes();
+  for(var i=0;i<4;i++){ v+=((b[i]&&b[i].value)||'').replace(/[^0-9]/g,'').charAt(0); }
+  if(v.length<4){ gateErr('اكتب الأربع أرقام'); return; }
+  if(gateOk(v)){
+    try{ localStorage.setItem(UNLOCK_KEY,'1'); }catch(e){}
+    $('#gateErr').textContent='';
+    hideGate(); startApp();
+  } else {
+    gateErr('الكود غلط');
+  }
+}
+function showGate(){
+  var g=$('#gate'); if(!g) return;
+  g.classList.add('on');
+  setTimeout(function(){ try{ $('#k1').focus(); }catch(e){} },260);
+}
+function hideGate(){
+  var g=$('#gate'); if(g) g.classList.remove('on');
+  document.body.classList.remove('locked');
+}
+function lockDevice(){
+  try{ localStorage.removeItem(UNLOCK_KEY); }catch(e){}
+  try{ location.reload(); }catch(e2){}
+}
+(function gateWire(){
+  var b=gateBoxes();
+  b.forEach(function(el,i){
+    if(!el) return;
+    el.addEventListener('input',function(){
+      var v=(el.value||'').replace(/[^0-9]/g,'');
+      el.value=v.charAt(0);
+      if(v&&i<3){ try{ b[i+1].focus(); }catch(e){} }
+      var e2=$('#gateErr'); if(e2) e2.textContent='';
+    });
+    el.addEventListener('keydown',function(ev){
+      if(ev.key==='Backspace'&&!el.value&&i>0){ try{ b[i-1].focus(); }catch(e){} }
+      if(ev.key==='Enter'){ ev.preventDefault(); gateSubmit(); }
+    });
+  });
+  var go=$('#gateGo'); if(go) go.onclick=gateSubmit;
+})();
+
 /* ================= boot ================= */
+function startApp(){
 if(!S.pages.length){ S.pages=[freshPage()]; S.cur=0; }
 resize(); renderPages();
 load().then(function(){
@@ -2088,6 +2243,8 @@ load().then(function(){
     lessons:function(){ return {list:LESSONS,cur:CUR}; }};
   window.__ready=true;
 });
+}
+if(gateUnlocked()){ hideGate(); startApp(); } else { showGate(); }
 })();
 </script>
 
