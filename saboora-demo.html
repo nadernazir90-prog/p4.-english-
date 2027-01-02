@@ -326,6 +326,8 @@ body.bare #abar{bottom:calc(10px + env(safe-area-inset-bottom))}
 #buy-btn{flex:0 0 auto;background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#241804;font-weight:800;
   font-size:11.5px;padding:4px 10px;border-radius:9px;box-shadow:0 2px 8px rgba(245,158,11,.28);white-space:nowrap}
 #buy-btn:active{transform:scale(.96)}
+#demoBar .demoPrice{font-size:10.5px;opacity:.9;white-space:nowrap;direction:rtl}
+@media (max-width:400px){#demoBar{padding:2px 7px;gap:6px}#demoBar .demoTag{font-size:10px}#demoBar .demoPrice{font-size:9.5px}#buy-btn{font-size:10.5px;padding:4px 8px}}
 body.bare #restore{top:calc(45px + env(safe-area-inset-top));inset-inline-start:auto;left:10px;right:auto}
 #wm{position:absolute;top:0;right:0;bottom:0;left:0;z-index:7;pointer-events:none;overflow:hidden;border-radius:10px;
   -webkit-user-select:none;user-select:none}
@@ -338,7 +340,8 @@ body.bare #restore{top:calc(45px + env(safe-area-inset-top));inset-inline-start:
 <div id="app">
   <div id="demoBar">
     <span class="demoTag">نسخة تجريبية</span>
-    <button id="buy-btn" type="button">نزّل النسخة الكاملة</button>
+    <span class="demoPrice">٢٠٠ جنيه مرة واحدة</span>
+    <button id="buy-btn" type="button">اشتري النسخة الكاملة</button>
   </div>
   <header id="top">
     <div id="topRow">
@@ -650,15 +653,15 @@ function uid(){return Math.random().toString(36).slice(2,9)}
 function page(){return S.pages[S.cur]}
 function mkPage(w,h,bg){return {id:uid(),bg:bg||'blank',w:Math.round(w),h:Math.round(h),items:[]}}
 /* ===== demo build limits: 3 pages for the whole demo, shared by every lesson ===== */
-var DEMO_MAXPAGES=3;
+var DEMO_MAXPAGES=1;
 function demoPageCount(){
   var n=0,i,l;
   for(i=0;i<LESSONS.length;i++){ l=LESSONS[i]; n+=(l===CUR?(S.pages||[]).length:((l.pages||[]).length)); }
   return n;
 }
 function demoRoom(){ return Math.max(0,DEMO_MAXPAGES-demoPageCount()); }
-function demoCapMsg(){ toast('النسخة التجريبية لحد ٣ صفحات — النسخة الكاملة على الموبايل'); }
-function demoBlockedMsg(){ toast('متاح في النسخة الكاملة'); }
+function demoCapMsg(){ toast('النسخة التجريبية صفحة واحدة بس — النسخة الكاملة تفتح صفحات كتير'); }
+function demoBlockedMsg(m){ toast(m||'متاح في النسخة الكاملة'); }
 function stamp(){var d=new Date();function p(n){return n<10?'0'+n:''+n}
   return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())}
 
@@ -1613,6 +1616,7 @@ function kvKeys(){
   });
 }
 function toggleRec(){
+  if(!REC.on){ demoBlockedMsg('تسجيل الصوت متاح في النسخة الكاملة'); return; }
   if(REC.on){ stopRec(); return; }
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ toast('التسجيل مش متاح هنا'); return; }
   navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
@@ -1942,6 +1946,7 @@ function importBgImage(file){
   fr.readAsDataURL(file);
 }
 function importPdf(file){
+  demoBlockedMsg('فتح ملفات PDF متاح في النسخة الكاملة'); return;
   if(!pdfReady()){ toast('قارئ الـ PDF مش جاهز'); return; }
   toast('بيقرا الـ PDF…');
   var fr=new FileReader();
@@ -2332,12 +2337,12 @@ function pdfExit(){
   if(back){ switchLesson(back.id); toast('رجعت لـ «'+(back.name||'الدرس')+'»'); }
   else newLesson('درس 1');
 }
-function pickPdfFile(){ try{ $('#pdfDocIn').click(); }catch(e){ toast('مش عارف أفتح الملفات'); } }
+function pickPdfFile(){ demoBlockedMsg('فتح ملفات PDF متاح في النسخة الكاملة'); }
 
 /* --- open a PDF from the phone --- */
 function openPdfDoc(file){
   if(!file) return;
-  if(demoRoom()<1){ demoCapMsg(); return; }
+  demoBlockedMsg('فتح ملفات PDF متاح في النسخة الكاملة'); return;
   if(!pdfReady()){ toast('قارئ الـ PDF مش جاهز'); return; }
   if(!/\.pdf$/i.test(file.name||'')&&file.type!=='application/pdf'){ toast('ده مش ملف PDF'); return; }
   var mb=(file.size||0)/1048576;
@@ -2357,7 +2362,7 @@ function openPdfDoc(file){
         var v=pg.getViewport({scale:1});
         var w=Math.max(80,Math.round(v.width*PDFK)), h=Math.max(80,Math.round(v.height*PDFK));
         var pages=[], nDemo=Math.min(n,demoRoom());
-        if(nDemo<1){ toast('النسخة التجريبية لحد ٣ صفحات — النسخة الكاملة على الموبايل'); return; }
+        if(nDemo<1){ toast('النسخة التجريبية صفحة واحدة بس — النسخة الكاملة تفتح صفحات كتير'); return; }
         for(var i=1;i<=nDemo;i++) pages.push({id:uid(),bg:'blank',w:w,h:h,items:[],pdf:{key:key,n:i}});
         var nm=String(file.name||'ملف PDF').replace(/\.pdf$/i,'').replace(/\s+/g,' ').trim().slice(0,44)||'ملف PDF';
         var l={id:uid(),name:nm,kind:'pdf',pdfKey:key,updated:Date.now(),cur:0,pages:pages};
@@ -3226,7 +3231,7 @@ if(document.readyState==='complete') wait(); else window.addEventListener('load'
     b.dataset.wired = '1';
     b.addEventListener('click', function(e){
       e.preventDefault(); e.stopPropagation();
-      var msg = 'عايز النسخة الكاملة من السبورة';
+      var msg = 'السلام عليكم، عايز أشتري النسخة الكاملة من السبورة';
       window.open('https://wa.me/201221964504?text=' + encodeURIComponent(msg), '_blank');
     }, true);
   }
